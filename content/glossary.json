@@ -1,0 +1,465 @@
+[
+  {
+    "id": "apostille",
+    "term": "Apostille",
+    "uz": "Apostil",
+    "definition": "Hujjat haqiqiy ekanini tasdiqlaş uçun unga qöyiladigan rasmiy belgi. Apostilli hujjatni boşqa davlatlar elçixonada uzoq legalizatsiya qilmasdan qabul qiladi.",
+    "aliases": [
+      "apostilled",
+      "apostilles",
+      "e-apostille",
+      "e-apostilles"
+    ]
+  },
+  {
+    "id": "legalization",
+    "term": "Legalization",
+    "uz": "Konsullik legalizatsiyasi",
+    "definition": "Çet el hujjati haqiqiy ekanini vazirliklar va elçixona muhrlari orqali tasdiqlaş. Faqat apostil qabul qilinmaydigan davlatlar uçun kerak böladi.",
+    "aliases": [
+      "legalisation",
+      "legalized",
+      "legalised"
+    ]
+  },
+  {
+    "id": "certified-translation",
+    "term": "Certified translation",
+    "uz": "Notarial tasdiqlangan tarjima",
+    "definition": "Qasamyod qilgan tarjimon yoki notarius imzo va muhr bilan tasdiqlagan tarjima. U tarjima asl hujjatga mos ekanini kafolatlaydi.",
+    "aliases": [
+      "certified translations",
+      "sworn translation",
+      "sworn translator",
+      "notarized translation"
+    ]
+  },
+  {
+    "id": "diploma-recognition",
+    "term": "Diploma recognition",
+    "uz": "Diplomni tan oliş (nostrifikatsiya)",
+    "definition": "Siz borayotgan davlat diplomingiz haqiqiy ekanini va özidagi qaysi darajaga teng kelişini tekşiradi. Odatda bu jarayonni universitet özi boşlab beradi.",
+    "aliases": [
+      "recognition",
+      "academic recognition",
+      "recognised",
+      "recognized"
+    ]
+  },
+  {
+    "id": "enic-naric",
+    "term": "ENIC-NARIC",
+    "definition": "Çet el diplomlarini soliştiradigan milliy idoralarning Yevropa tarmoği. Har bir davlatda bittadan böladi, Latviyada bu — AIC.",
+    "aliases": [
+      "ENIC/NARIC"
+    ]
+  },
+  {
+    "id": "aic",
+    "term": "AIC (Academic Information Centre)",
+    "definition": "Latviyada çet el diplomlarini tekşiradigan rasmiy idora. Qabul jarayonida hujjatlaringizni unga odatda universitet özi yuboradi.",
+    "aliases": [
+      "AIC",
+      "Academic Information Centre"
+    ]
+  },
+  {
+    "id": "transcript",
+    "term": "Transcript",
+    "uz": "Diplomga ilova / baholar qaydnomasi",
+    "definition": "Öqigan barça fanlaringiz va baholaringiz yozilgan rasmiy röyxat. Özbekistonda bu odatda diplomga ilova böladi.",
+    "aliases": [
+      "transcripts",
+      "transcript of records",
+      "diploma supplement"
+    ]
+  },
+  {
+    "id": "secondary-school-certificate",
+    "term": "Secondary school certificate",
+    "uz": "Attestat",
+    "definition": "Maktab, litsey yoki kollejni bitirganda beriladigan hujjat. Bakalavriatga aynan şu hujjat bilan topşirasiz.",
+    "aliases": [
+      "secondary education certificate",
+      "school certificate",
+      "school-leaving certificate"
+    ]
+  },
+  {
+    "id": "bologna",
+    "term": "Bologna system",
+    "uz": "Boloniya tizimi",
+    "definition": "Yevropadagi umumiy oliy taʼlim tizimi: bakalavriat, magistratura va doktorantura. Şu tizim tufayli turli davlatlardagi diplomlarni soliştiriş osonroq.",
+    "aliases": [
+      "Bologna"
+    ]
+  },
+  {
+    "id": "ects",
+    "term": "ECTS credits",
+    "uz": "Kredit",
+    "definition": "Öquv yuklamasini ölçaydigan Yevropa kredit ballari. Bir töliq öquv yili odatda 60 ECTS böladi.",
+    "aliases": [
+      "ECTS",
+      "credits"
+    ]
+  },
+  {
+    "id": "schengen",
+    "term": "Schengen Area",
+    "uz": "Şengen hududi",
+    "definition": "Özaro çegara nazorati bölmagan Yevropa davlatlari guruhi. Ulardan birining yaşaş uçun ruxsatnomasi bilan boşqalariga qisqa safarlarga boriş mumkin.",
+    "aliases": [
+      "Schengen"
+    ]
+  },
+  {
+    "id": "d-visa",
+    "term": "Long-stay (D) visa",
+    "uz": "Uzoq muddatli (D toifali) viza",
+    "definition": "Bitta davlatda 90 kundan uzoq qoliş uçun beriladigan milliy viza, masalan, töliq öqiş uçun. Qisqa muddatli Şengen (C) vizasidan farq qiladi.",
+    "aliases": [
+      "D visa",
+      "long-stay visa",
+      "national visa",
+      "national D visa",
+      "long-stay (national D) visa"
+    ]
+  },
+  {
+    "id": "residence-permit",
+    "term": "Residence permit",
+    "uz": "(Vaqtinçalik) yaşaş uçun ruxsatnoma",
+    "definition": "Davlatda maʼlum muddat yaşaşga ruxsat, odatda ID-karta körinişida beriladi. Talabalar uni har öquv yili uçun yangilab boradi.",
+    "aliases": [
+      "temporary residence permit",
+      "TRP",
+      "residence permits",
+      "residence-permit card",
+      "study residence permit"
+    ]
+  },
+  {
+    "id": "invitation",
+    "term": "Invitation (call)",
+    "uz": "Taklifnoma",
+    "definition": "Universitet sizni qabul qilganini tasdiqlaş uçun migratsiya idorasiga yuboradigan sörov. Viza arizasida uning raqamini körsatasiz.",
+    "aliases": [
+      "invitation number",
+      "invitation"
+    ]
+  },
+  {
+    "id": "pmlp",
+    "term": "PMLP (OCMA)",
+    "definition": "Latviyaning Fuqarolik va migratsiya işlari boşqarmasi. Viza va yaşaş uçun ruxsatnoma böyiça qarorni şu idora çiqaradi.",
+    "aliases": [
+      "PMLP",
+      "OCMA",
+      "Office of Citizenship and Migration Affairs"
+    ]
+  },
+  {
+    "id": "vfs",
+    "term": "VFS Global",
+    "definition": "Elçixonalar nomidan viza arizalari va barmoq izlarini qabul qiladigan xususiy kompaniya. U hujjatlaringizni faqat uzatadi, qarorni esa elçixona yoki migratsiya idorasi çiqaradi.",
+    "aliases": [
+      "VFS",
+      "VFS Global visa centre"
+    ]
+  },
+  {
+    "id": "proof-of-funds",
+    "term": "Proof of funds",
+    "uz": "Moliyaviy imkoniyatni tasdiqlovçi hujjat",
+    "definition": "Öqiş davomida yaşaşga yetarli pulingiz borligini körsatadigan hujjatlar. Har bir davlat oyiga yoki yiliga kerak böladigan eng kam summani belgilaydi.",
+    "aliases": [
+      "subsistence",
+      "necessary subsistence",
+      "proof of subsistence",
+      "subsistence proof",
+      "funds"
+    ]
+  },
+  {
+    "id": "bank-statement",
+    "term": "Bank statement",
+    "uz": "Bank köçirmasi",
+    "definition": "Bankdan olinadigan, maʼlum davrdagi (köpinça oxirgi uç oylik) qoldiq va ötkazmalaringiz körsatilgan hujjat. Odatda vypiska deb ham ataladi.",
+    "aliases": [
+      "bank account statement",
+      "bank statements"
+    ]
+  },
+  {
+    "id": "sponsor",
+    "term": "Sponsor",
+    "uz": "Homiy",
+    "definition": "Xarajatlaringizni rasman öz zimmasiga oladigan odam, köpinça ota-onangizdan biri. Viza arizasida sizning bank hujjatlaringiz örniga uning hujjatlari körsatilişi mumkin.",
+    "aliases": [
+      "sponsor's financial documents",
+      "sponsorship letter"
+    ]
+  },
+  {
+    "id": "criminal-record-certificate",
+    "term": "Criminal record certificate",
+    "uz": "Sudlanmaganlik töğrisida maʼlumotnoma",
+    "definition": "Sudlanmaganingizni tasdiqlovçi rasmiy hujjat. Unga köpinça apostil kerak böladi, amal qiliş muddati esa odatda olti oy atrofida.",
+    "aliases": [
+      "criminal-record certificate",
+      "police certificate",
+      "police clearance"
+    ]
+  },
+  {
+    "id": "health-insurance",
+    "term": "Health insurance",
+    "uz": "Tibbiy suğurta",
+    "definition": "Çet elda davolaniş xarajatlarini qoplaydigan polis. Viza qoidalari eng kam qoplaş summasini va nimalar kirişi kerakligini belgilaydi.",
+    "aliases": [
+      "insurance",
+      "insurance policy",
+      "medical insurance"
+    ]
+  },
+  {
+    "id": "repatriation",
+    "term": "Repatriation",
+    "uz": "Vatanga qaytariş (repatriatsiya)",
+    "definition": "Tibbiy sabab bilan sizni öz davlatingizga olib ketiş xarajati, uni suğurta kompaniyasi tölaydi. Viza uçun suğurtada odatda bu bölişi şart."
+  },
+  {
+    "id": "tuition-fee",
+    "term": "Tuition fee",
+    "uz": "Öqiş tölovi (kontrakt)",
+    "definition": "Universitet har yili öqitiş uçun oladigan pul. Ijara, ovqat va boşqa yaşaş xarajatlari bunga kirmaydi.",
+    "aliases": [
+      "tuition",
+      "tuition fees"
+    ]
+  },
+  {
+    "id": "tuition-discount",
+    "term": "Tuition discount",
+    "uz": "Kontrakt çegirmasi",
+    "definition": "Kontrakt summasining kamaytirilişi, köpinça yaxşi baholar uçun. Kontrakt töliq olib taşlansa, bu tuition waiver deyiladi.",
+    "aliases": [
+      "tuition discounts",
+      "merit discount",
+      "merit discounts",
+      "tuition waiver",
+      "waived"
+    ]
+  },
+  {
+    "id": "application-fee",
+    "term": "Application fee",
+    "uz": "Ariza tölovi",
+    "definition": "Universitet arizangizni körib çiqişi uçun bir martalik tölov. Odatda qabul qilinmasangiz ham qaytarilmaydi.",
+    "aliases": [
+      "application fees"
+    ]
+  },
+  {
+    "id": "study-agreement",
+    "term": "Study agreement",
+    "uz": "Öqiş şartnomasi",
+    "definition": "Qabuldan keyin siz bilan universitet örtasida tuziladigan şartnoma. Elçixonalar uni öqişga qabul qilinganingiz isboti sifatida söraydi.",
+    "aliases": [
+      "study contract",
+      "study agreements"
+    ]
+  },
+  {
+    "id": "matriculation",
+    "term": "Matriculation",
+    "uz": "Talabalikka rasman qabul qiliniş",
+    "definition": "Universitetga rasman talaba sifatida qabul qiliniş. Matriculation haqidagi xat sizning talabalar röyxatiga kiritilganingizni tasdiqlaydi.",
+    "aliases": [
+      "matriculated",
+      "enrolment",
+      "enrollment"
+    ]
+  },
+  {
+    "id": "ielts",
+    "term": "IELTS",
+    "definition": "0 dan 9 gaça baholanadigan xalqaro ingliz tili testi. Universitetlar eng kam umumiy ballni belgilaydi, masalan, 6.0."
+  },
+  {
+    "id": "toefl",
+    "term": "TOEFL iBT",
+    "definition": "AQŞda işlab çiqilgan, internet orqali topşiriladigan ingliz tili testi. Universitetlar uni IELTS örniga qabul qiladi.",
+    "aliases": [
+      "TOEFL"
+    ]
+  },
+  {
+    "id": "cefr",
+    "term": "B2 level (CEFR)",
+    "definition": "Til biliş darajasining Yevropa şkalasi: A1 (boşlanğiç) dan C2 (ona tiliga yaqin) gaça. B2 — universitet maʼruzalarini tuşuna oladigan daraja.",
+    "aliases": [
+      "B2",
+      "CEFR"
+    ]
+  },
+  {
+    "id": "motivation-letter",
+    "term": "Motivation letter",
+    "uz": "Motivatsion xat",
+    "definition": "Nega aynan şu dasturni tanlaganingiz va nega unga mos ekaningizni tuşuntiradigan qisqa xat.",
+    "aliases": [
+      "motivation letters",
+      "personal statement",
+      "statement of purpose"
+    ]
+  },
+  {
+    "id": "dreamapply",
+    "term": "DreamApply",
+    "definition": "Köplab Yevropa universitetlari foydalanadigan onlayn ariza platformasi. Bitta akkaunt oçib, dasturlarga şu yerdan topşirasiz."
+  },
+  {
+    "id": "erasmus",
+    "term": "Erasmus+",
+    "definition": "Talabalar almaşinuvini moliyalaydigan Yevropa Ittifoqi dasturi. Yevropadan taşqaridagi talabalar unda öz universitetining hamkorlik şartnomalari orqali qatnaşadi.",
+    "aliases": [
+      "Erasmus"
+    ]
+  },
+  {
+    "id": "ka171",
+    "term": "KA171",
+    "definition": "Yevropa universitetlari bilan boşqa davlatlar, jumladan Özbekiston universitetlari örtasidagi almaşinuvni moliyalaydigan Erasmus+ yönalişi."
+  },
+  {
+    "id": "learning-agreement",
+    "term": "Learning Agreement",
+    "uz": "Öquv kelişuvi",
+    "definition": "Almaşinuv davrida qaysi fanlarni öqişingiz yozilgan hujjat. Uni siz va ikkala universitet imzolaydi."
+  },
+  {
+    "id": "stipend",
+    "term": "Stipend",
+    "uz": "Stipendiya",
+    "definition": "Yaşaş xarajatlariga yordam sifatida muntazam, köpinça har oy tölanadigan pul. Kontrakt çegirmasidan alohida narsa.",
+    "aliases": [
+      "monthly stipend",
+      "stipends"
+    ]
+  },
+  {
+    "id": "dormitory",
+    "term": "Dormitory",
+    "uz": "Yotoqxona",
+    "definition": "Universitet yoki uning hamkorlari talabalar uçun ajratgan turar joy. Odatda eng arzon variant, viza uçun manzil tasdiği sifatida ham qabul qilinadi.",
+    "aliases": [
+      "dormitories",
+      "dorm",
+      "dorms"
+    ]
+  },
+  {
+    "id": "declaration-of-residence",
+    "term": "Declaration of residence",
+    "uz": "Yaşaş joyini röyxatdan ötkaziş",
+    "definition": "Yangi joyga köçgandan keyin manzilingizni davlat idoralarida röyxatdan ötkaziş. Özbekistondagi propiskaga öxşaydi.",
+    "aliases": [
+      "declare your place of residence",
+      "address registration"
+    ]
+  },
+  {
+    "id": "state-fee",
+    "term": "State fee",
+    "uz": "Davlat boji",
+    "definition": "Davlat xizmati uçun belgilangan qatʼiy tölov, masalan, yaşaş uçun ruxsatnoma arizasini körib çiqiş uçun.",
+    "aliases": [
+      "state fees"
+    ]
+  },
+  {
+    "id": "nawa",
+    "term": "NAWA (Polish National Agency for Academic Exchange)",
+    "uz": "Polşa Akademik Almaşuv Milliy agentligi",
+    "definition": "Polşa davlati nomidan xorijiy diplom va attestatlarni tan oliş haqida maʼlumot beradigan hamda ayrim stipendiya dasturlarini boşqaradigan agentlik.",
+    "aliases": [
+      "NAWA",
+      "Polish National Agency for Academic Exchange"
+    ]
+  },
+  {
+    "id": "syrena",
+    "term": "SYRENA system",
+    "uz": "NAWA hujjat tizimi",
+    "definition": "Xorijiy attestat uçun Polşada öqiş huquqini tasdiqlovçi NAWA maʼlumotnomasiga onlayn ariza beriladigan tizim.",
+    "aliases": [
+      "SYRENA",
+      "SYRENA System"
+    ]
+  },
+  {
+    "id": "mos",
+    "term": "MOS portal",
+    "uz": "Çet elliklar ariza portali",
+    "definition": "Polşada ayrim yaşaş uçun ruxsatnoma arizalari elektron topşiriladigan Çet elliklar işlarini boşqariş moduli.",
+    "aliases": [
+      "MOS",
+      "Moduł Obsługi Spraw",
+      "MOS system"
+    ]
+  },
+  {
+    "id": "e-konsulat",
+    "term": "e-Konsulat",
+    "uz": "Polsha konsulligi ariza tizimi",
+    "definition": "Polşa konsulligiga viza arizasi töldiriş va uçraşuv masalasini bajariş uçun foydalaniladigan rasmiy onlayn tizim.",
+    "aliases": [
+      "e-Konsulat",
+      "e-konsulat"
+    ]
+  },
+  {
+    "id": "emgs",
+    "term": "EMGS",
+    "uz": "Taʼlim va migratsiya arizalarini muvofiqlaştiruvçi xizmat",
+    "definition": "Education Malaysia Global Services — xalqaro talabalarning hujjat va talaba ruxsatnomasi arizalarini muvofiqlaştiradi. Yakuniy migratsiya qarorini davlat idorasi çiqaradi."
+  },
+  {
+    "id": "eval",
+    "term": "eVAL",
+    "uz": "Elektron viza tasdiq xati",
+    "definition": "Malayziyaga öqiş uçun safardan oldin olinadigan migratsiya tasdiği. U kiriş vizasi yoki kelgandan keyin rasmiylaştiriladigan Student Pass örnini bosmaydi."
+  },
+  {
+    "id": "sev",
+    "term": "Single Entry Visa (SEV)",
+    "uz": "Bir marta kiriş vizasi",
+    "definition": "Malayziyaga bir marta kiriş uçun viza. Talaba uçun kerak bölsa, eVAL tasdiğidan keyin safardan oldin olinadi."
+  },
+  {
+    "id": "student-pass",
+    "term": "Student Pass",
+    "uz": "Talaba ruxsatnomasi",
+    "definition": "Malayziyada tasdiqlangan taʼlim muassasasida öqiş davomida qonuniy qoliş uçun migratsiya ruxsatnomasi."
+  },
+  {
+    "id": "mqa",
+    "term": "MQA",
+    "uz": "Malayziya malakalar agentligi",
+    "definition": "Malaysian Qualifications Agency — taʼlim dasturlari akkreditatsiyasi va taʼlim hujjatlari darajasiga oid maʼlumot beradigan idora."
+  },
+  {
+    "id": "foundation",
+    "term": "Foundation",
+    "uz": "Universitetga tayyorlov dasturi",
+    "definition": "Bakalavriatga kirişdan oldin ötiladigan tayyorlov bosqiçi. Uni bitiriş bilan qaysi dasturga ötiş mumkinligi universitetning şartlariga boğliq."
+  },
+  {
+    "id": "personal-bond",
+    "term": "Personal Bond",
+    "uz": "Migratsiya kafolati uçun mablağ",
+    "definition": "Malayziyada universitet talaba nomidan beradigan migratsiya kafolatiga tegişli mablağ. Qaytariş şartlari migratsiya qoidalariga rioya qilişga boğliq."
+  }
+]

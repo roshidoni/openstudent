@@ -1,0 +1,48 @@
+[
+  {
+    "file": "/images/home/poland-warsaw.jpg",
+    "media": "image",
+    "ref": "commons:10743044",
+    "title": "Warsaw University Library 2010 02",
+    "creator": "Szczebrzeszynski",
+    "creatorUrl": null,
+    "date": "2010-06-27",
+    "license": "public domain",
+    "licenseCode": "pd",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "creditRequired": false,
+    "page": "https://commons.wikimedia.org/wiki/File:Warsaw_University_Library_2010_02.jpg",
+    "via": "Wikimedia Commons",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Warsaw_University_Library_2010_02.jpg/1920px-Warsaw_University_Library_2010_02.jpg",
+    "width": 1920,
+    "height": 1374,
+    "bytes": 531275,
+    "credit": "\"Warsaw University Library 2010 02\" by Szczebrzeszynski, public domain, via Wikimedia Commons",
+    "notes": [],
+    "saved": "2026-11-04T23:13:40.147Z"
+  },
+  {
+    "file": "/images/home/poland-krakow.jpg",
+    "media": "image",
+    "ref": "commons:74844542",
+    "title": "Jagiellonian University 02",
+    "creator": "Scotch Mist",
+    "creatorUrl": null,
+    "date": "2018-09-22",
+    "license": "CC BY-SA 4.0",
+    "licenseCode": "by-sa",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creditRequired": true,
+    "page": "https://commons.wikimedia.org/wiki/File:Jagiellonian_University_02.jpg",
+    "via": "Wikimedia Commons",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Jagiellonian_University_02.jpg/1920px-Jagiellonian_University_02.jpg",
+    "width": 1920,
+    "height": 1136,
+    "bytes": 713582,
+    "credit": "\"Jagiellonian University 02\" by Scotch Mist, CC BY-SA 4.0, via Wikimedia Commons",
+    "notes": [
+      "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
+    ],
+    "saved": "2026-11-04T23:13:53.264Z"
+  }
+]
