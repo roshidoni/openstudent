@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { CountryFlag } from "@/components/country-flag";
-import { LastReviewed } from "@/components/freshness";
 import { getAllCountries, getCountrySections } from "@/lib/content";
 import university from "@/public/images/home/university.jpg";
 import housing from "@/public/images/home/housing.jpg";
@@ -143,18 +142,12 @@ export default function HomePage() {
             <h2 id="home-guides" className="home-reveal">
               Davlat qöllanmalari
             </h2>
-            <p className="home-reveal">
-              Davlatni va sizga kerakli bölimni tanlang. Qöllanmani boşidan
-              öqişingiz yoki bir mavzuga töğridan-töğri ötişingiz mumkin.
-            </p>
-            <Link href="/start/compare" className="home-text-link home-reveal">
-              Latviya va Polşani soliştiring
-            </Link>
           </div>
           <div className="home-country-index">
             {countries.map((country, index) => (
               <details
                 key={country.slug}
+                name="home-country-guides"
                 className="home-country home-reveal"
                 open={index === 0}
               >
@@ -163,20 +156,20 @@ export default function HomePage() {
                     <CountryFlag
                       flag={country.frontmatter.flag}
                       name={country.frontmatter.name}
-                      size={28}
+                      size={22}
                     />
                     {country.frontmatter.name}
                   </h3>
+                  <Link
+                    href={`/countries/${country.slug}`}
+                    aria-label={`${country.frontmatter.name} qöllanmasini boşlang`}
+                    className="home-country-guide-link"
+                  >
+                    Boşlang&nbsp;<span aria-hidden="true">↗</span>
+                  </Link>
                   <span className="home-country-toggle" aria-hidden="true" />
                 </summary>
                 <div className="home-country-body">
-                  <p>{country.frontmatter.summary}</p>
-                  <Link
-                    href={`/countries/${country.slug}`}
-                    className="home-country-guide-link home-text-link"
-                  >
-                    {country.frontmatter.name} qöllanmasini öqing
-                  </Link>
                   <nav
                     aria-label={`${country.frontmatter.name} qöllanmasi bölimlari`}
                   >
@@ -190,9 +183,6 @@ export default function HomePage() {
                       </Link>
                     ))}
                   </nav>
-                  <div className="home-country-reviewed">
-                    <LastReviewed date={country.frontmatter.lastReviewed} />
-                  </div>
                 </div>
               </details>
             ))}

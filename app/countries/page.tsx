@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CountryGrid } from "@/components/country-grid";
 import { getAllCountries } from "@/lib/content";
-import { textLink, wrap } from "@/lib/styles";
+import { wrap } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Davlatlar",
@@ -30,12 +29,6 @@ export default function CountriesPage() {
       <div className="mt-10">
         <CountryGrid countries={countries} />
       </div>
-
-      <p className="mt-10 max-w-xl text-[17px] leading-relaxed text-ink-2">
-        Qaysi davlatdan boşlaşni bilmasangiz, <Link href="/start/compare" className={textLink}>Latviya va Polşani soliştiring
-        </Link>
-        .
-      </p>
     </div>
   );
 }

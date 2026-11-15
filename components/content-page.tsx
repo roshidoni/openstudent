@@ -11,7 +11,7 @@ export function ContentPage({ slug }: { slug: string }) {
   const page = getPage(slug);
   if (!page) notFound();
   const headings = getPageHeadings(page.content);
-  const nested = slug === "toolkit" || slug === "compare";
+  const nested = slug === "toolkit";
   const contents = (
     <ul className="space-y-1">
       {headings.map((heading) => (

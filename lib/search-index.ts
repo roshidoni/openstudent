@@ -88,7 +88,7 @@ export function buildSearchIndex(): SearchDoc[] {
     });
   }
 
-  for (const slug of ["start", "toolkit", "compare"]) {
+  for (const slug of ["start", "toolkit"]) {
     const page = getPage(slug);
     if (!page) continue;
     docs.push({

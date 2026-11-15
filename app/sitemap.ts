@@ -16,7 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/resources",
     "/start",
     "/start/toolkit",
-    "/start/compare",
     "/about",
     "/contribute",
   ];
