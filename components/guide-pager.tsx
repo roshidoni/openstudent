@@ -38,8 +38,11 @@ export function GuidePager({
               className="mt-1 shrink-0 text-ink-3"
             />
             <span>
-              <span className="block text-xs text-ink-3">Oldingi</span>
-              <span lang={prev === items[0] ? "uz" : contentLanguage} className="mt-0.5 block text-sm font-medium text-ink">
+              <span className="block text-[13px] text-ink-3">Oldingi</span>
+              <span
+                lang={prev === items[0] ? "uz" : contentLanguage}
+                className="mt-0.5 block text-sm font-medium text-ink"
+              >
                 {prev.label}
               </span>
             </span>
@@ -51,8 +54,11 @@ export function GuidePager({
             className="os-btn os-btn-secondary flex items-start justify-end gap-2 rounded-xl border border-line-strong bg-canvas px-4 py-3 text-right hover:bg-hover sm:ml-auto sm:min-w-[14rem] sm:max-w-[48%]"
           >
             <span>
-              <span className="block text-xs text-ink-3">Keyingi</span>
-              <span lang={contentLanguage} className="mt-0.5 block text-sm font-medium text-ink">
+              <span className="block text-[13px] text-ink-3">Keyingi</span>
+              <span
+                lang={contentLanguage}
+                className="mt-0.5 block text-sm font-medium text-ink"
+              >
                 {next.label}
               </span>
             </span>

@@ -23,10 +23,10 @@ import { chip } from "@/lib/styles";
 
 const typeLabels: Record<SearchDoc["type"], string> = {
   "Country guide": "Davlat qöllanmasi",
-  "University": "Universitet",
-  "Scholarship": "Stipendiya",
-  "Resource": "Manba",
-  "Page": "Sahifa"
+  University: "Universitet",
+  Scholarship: "Stipendiya",
+  Resource: "Manba",
+  Page: "Sahifa",
 };
 
 const SUGGESTIONS = [
@@ -72,6 +72,7 @@ export function SearchPanel({
 }) {
   const router = useRouter();
   const listId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -145,6 +146,7 @@ export function SearchPanel({
       <div className="flex items-center gap-3 px-4">
         {leading}
         <input
+          ref={inputRef}
           id={inputId}
           type="text"
           inputMode="search"
@@ -175,7 +177,10 @@ export function SearchPanel({
                 <li key={suggestion.query}>
                   <button
                     type="button"
-                    onClick={() => updateQuery(suggestion.query)}
+                    onClick={() => {
+                      updateQuery(suggestion.query);
+                      inputRef.current?.focus();
+                    }}
                     className={chip}
                   >
                     {suggestion.label}
@@ -185,9 +190,16 @@ export function SearchPanel({
             </ul>
           </div>
         ) : ranked.length === 0 ? (
-          <p className="px-4 py-5 text-sm text-ink-3">
-            “{query}” böyiça natija topilmadi. Boşqa söz bilan qidiring.
-          </p>
+          <div className="px-4 py-5 text-sm text-ink-2">
+            <p>“{query}” böyiça natija topilmadi. Boşqa söz bilan qidiring.</p>
+            <Link
+              href="/countries"
+              onClick={() => onNavigate?.()}
+              className="mt-3 inline-flex min-h-11 items-center text-accent underline underline-offset-3"
+            >
+              Davlat qöllanmalarini köring
+            </Link>
+          </div>
         ) : (
           <>
             <p className="px-4 pt-3 pb-1 text-sm text-ink-3">
@@ -228,11 +240,11 @@ export function SearchPanel({
                             }`}
                           >
                             <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                              <span lang={doc.titleLang} className="font-medium text-ink">
-                                <Highlighted
-                                  text={doc.title}
-                                  tokens={tokens}
-                                />
+                              <span
+                                lang={doc.titleLang}
+                                className="font-medium text-ink"
+                              >
+                                <Highlighted text={doc.title} tokens={tokens} />
                               </span>
                               <span lang="uz" className="text-sm text-ink-3">
                                 {typeLabels[doc.type]}

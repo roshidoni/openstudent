@@ -19,12 +19,14 @@ export const metadata: Metadata = {
     template: `%s - ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  twitter: { card: "summary_large_image" },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
     title: `${siteConfig.name}: ${siteConfig.tagline}`,
     description: siteConfig.description,
     url: siteConfig.url,
+    locale: "uz_UZ",
   },
 };
 
@@ -42,10 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   }));
 
   return (
-    <html
-      lang="uz"
-      className={`${figtree.variable} h-full antialiased`}
-    >
+    <html lang="uz" className={`${figtree.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-canvas text-ink">
         <a
           lang="uz"

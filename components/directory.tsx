@@ -34,7 +34,11 @@ export function Directory({ groups }: { groups: DirectoryGroup[] }) {
               <li key={group.id}>
                 <a href={`#${group.id}`} className={chip}>
                   {group.guideHref ? (
-                    <CountryFlag flag={group.flag} name={group.name} size={14} />
+                    <CountryFlag
+                      flag={group.flag}
+                      name={group.name}
+                      size={14}
+                    />
                   ) : null}
                   {group.name}
                   <span className="text-ink-4">{group.items.length}</span>
@@ -84,7 +88,7 @@ export function Directory({ groups }: { groups: DirectoryGroup[] }) {
                       {item.title}
                     </span>
                     <span className="mt-1 text-sm text-ink-3">{item.meta}</span>
-                    <span className="mt-3 block text-[15px] leading-relaxed text-ink-2">
+                    <span className="mt-3 block text-base leading-relaxed text-ink-2">
                       {item.summary}
                     </span>
                     {item.lastReviewed ? (

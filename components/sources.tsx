@@ -12,7 +12,9 @@ export function Sources({
   if (!links?.length) return null;
   return (
     <div className="not-prose my-8">
-      <p lang="uz" className="mb-3 text-sm font-medium text-ink">{title}</p>
+      <p lang="uz" className="mb-3 text-sm font-medium text-ink">
+        {title}
+      </p>
       <ul className="space-y-2">
         {links.map((link) => (
           <li key={link.url} className="flex items-start gap-2 text-sm">
@@ -29,6 +31,7 @@ export function Sources({
               className={textLink}
             >
               {link.label}
+              <span className="sr-only"> (yangi oynada oçiladi)</span>
             </a>
           </li>
         ))}

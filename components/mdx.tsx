@@ -1,26 +1,32 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
+import type { ComponentPropsWithoutRef } from "react";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { Experience, Guidance, Official } from "./callouts";
 import { ContactOptions } from "./contact-options";
 import { Sources } from "./sources";
 import { Term } from "./term";
-import { VfsInvalidInputs } from "./vfs-invalid-inputs";
 
 import { MdxTable } from "./mdx-table";
 
 import { PrintGuide } from "./print-guide";
+import { BudgetWorksheet } from "./budget-worksheet";
+
+function SectionHeading(props: ComponentPropsWithoutRef<"h2">) {
+  return <h2 {...props} tabIndex={-1} />;
+}
 
 const components = {
+  h2: SectionHeading,
   table: MdxTable,
   PrintGuide,
+  BudgetWorksheet,
   ContactOptions,
   Official,
   Guidance,
   Experience,
   Sources,
   Term,
-  VfsInvalidInputs,
 };
 
 export function Mdx({ source }: { source: string }) {

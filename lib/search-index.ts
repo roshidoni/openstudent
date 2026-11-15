@@ -32,23 +32,33 @@ export function buildSearchIndex(): SearchDoc[] {
       type: "Country guide",
       lang: country.frontmatter.test ? "en" : "uz",
       group: country.frontmatter.name,
+      keywords: `${country.slug} ${country.frontmatter.title}`,
       body: mdxToPlainText(country.content).slice(0, BODY_LIMIT),
     });
     for (const section of getCountrySections(country.slug)) {
       docs.push({
-        title: `${country.frontmatter.name}: ${section.frontmatter.title}`,
+        title: section.frontmatter.title.startsWith(
+          `${country.frontmatter.name}:`,
+        )
+          ? section.frontmatter.title
+          : `${country.frontmatter.name}: ${section.frontmatter.title}`,
         description: section.frontmatter.description,
         url: `/countries/${country.slug}/${section.slug}`,
         type: "Country guide",
-        lang: country.frontmatter.test || section.frontmatter.test ? "en" : "uz",
+        lang:
+          country.frontmatter.test || section.frontmatter.test ? "en" : "uz",
         group: country.frontmatter.name,
+        keywords: `${country.slug} ${section.slug} ${section.frontmatter.navLabel}`,
         body: mdxToPlainText(section.content).slice(0, BODY_LIMIT),
       });
     }
   }
 
   const countryNames = new Map(
-    getAllCountries().map((country) => [country.slug, country.frontmatter.name]),
+    getAllCountries().map((country) => [
+      country.slug,
+      country.frontmatter.name,
+    ]),
   );
 
   for (const uni of getAllUniversities()) {

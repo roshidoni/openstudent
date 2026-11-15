@@ -11,11 +11,7 @@ import { btnSecondarySmall, wrap } from "@/lib/styles";
 
 const iconProps = { size: 18, weight: "regular" as const };
 
-export function SiteHeader({
-  navItems,
-}: {
-  navItems: NavItem[];
-}) {
+export function SiteHeader({ navItems }: { navItems: NavItem[] }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -38,9 +34,13 @@ export function SiteHeader({
     desktop.addEventListener("change", onResize);
 
     const background = Array.from(
-      document.querySelectorAll<HTMLElement>("body > main, body > footer, body > a[href='#main-content']"),
+      document.querySelectorAll<HTMLElement>(
+        "body > main, body > footer, body > a[href='#main-content']",
+      ),
     ).map((element) => ({ element, inert: element.inert }));
-    background.forEach(({ element }) => { element.inert = true; });
+    background.forEach(({ element }) => {
+      element.inert = true;
+    });
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -50,8 +50,12 @@ export function SiteHeader({
       }
       if (event.key !== "Tab") return;
       const controls = Array.from(
-        headerRef.current?.querySelectorAll<HTMLElement>("a[href], button") ?? [],
-      ).filter((element) => element.getClientRects().length > 0 && !element.closest("[inert]"));
+        headerRef.current?.querySelectorAll<HTMLElement>("a[href], button") ??
+          [],
+      ).filter(
+        (element) =>
+          element.getClientRects().length > 0 && !element.closest("[inert]"),
+      );
       const first = controls[0];
       const last = controls.at(-1);
       if (event.shiftKey && document.activeElement === first) {
@@ -66,12 +70,18 @@ export function SiteHeader({
     return () => {
       desktop.removeEventListener("change", onResize);
       document.removeEventListener("keydown", onKeyDown);
-      background.forEach(({ element, inert }) => { element.inert = inert; });
+      background.forEach(({ element, inert }) => {
+        element.inert = inert;
+      });
     };
   }, [menuOpen, closeMenu]);
 
   return (
-    <header ref={headerRef} data-menu-open={menuOpen} className="site-header relative z-40">
+    <header
+      ref={headerRef}
+      data-menu-open={menuOpen}
+      className="site-header relative z-40"
+    >
       <div className={`${wrap} flex h-16 items-center justify-between gap-4`}>
         <Link href="/" className="shrink-0">
           <Wordmark />
@@ -110,7 +120,7 @@ export function SiteHeader({
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            aria-label={menuOpen ? "Menyuni yopish" : "Menyuni ochish"}
+            aria-label={menuOpen ? "Menyuni yopiş" : "Menyuni oçiş"}
             className={`${btnSecondarySmall} size-10 px-0 lg:hidden`}
           >
             {menuOpen ? (
@@ -161,7 +171,7 @@ export function SiteHeader({
                   tabIndex={menuOpen ? undefined : -1}
                   className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 hover:bg-hover hover:text-accent"
                 >
-                  Hissa qoʻshish
+                  Hissa qöşiş
                 </Link>
               </li>
             </ul>

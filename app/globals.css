@@ -21,7 +21,8 @@
   --os-ink: #000000;
   --os-ink-2: rgb(0 0 0 / 64%);
   --os-ink-3: rgb(0 0 0 / 56%);
-  --os-ink-4: rgb(0 0 0 / 44%);
+  --os-ink-4: rgb(0 0 0 / 54%);
+  --os-control-line: rgb(0 0 0 / 44%);
   --os-line: rgb(0 0 0 / 10%);
   --os-line-strong: rgb(0 0 0 / 18%);
   --os-hover: rgb(0 0 0 / 5%);
@@ -96,8 +97,8 @@ body {
 
 .os-btn {
   box-shadow: var(--os-btn-shadow);
-  transition-property: color, background-color, border-color, box-shadow,
-    transform;
+  transition-property:
+    color, background-color, border-color, box-shadow, transform;
   transition-duration: 160ms;
   transition-timing-function: ease-out;
 }
@@ -118,24 +119,25 @@ body {
 }
 
 .os-btn-primary {
-  background-image: linear-gradient(rgb(255 255 255 / 9%), transparent);
-  --os-btn-shadow: inset 0 1px 0 rgb(255 255 255 / 16%),
-    0 1px 2px rgb(0 0 0 / 18%), 0 2px 5px -1px rgb(0 0 0 / 12%);
-  --os-btn-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 16%),
-    0 2px 4px rgb(0 0 0 / 18%), 0 4px 10px -2px rgb(0 0 0 / 14%);
-  --os-btn-shadow-active: inset 0 1px 3px rgb(0 0 0 / 40%);
-}
-
-.os-btn-secondary {
-  --os-btn-shadow: inset 0 -1px 0 rgb(0 0 0 / 5%), 0 1px 2px rgb(0 0 0 / 6%);
-  --os-btn-shadow-hover: inset 0 -1px 0 rgb(0 0 0 / 5%),
-    0 2px 5px rgb(0 0 0 / 8%);
-  --os-btn-shadow-active: inset 0 1px 2px rgb(0 0 0 / 10%);
+  --os-btn-shadow: none;
 }
 
 ::selection {
   background: var(--os-accent-line);
   color: var(--os-ink);
+}
+
+:where(input, textarea, select):not(
+  [type="checkbox"],
+  [type="radio"],
+  [type="hidden"],
+  [type="file"]
+) {
+  border-color: var(--os-control-line);
+}
+
+:where(input, textarea, select)[aria-invalid="true"] {
+  border-color: var(--os-error);
 }
 
 :where(input, textarea, select):not(
@@ -259,7 +261,9 @@ body {
   }
 
   .os-mobile-nav {
-    transition: opacity 220ms ease-out, visibility 220ms ease-out;
+    transition:
+      opacity 220ms ease-out,
+      visibility 220ms ease-out;
   }
 }
 
@@ -408,9 +412,14 @@ body {
   letter-spacing: -0.045em;
 }
 .site-header nav a {
-  font-size: 18px;
+  font-size: 16px;
   border-radius: 0;
   color: #111;
+}
+.site-header .os-btn {
+  min-height: 44px;
+  box-shadow: none;
+  background-image: none;
 }
 .site-header > div:first-child button[aria-controls="mobile-nav"] {
   border: 0;
@@ -445,16 +454,27 @@ body {
 
 @media print {
   body:has(.os-print-guide) {
-    nav, footer, header:has(nav), aside:has(nav), details, .os-print-guide, a[href="#main-content"] {
+    nav,
+    footer,
+    header:has(nav),
+    aside:has(nav),
+    details,
+    .os-print-guide,
+    a[href="#main-content"] {
       display: none !important;
     }
-    main .grid:has(> article) { display: block; }
-    .prose li { break-inside: avoid; }
+    main .guide-reading-layout {
+      display: block;
+    }
+    .prose li {
+      break-inside: avoid;
+    }
   }
 }
 
 /* Reading measure stays narrow; tables retain the article's available width. */
-.reading-content > :where(p, ul, ol, blockquote, h2, h3, h4, aside, details, dl) {
+.reading-content
+  > :where(p, ul, ol, blockquote, h2, h3, h4, aside, details, dl) {
   max-width: 36rem;
 }
 

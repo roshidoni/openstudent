@@ -64,10 +64,16 @@ export function SearchDialog({ onOpen }: { onOpen?: () => void }) {
     if (!open || resources) return;
     let active = true;
     loadSearchResources().then(
-      (loaded) => { if (active) setResources(loaded); },
-      () => { if (active) setLoadFailed(true); },
+      (loaded) => {
+        if (active) setResources(loaded);
+      },
+      () => {
+        if (active) setLoadFailed(true);
+      },
     );
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [open, resources, attempt]);
 
   const openDialog = () => {
@@ -131,8 +137,8 @@ export function SearchDialog({ onOpen }: { onOpen?: () => void }) {
       lang="uz"
       type="button"
       onClick={() => setOpen(false)}
-      aria-label="Qidiruvni yopish"
-      className="flex size-9 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors duration-200 ease-out hover:bg-hover hover:text-ink"
+      aria-label="Qidiruvni yopiş"
+      className="flex size-11 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors duration-200 ease-out hover:bg-hover hover:text-ink"
     >
       <XIcon {...iconProps} aria-hidden="true" />
     </button>
@@ -146,12 +152,12 @@ export function SearchDialog({ onOpen }: { onOpen?: () => void }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={dialogId}
-        aria-label="Qidirish"
+        aria-label="Qidiriş"
         className={`${btnSecondarySmall} font-normal`}
       >
         <MagnifyingGlassIcon {...iconProps} aria-hidden="true" />
-        <span className="hidden sm:inline">Qidirish</span>
-        <kbd className="hidden rounded border border-line px-1.5 py-0.5 font-sans text-[11px] font-normal text-ink-3 lg:inline">
+        <span className="hidden sm:inline">Qidiriş</span>
+        <kbd className="hidden border border-line px-1.5 py-0.5 font-sans text-[13px] font-normal text-ink-3 xl:inline">
           {modKey}K
         </kbd>
       </button>
@@ -164,7 +170,7 @@ export function SearchDialog({ onOpen }: { onOpen?: () => void }) {
         onClose={() => setOpen(false)}
       >
         <h2 id={titleId} className="sr-only">
-          Qidirish
+          Qidiriş
         </h2>
         {open && Panel && resources ? (
           <Panel
@@ -191,12 +197,17 @@ export function SearchDialog({ onOpen }: { onOpen?: () => void }) {
                   <button
                     type="button"
                     className={`${btnSecondarySmall} mt-3`}
-                    onClick={() => { setLoadFailed(false); setAttempt((value) => value + 1); }}
+                    onClick={() => {
+                      setLoadFailed(false);
+                      setAttempt((value) => value + 1);
+                    }}
                   >
                     Qayta uriniş
                   </button>
                 </>
-              ) : <p role="status">Qidiruv yuklanmoqda…</p>}
+              ) : (
+                <p role="status">Qidiruv yuklanmoqda…</p>
+              )}
             </div>
             {closeButton}
           </div>

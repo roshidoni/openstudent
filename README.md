@@ -30,6 +30,8 @@ personal experience.
   with its own page linked back to its country guide.
 - Inline explanations for unfamiliar terms (apostille, residence permit,
   proof of funds) with Uzbek equivalents, available directly in the text.
+- Application templates, printable country checklists, and a browser-only
+  budget worksheet using the student's own amounts in a single currency.
 - Breadcrumbs, a per-guide section menu with on-page headings, and
   previous/next links on every guide page.
 - Site-wide search using an index generated from published MDX content.
@@ -63,9 +65,15 @@ cp .env.example .env.local
 - `REPORT_WEBHOOK_URL` — optional endpoint that receives submitted correction
   reports as JSON.
 
-Correction reports are also written to `data/reports/` when the runtime has a
-writable filesystem. On ephemeral or serverless hosting, configure
-`REPORT_WEBHOOK_URL` for durable delivery.
+Correction reports are sent to `REPORT_WEBHOOK_URL` when configured; otherwise
+they are written to `data/reports/`. The form confirms success only after the
+webhook returns a successful response or the local write completes. Delivery
+failures leave the message in the form for retrying. On ephemeral or serverless
+hosting, configure `REPORT_WEBHOOK_URL` for durable delivery; local files do not
+persist there.
+
+The correction form requires JavaScript. Unsent text stays in the open page's
+memory while retrying; it is not saved across a reload.
 
 ## Project structure
 

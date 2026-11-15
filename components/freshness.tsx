@@ -13,7 +13,10 @@ export function LastReviewed({ date }: { date?: string }) {
   const parsed = Date.parse(date + " UTC");
   const label = Number.isNaN(parsed) ? date : reviewDateFormat.format(parsed);
   return (
-    <span lang="uz" className="inline-flex items-center gap-1.5 text-sm text-ink-3">
+    <span
+      lang="uz"
+      className="inline-flex items-center gap-1.5 text-sm text-ink-3"
+    >
       <Clock size={14} weight="regular" aria-hidden="true" />
       Tekşirilgan sana: {label}
     </span>
@@ -21,7 +24,7 @@ export function LastReviewed({ date }: { date?: string }) {
 }
 
 export function ReportOutdated({ pageTitle }: { pageTitle: string }) {
-  return <ReportForm pageTitle={pageTitle} />;
+  return <ReportForm key={pageTitle} pageTitle={pageTitle} />;
 }
 
 export function GuideFreshness({
@@ -38,10 +41,14 @@ export function GuideFreshness({
       {sources && sources.length > 0 ? (
         <details className="group text-sm">
           <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
-            Tekşirilgan rasmiy manbalar ({sources.length})
-            <CaretDown size={14} aria-hidden="true" className="transition-transform group-open:rotate-180" />
+            Sahifa manbalari ({sources.length})
+            <CaretDown
+              size={14}
+              aria-hidden="true"
+              className="transition-transform group-open:rotate-180"
+            />
           </summary>
-          <Sources links={sources} title="Rasmiy manbalar" />
+          <Sources links={sources} title="Sahifada foydalanilgan manbalar" />
         </details>
       ) : null}
     </div>

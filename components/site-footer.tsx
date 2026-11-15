@@ -16,7 +16,7 @@ export type FooterCountry = {
 };
 
 const linkClass =
-  "inline-flex items-center gap-2 rounded-sm text-sm text-ink-2 transition-colors duration-200 ease-out hover:text-accent";
+  "inline-flex min-h-11 items-center gap-2 rounded-sm text-sm text-ink-2 transition-colors duration-200 ease-out hover:text-accent";
 
 export function SiteFooter({
   navItems,
@@ -44,7 +44,7 @@ export function SiteFooter({
 
         <nav aria-label="Davlatlar">
           <p className="mb-3 text-sm font-medium text-ink">Davlatlar</p>
-          <ul className="space-y-2">
+          <ul>
             {countries.map((country) => (
               <li key={country.slug}>
                 <Link href={`/countries/${country.slug}`} className={linkClass}>
@@ -62,7 +62,7 @@ export function SiteFooter({
 
         <nav aria-label="Sayt bölimlari">
           <p className="mb-3 text-sm font-medium text-ink">Örganing</p>
-          <ul className="space-y-2">
+          <ul>
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link lang="uz" href={item.href} className={linkClass}>
@@ -75,7 +75,7 @@ export function SiteFooter({
 
         <nav aria-label="Loyiha">
           <p className="mb-3 text-sm font-medium text-ink">Loyiha</p>
-          <ul className="space-y-2">
+          <ul>
             {footerNav.map((item) => (
               <li key={item.href}>
                 <Link lang="uz" href={item.href} className={linkClass}>
@@ -89,9 +89,9 @@ export function SiteFooter({
 
       <div className="border-t border-line">
         <div className={`${wrap} py-4`}>
-          <p className="text-xs leading-relaxed text-ink-3">
-            Ariza topşirişdan oldin talablarni rasmiy manbadan tekşiring. © {new Date().getFullYear()}{" "}
-            {siteConfig.name}.
+          <p className="text-[13px] leading-relaxed text-ink-3">
+            Ariza topşirişdan oldin talablarni rasmiy manbadan tekşiring. ©{" "}
+            {new Date().getFullYear()} {siteConfig.name}.
           </p>
         </div>
       </div>

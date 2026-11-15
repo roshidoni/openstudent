@@ -1,6 +1,7 @@
 "use client";
 
 import { Popover } from "@base-ui/react/popover";
+import { XIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import type { GlossaryTerm } from "@/lib/content";
 
@@ -29,13 +30,25 @@ export function TermPopover({
           collisionPadding={12}
           className="z-50"
         >
-          <Popover.Popup lang="uz" className="w-[min(20rem,calc(100vw-1.5rem))] origin-(--transform-origin) rounded-xl border border-line-strong bg-canvas p-4 text-left shadow-[0_12px_32px_rgb(0_0_0/0.12),0_2px_6px_rgb(0_0_0/0.06)] outline-none transition-[opacity,transform] duration-150 ease-out data-[ending-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.98] data-[starting-style]:opacity-0">
-            <Popover.Title lang="en" className="text-[15px] font-medium text-ink">
+          <Popover.Popup
+            lang="uz"
+            className="relative w-[min(20rem,calc(100vw-1.5rem))] origin-(--transform-origin) rounded-xl border border-line-strong bg-canvas p-4 text-left shadow-[0_12px_32px_rgb(0_0_0/0.12),0_2px_6px_rgb(0_0_0/0.06)] outline-none transition-[opacity,transform] duration-150 ease-out data-[ending-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.98] data-[starting-style]:opacity-0"
+          >
+            <Popover.Close
+              aria-label="Atama izohini yopiş"
+              className="absolute right-1 top-1 flex size-11 items-center justify-center rounded-md text-ink-2 hover:bg-hover hover:text-ink"
+            >
+              <XIcon size={18} aria-hidden="true" />
+            </Popover.Close>
+            <Popover.Title
+              lang="en"
+              className="pr-9 text-base font-medium text-ink"
+            >
               {term.term}
             </Popover.Title>
             {term.uz ? (
               <p className="mt-0.5 text-sm text-ink-3">
-                Oʻzbekcha: <span lang="uz">{term.uz}</span>
+                Özbekça: <span lang="uz">{term.uz}</span>
               </p>
             ) : null}
             <Popover.Description className="mt-2 text-sm leading-relaxed text-ink-2">

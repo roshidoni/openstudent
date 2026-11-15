@@ -1,4 +1,3 @@
-import { CaretDown } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { CountryFlag } from "./country-flag";
 import type { FlagSpec } from "@/lib/content";
@@ -38,47 +37,6 @@ export function GuideNav({
       aria-label={`${countryName} qöllanmasi bölimlari`}
       className="lg:sticky lg:top-24 lg:-mx-2 lg:max-h-[calc(100dvh-7rem)] lg:overflow-x-hidden lg:overflow-y-auto lg:px-2 lg:pb-6"
     >
-      <details className="group lg:hidden">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl border border-line-strong bg-canvas px-3 py-2 transition-colors duration-200 ease-out hover:bg-hover [&::-webkit-details-marker]:hidden">
-          <span className="flex min-w-0 items-center gap-3">
-            <CountryFlag flag={flag} name={countryName} size={20} />
-            <span className="min-w-0 text-sm font-medium text-ink">
-              {countryName} · Bölimlar
-            </span>
-          </span>
-          <span className="flex shrink-0 items-center gap-1.5 text-xs text-ink-3">
-            {items.length} bölim
-            <CaretDown
-              size={14}
-              weight="bold"
-              aria-hidden="true"
-              className="transition-transform duration-200 ease-out group-open:rotate-180"
-            />
-          </span>
-        </summary>
-        <ul className="mt-2 rounded-xl border border-line p-1.5">
-          {items.map((item) => {
-            const active = item.href === currentHref;
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  lang={item === items[0] ? "uz" : contentLanguage}
-                  aria-current={active ? "page" : undefined}
-                  className={`os-press block rounded-lg px-3 py-2.5 text-sm transition-colors duration-200 ease-out ${
-                    active
-                      ? "bg-accent-wash font-medium text-accent"
-                      : "text-ink-2 hover:bg-hover hover:text-accent"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </details>
-
       <div className="hidden lg:block">
         <Link
           href={overviewHref}
@@ -89,7 +47,9 @@ export function GuideNav({
             <span className="block truncate text-sm font-medium text-ink">
               {countryName}
             </span>
-            <span className="block text-xs text-ink-3">Davlat qöllanmasi</span>
+            <span className="block text-[13px] text-ink-3">
+              Davlat qöllanmasi
+            </span>
           </span>
         </Link>
 
@@ -111,7 +71,10 @@ export function GuideNav({
                   {item.label}
                 </Link>
                 {active && showHeadings ? (
-                  <ul aria-label="Şu sahifada" className="mb-2 ml-4 mt-0.5 space-y-0.5">
+                  <ul
+                    aria-label="Şu sahifada"
+                    className="mb-2 ml-4 mt-0.5 space-y-0.5"
+                  >
                     {pageHeadings.map((heading) => (
                       <li key={heading.id}>
                         <a

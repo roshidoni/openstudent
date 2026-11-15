@@ -8,13 +8,15 @@ import {
 } from "@/lib/site";
 import credits from "@/public/images/home/credits.json";
 import polandCredits from "@/public/images/home/poland-credits.json";
+import malaysiaCredits from "@/public/images/home/malaysia-credits.json";
 
 const homeCredits = [
   ...credits.filter(
     ({ file }) =>
       file.endsWith("/university.jpg") || file.endsWith("/housing.jpg"),
   ),
-  ...polandCredits,
+  ...polandCredits.filter(({ file }) => file.endsWith("/poland-warsaw.jpg")),
+  ...malaysiaCredits,
 ];
 
 export function HomeFooter({
@@ -65,8 +67,8 @@ export function HomeFooter({
         </Link>
         <div className="home-footer-bottom">
           <p>
-            Talablar özgarişi mumkin. Ariza topşirişdan oldin talab va muddatlarni
-            qöllanmadagi rasmiy havolalar orqali tekşiring.
+            Talablar özgarişi mumkin. Ariza topşirişdan oldin talab va
+            muddatlarni qöllanmadagi rasmiy havolalar orqali tekşiring.
           </p>
           <p>
             © {new Date().getFullYear()} {siteConfig.name}
