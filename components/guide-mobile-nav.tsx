@@ -67,7 +67,13 @@ export function GuideMobileNav({
         details.querySelector("summary")?.focus();
       }}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
+        // Safari can blur the summary before a tapped link receives its click.
+        if (
+          event.relatedTarget &&
+          !event.currentTarget.contains(event.relatedTarget)
+        ) {
+          closeMenus();
+        }
       }}
     >
       <details name={groupName}>
