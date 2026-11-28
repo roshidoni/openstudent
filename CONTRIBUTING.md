@@ -32,6 +32,11 @@ application code.
 5. **Write plainly.** Short sentences, concrete numbers, no sales language,
    no fake urgency, no "guaranteed" anything.
 
+On a country guide, wrap the opening answer in `<GuideLead>` to use that sentence
+as the introduction on phones. For a two-column price or fee comparison, wrap
+the Markdown table in `<AmountTable>`, leaving a blank line on each side of the
+table. Phones then show the column headings and align the amounts on the right.
+
 ### Editing an existing page
 
 1. Find the file (URLs mirror the folder structure — for example,
@@ -57,33 +62,26 @@ Create `content/countries/<slug>/` with:
     direction: horizontal # or vertical
   ```
 
-- One `.mdx` file per section (admissions, documents, visa, money,
-  scholarships, living, faq). Frontmatter requires `title`, `navLabel`,
-  `description`, `order` (navigation position), `lastReviewed`, `sources`.
+- Create the nine sections used by the published guides in `admissions.mdx`,
+  `documents.mdx`, `visa.mdx`, `money.mdx`, `scholarships.mdx`, `living.mdx`,
+  `faq.mdx`, `checklist.mdx`, and `official-links.mdx`. Each section needs
+  `title`, `navLabel`, `description`, `order` (navigation position),
+  `lastReviewed`, and `sources` in its frontmatter.
 
 The country automatically appears in `/countries`, the footer, search, and
 the sitemap. Its overview page lists the section cards plus every
-university and scholarship whose `country` matches the folder name. A new
+scholarship whose `country` matches the folder name. A new
 country guide should be **complete** before it is merged — an empty
 skeleton is worse for students than no page.
 
 ### Test content
 
-Folders and files whose slug starts with `test-` hold made-up preview
-content (`[TEST]` in every name, `test: true` in frontmatter). Test pages
-show a notice and are marked `noindex`. Public listings, navigation, site
-search, and the sitemap exclude them. Direct preview URLs remain available
-for development review. Use `test: true` or a `test-` slug to keep previews
-out of public discovery.
-
-### Adding a university
-
-Add one file to `content/universities/` with `name`, `title`,
-`description`, `country` (country folder name), `city`, `officialWebsite`,
-`summary`, `lastReviewed`, and `sources`. Only add a university when there is
-enough useful, verified information to help applicants. Link to the country
-guide instead of duplicating country-level information (visa, money,
-housing).
+For a fictional country or scholarship, prefix its slug with `test-` and its
+display name with `[TEST]`. Set `test: true` in the country's `index.mdx`
+or the scholarship's own frontmatter. Either the slug prefix or the flag
+excludes the entry from public listings, site search, and the sitemap.
+The flag also adds a preview notice and `noindex` metadata to the direct
+URL. Country sections inherit the flag from their country overview.
 
 ### Adding a scholarship
 
@@ -131,8 +129,10 @@ The available variables are:
 - `REPORT_WEBHOOK_URL` — optional endpoint that receives correction reports as
   JSON. Use this for durable delivery on ephemeral or serverless hosts.
 
-Correction reports are also written to `data/reports/` when the runtime has a
-writable filesystem.
+With `REPORT_WEBHOOK_URL` set, the app sends each report to the webhook.
+If delivery fails, the form keeps the text so the contributor can retry.
+With the variable unset, the app saves each report as a JSON file in
+`data/reports/`, which requires a writable filesystem.
 
 ### Development commands
 
@@ -159,5 +159,4 @@ routes and catches invalid imports, MDX, and TypeScript errors.
 ### Out of scope for Version 1
 
 Authentication, user accounts, forums, comments, voting, dashboards, and
-recommendation systems. Please don't open PRs adding these yet — see the
-product spec for the Version 1 boundary.
+recommendation systems. See the [Version 1 project scope](./README.md#project-scope).

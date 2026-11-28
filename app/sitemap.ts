@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import {
   getAllCountries,
   getAllScholarships,
-  getAllUniversities,
   getCountrySections,
 } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
@@ -11,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/countries",
-    "/universities",
     "/scholarships",
     "/resources",
     "/start",
@@ -29,10 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         .map((section) => `/countries/${country.slug}/${section.slug}`),
     ]);
 
-  const universityRoutes = getAllUniversities()
-    .filter((university) => !university.frontmatter.test)
-    .map((university) => `/universities/${university.slug}`);
-
   const scholarshipRoutes = getAllScholarships()
     .filter((scholarship) => !scholarship.frontmatter.test)
     .map((scholarship) => `/scholarships/${scholarship.slug}`);
@@ -40,7 +34,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...countryRoutes,
-    ...universityRoutes,
     ...scholarshipRoutes,
   ].map((route) => ({
     url: `${siteConfig.url}${route}`,

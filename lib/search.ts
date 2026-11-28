@@ -1,5 +1,5 @@
 export type SearchDocType =
-  "Country guide" | "University" | "Scholarship" | "Resource" | "Page";
+  "Country guide" | "Scholarship" | "Resource" | "Page";
 
 export type SearchDoc = {
   title: string;
@@ -28,7 +28,6 @@ export type SearchGroup = {
 
 const TYPE_WEIGHT: Record<SearchDocType, number> = {
   "Country guide": 5,
-  University: 4,
   Scholarship: 3,
   Resource: 2,
   Page: 1,

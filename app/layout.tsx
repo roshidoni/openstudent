@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { getAllCountries, getAllUniversities } from "@/lib/content";
-import { siteConfig, visiblePrimaryNav } from "@/lib/site";
+import { getAllCountries } from "@/lib/content";
+import { primaryNav, siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -36,7 +36,6 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const navItems = visiblePrimaryNav(getAllUniversities().length > 0);
   const footerCountries = getAllCountries().map((country) => ({
     slug: country.slug,
     name: country.frontmatter.name,
@@ -53,11 +52,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Asosiy matnga ötiş
         </a>
-        <SiteHeader navItems={navItems} />
+        <SiteHeader navItems={primaryNav} />
         <main id="main-content" lang="uz" className="flex-1">
           {children}
         </main>
-        <SiteFooter navItems={navItems} countries={footerCountries} />
+        <SiteFooter navItems={primaryNav} countries={footerCountries} />
       </body>
     </html>
   );

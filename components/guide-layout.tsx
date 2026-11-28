@@ -47,8 +47,12 @@ export function GuideLayout({
   const headings = getPageHeadings(mdxSource);
 
   return (
-    <div lang={test ? "en" : "uz"} className={`${wrap} py-5 lg:py-14`}>
-      <Breadcrumbs items={breadcrumbs} className="mb-4 lg:mb-8" />
+    <div lang={test ? "en" : "uz"} className={`guide-page ${wrap} py-5 lg:py-14`}>
+      <Breadcrumbs
+        items={breadcrumbs}
+        mobileParentOnly
+        className="guide-breadcrumbs mb-4 lg:mb-8"
+      />
       <div className="guide-reading-layout lg:grid lg:grid-cols-[13.75rem_minmax(0,1fr)] lg:gap-16">
         <GuideMobileNav
           key={currentHref}

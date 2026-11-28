@@ -1,8 +1,8 @@
 # OpenStudent
 
-Open Student is a free information website that helps students understand and complete studying abroad independently — without a consultancy. Version 1 is static MDX: country guides, university pages, scholarships, and official resources. Country guides for Latvia and Poland are currently published. Add another country by creating a complete folder under `content/countries/`; the app already lists whatever is there.
+Open Student is a free information website that helps students understand and complete studying abroad independently — without a consultancy. Version 1 is static MDX: country guides, scholarships, and official resources. Country guides for Latvia, Poland, and Malaysia are currently published. Add another country by creating a complete folder under `content/countries/`; the app already lists whatever is there.
 
-The product promise: students can do this themselves; the site helps them understand how. Write for people making their own decisions. Label claims with `<Official>`, `<Guidance>`, or `<Experience>`. Link official sources next to requirements. University pages link to the country guide instead of duplicating visa, money, or housing.
+The product promise: students can do this themselves; the site helps them understand how. Write for people making their own decisions. Label claims with `<Official>`, `<Guidance>`, or `<Experience>`. Link official sources next to requirements. University profiles in `content/universities/` are reserved for a future release.
 
 Version 1 stays an information site: no authentication, accounts, forums, comments, dashboards, or recommendations.
 

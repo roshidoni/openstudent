@@ -23,7 +23,6 @@ import { chip } from "@/lib/styles";
 
 const typeLabels: Record<SearchDoc["type"], string> = {
   "Country guide": "Davlat qöllanmasi",
-  University: "Universitet",
   Scholarship: "Stipendiya",
   Resource: "Manba",
   Page: "Sahifa",

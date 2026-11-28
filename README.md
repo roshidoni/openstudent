@@ -4,7 +4,7 @@
 
 Open Student is a free, student-first information platform that helps people
 study abroad independently through practical guides, scholarship information,
-university information, and links to official resources.
+and links to official resources.
 
 The project exists because studying abroad should be understandable without a
 consultancy. It organizes scattered requirements into clear steps while
@@ -13,8 +13,8 @@ personal experience.
 
 > **Current scope:** Version 1 publishes complete country guides for Latvia, Poland, and Malaysia,
 > written primarily for applicants from Uzbekistan. The content model supports
-> additional countries and universities, but incomplete guide skeletons are
-> intentionally not published. Countries, universities, and scholarships
+> additional country guides, but incomplete guide skeletons are
+> intentionally not published. Countries and scholarships
 > named `[TEST]` (slugs starting with `test-`) are made-up previews of a
 > multi-country site; they are excluded from public listings and site search.
 > Direct preview URLs remain available with a test notice and noindex metadata.
@@ -26,7 +26,7 @@ personal experience.
 - Clear labels that separate official requirements, Open Student guidance,
   and personal student experience.
 - Sources beside claims that can change, plus a visible last-reviewed date.
-- Scholarship and university directories grouped by country, each entry
+- A scholarship directory grouped by country, each entry
   with its own page linked back to its country guide.
 - Inline explanations for unfamiliar terms (apostille, residence permit,
   proof of funds) with Uzbek equivalents, available directly in the text.
@@ -80,13 +80,12 @@ memory while retrying; it is not saved across a reload.
 ```text
 app/                         Next.js routes, metadata, and server actions
   countries/                 Country directory and guide routes
-  universities/              University directory and detail routes
   scholarships/              Scholarship directory and detail routes
   contribute/                Contribution and correction-report page
 components/                  Shared UI, navigation, search, and MDX components
 content/
   countries/<slug>/          Country overview and section MDX files
-  universities/              One MDX file per university, when available
+  universities/              Unpublished university profiles kept for future use
   scholarships/              One MDX file per scholarship
   pages/                     Standalone editorial pages
   glossary.json              Definitions and aliases for inline term popovers
@@ -138,12 +137,10 @@ explanation: `You need an <Term>apostille</Term> on your diploma.` Terms are
 defined in `content/glossary.json`.
 
 Fees, deadlines, immigration rules, and other changing requirements must cite
-an official source. University pages should link to their country guide rather
-than duplicating country-level visa, money, or housing information.
+an official source.
 
 Read [CONTRIBUTING.md](./CONTRIBUTING.md) for required frontmatter, editorial
-standards, and instructions for adding countries, universities, and
-scholarships.
+standards, and instructions for adding countries and scholarships.
 
 ## Project scope
 
@@ -159,7 +156,7 @@ You do not need to be a developer to contribute. Useful contributions include:
 - adding or improving an official source;
 - clarifying confusing guidance;
 - sharing first-hand student experience with the correct label;
-- completing a new country, university, or scholarship guide; and
+- completing a new country or scholarship guide; and
 - improving the application, accessibility, or documentation.
 
 Before opening a pull request:
@@ -178,7 +175,7 @@ the bottom of the relevant page and include an official source when possible.
 
 - [Contribution guide](./CONTRIBUTING.md) — setup, editorial rules, and content
   schemas
-  principles, boundaries, and information model
+- [Writing guide](./docs/writing.md) — Uzbek spelling, terminology, and translation
 - [Agent guidance](./AGENTS.md) — repository conventions for coding agents
 
 ## License

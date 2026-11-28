@@ -1,4 +1,4 @@
-import { CaretRight } from "@phosphor-icons/react/ssr";
+import { ArrowLeft, CaretRight } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -13,14 +13,27 @@ export type Crumb = {
 export function Breadcrumbs({
   items,
   className,
+  mobileParentOnly = false,
 }: {
   items: Crumb[];
   className?: string;
+  mobileParentOnly?: boolean;
 }) {
   const crumbs: Crumb[] = [{ label: "Boş sahifa", href: "/" }, ...items];
+  const parent = mobileParentOnly ? crumbs.at(-2) : undefined;
 
   return (
     <nav lang="uz" aria-label="Sahifa manzili" className={className}>
+      {parent?.href && (
+        <Link
+          href={parent.href}
+          lang={parent.lang}
+          className="guide-parent-link hidden min-h-11 w-fit items-center gap-2 text-sm font-medium text-ink-2 hover:text-accent"
+        >
+          <ArrowLeft size={16} aria-hidden="true" />
+          {parent.label}
+        </Link>
+      )}
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-ink-3">
         {crumbs.map((crumb, index) => {
           const current = index === crumbs.length - 1;

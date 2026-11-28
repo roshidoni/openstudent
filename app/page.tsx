@@ -38,8 +38,8 @@ const preparation = [
   {
     title: "Avval dasturni tanlang.",
     body: "Öqiş tili, qabul talablari va ariza muddatini universitet saytida tekşiring. Bir neçta dasturni yonma-yon soliştiring.",
-    href: "/universities",
-    label: "Universitet qöllanmalari",
+    href: "/resources",
+    label: "Dastur izlaş uçun rasmiy manbalar",
   },
   {
     title: "Xarajatlarni hisoblang.",
@@ -124,6 +124,18 @@ export default function HomePage() {
               <Link href="#countries" className="home-button">
                 Qöllanmani tanlang <span aria-hidden="true">↓</span>
               </Link>
+              <nav className="home-destinations" aria-label="Davlat qöllanmalari">
+                {countries.map(({ slug, frontmatter: { name, flag } }) => (
+                  <Link
+                    key={slug}
+                    href={`/countries/${slug}`}
+                    aria-label={`${name} qöllanmasi`}
+                  >
+                    <CountryFlag flag={flag} name={name} size={16} />
+                    {name}
+                  </Link>
+                ))}
+              </nav>
               <Link href="/start" className="home-text-link">
                 Qayerdan boşlayman?
               </Link>

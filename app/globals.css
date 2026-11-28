@@ -425,7 +425,6 @@ html:has(.os-search-dialog[open]) {
 .site-header nav a {
   font-size: 16px;
   border-radius: 0;
-  color: #111;
 }
 .site-header .os-btn {
   min-height: 44px;
@@ -452,6 +451,7 @@ html:has(.os-search-dialog[open]) {
   .site-header #mobile-nav a {
     font-size: 28px;
     min-height: 56px;
+    color: #111;
   }
 }
 @media (max-width: 700px) {
@@ -494,42 +494,84 @@ html:has(.os-search-dialog[open]) {
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 639px) {
-  .reading-table,
-  .reading-table tbody,
-  .reading-table tr,
-  .reading-table td {
-    display: block;
-    width: 100%;
+@media (max-width: 639px), (orientation: landscape) and (max-height: 480px) and (width < 64rem) {
+  .guide-page {
+    padding-top: 0.25rem;
   }
-
-  .reading-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .reading-table tbody tr {
-    margin-block: 1.5rem;
-  }
-
-  .reading-table tbody td {
-    border: 0;
-    padding: 0.5rem 0;
-  }
-
-  .reading-table tbody td:first-child {
-    font-weight: 600;
-    color: var(--os-ink);
-  }
-
-  .reading-table:not([data-columns="2"]) tbody td:not(:first-child)::before {
-    content: attr(data-label);
-    display: block;
+  .guide-breadcrumbs {
     margin-bottom: 0.25rem;
-    font-weight: 500;
+  }
+  .guide-parent-link {
+    display: inline-flex;
+  }
+  .guide-parent-link + ol {
+    display: none;
+  }
+  .guide-reading-layout article:has(.guide-lead) .page-description {
+    display: none;
+  }
+  .guide-lead {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
     color: var(--os-ink);
+  }
+}
+
+@media (max-width: 639px) {
+  .reading-table:not(.amount-table *) {
+    &, tbody, tr, td {
+      display: block;
+      width: 100%;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tbody tr {
+      margin-block: 1.5rem;
+    }
+    tbody td {
+      border: 0;
+      padding: 0.5rem 0;
+    }
+    tbody td:first-child {
+      font-weight: 600;
+      color: var(--os-ink);
+    }
+    &:not([data-columns="2"]) tbody td:not(:first-child)::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.25rem;
+      font-weight: 500;
+      color: var(--os-ink);
+    }
+  }
+
+  .amount-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+  .amount-table :is(th, td) {
+    padding: 0.5rem 0;
+    text-align: start;
+  }
+  .amount-table th {
+    border-bottom: 1px solid var(--os-line-strong);
+    color: var(--os-ink);
+    font-weight: 600;
+  }
+  .amount-table tr + tr td {
+    border-top: 1px solid var(--os-line);
+  }
+  .amount-table :is(th, td):last-child {
+    padding-inline-start: 0.875rem;
+    text-align: end;
   }
 }

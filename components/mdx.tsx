@@ -16,9 +16,19 @@ function SectionHeading(props: ComponentPropsWithoutRef<"h2">) {
   return <h2 {...props} tabIndex={-1} />;
 }
 
+function GuideLead({ children }: ComponentPropsWithoutRef<"span">) {
+  return <span className="guide-lead">{children}</span>;
+}
+
+function AmountTable({ children }: ComponentPropsWithoutRef<"div">) {
+  return <div className="amount-table">{children}</div>;
+}
+
 const components = {
   h2: SectionHeading,
   table: MdxTable,
+  GuideLead,
+  AmountTable,
   PrintGuide,
   BudgetWorksheet,
   ContactOptions,

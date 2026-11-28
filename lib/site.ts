@@ -27,16 +27,9 @@ export const countryDisplayNames: Record<string, string> = {
 
 export const primaryNav: NavItem[] = [
   { label: "Davlatlar", href: "/countries" },
-  { label: "Universitetlar", href: "/universities" },
   { label: "Stipendiyalar", href: "/scholarships" },
   { label: "Manbalar", href: "/resources" },
 ];
-
-/** Hide empty catalog sections from primary navigation. */
-export function visiblePrimaryNav(hasUniversities: boolean): NavItem[] {
-  if (hasUniversities) return primaryNav;
-  return primaryNav.filter((item) => item.href !== "/universities");
-}
 
 export const footerNav = [
   { label: "Tayyorgarlikni boşlaş", href: "/start" },

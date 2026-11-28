@@ -1,11 +1,10 @@
-import { ArrowRight, GraduationCap, Money } from "@phosphor-icons/react/ssr";
+import { ArrowRight, Money } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type {
   ContentEntry,
   CountrySectionFrontmatter,
   ScholarshipFrontmatter,
-  UniversityFrontmatter,
 } from "@/lib/content";
 import { countryHubIds } from "@/lib/guide-nav";
 import { cardLink, textLink } from "@/lib/styles";
@@ -129,44 +128,15 @@ export function CountryDirectory({
   countrySlug,
   countryName,
   sections,
-  universities,
   scholarships,
 }: {
   countrySlug: string;
   countryName: string;
   sections: ContentEntry<CountrySectionFrontmatter>[];
-  universities: ContentEntry<UniversityFrontmatter>[];
   scholarships: ContentEntry<ScholarshipFrontmatter>[];
 }) {
   return (
     <div lang="uz" className="mt-4 border-t border-line pt-2">
-      <HubSection
-        id={countryHubIds.universities}
-        title={`${countryName} universitetlari`}
-        icon={<GraduationCap {...iconProps} />}
-        allHref="/universities"
-        allLabel="Barça universitetlar"
-      >
-        {universities.length > 0 ? (
-          <ul className="space-y-3">
-            {universities.map((university) => (
-              <HubRow
-                key={university.slug}
-                href={`/universities/${university.slug}`}
-                title={university.frontmatter.name}
-                meta={university.frontmatter.city}
-                summary={university.frontmatter.summary}
-                test={university.frontmatter.test}
-              />
-            ))}
-          </ul>
-        ) : sections.some(({ slug }) => slug === "admissions") ? (
-          <EmptyHubNote>
-            <Link href={`/countries/${countrySlug}/admissions`} className={textLink}>Qabul tartibi va rasmiy dastur manbalarini oçing.</Link>
-          </EmptyHubNote>
-        ) : null}
-      </HubSection>
-
       <HubSection
         id={countryHubIds.scholarships}
         title={`${countryName} stipendiyalari`}

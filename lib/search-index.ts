@@ -1,7 +1,6 @@
 import {
   getAllCountries,
   getAllScholarships,
-  getAllUniversities,
   getCountrySections,
   getPage,
 } from "./content";
@@ -62,18 +61,6 @@ export function buildSearchIndex(): SearchDoc[] {
       country.frontmatter.name,
     ]),
   );
-
-  for (const uni of getAllUniversities()) {
-    docs.push({
-      title: uni.frontmatter.name,
-      description: uni.frontmatter.summary,
-      url: `/universities/${uni.slug}`,
-      type: "University",
-      lang: uni.frontmatter.test ? "en" : "uz",
-      group: countryNames.get(uni.frontmatter.country) ?? "Universitetlar",
-      body: mdxToPlainText(uni.content).slice(0, BODY_LIMIT),
-    });
-  }
 
   for (const scholarship of getAllScholarships()) {
     const countryName = scholarship.frontmatter.country

@@ -8,7 +8,6 @@ import {
   getCountrySections,
   getCountrySlugs,
   getScholarshipsForCountry,
-  getUniversitiesForCountry,
 } from "@/lib/content";
 import { buildCountryGuideNav, countryHubIds } from "@/lib/guide-nav";
 import { testRobots } from "@/lib/site";
@@ -49,7 +48,6 @@ export default async function CountryOverviewPage({
   const sections = getCountrySections(slug);
   const navItems = buildCountryGuideNav(slug, sections);
   const jumpLinks: { id: string; label: string }[] = [
-    { id: countryHubIds.universities, label: "Universitetlar" },
     { id: countryHubIds.scholarships, label: "Stipendiyalar" },
   ];
   if (sections.length > 0) {
@@ -79,7 +77,6 @@ export default async function CountryOverviewPage({
           countrySlug={slug}
           countryName={name}
           sections={sections}
-          universities={getUniversitiesForCountry(slug)}
           scholarships={getScholarshipsForCountry(slug)}
         />
       }

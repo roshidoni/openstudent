@@ -41,14 +41,6 @@ export type CountryFrontmatter = BaseFrontmatter & {
   flag?: FlagSpec;
 };
 
-export type UniversityFrontmatter = BaseFrontmatter & {
-  name: string;
-  country: string; // country slug, e.g. "latvia"
-  city: string;
-  officialWebsite: string;
-  summary: string;
-};
-
 export type ScholarshipFrontmatter = BaseFrontmatter & {
   name: string;
   provider: string;
@@ -151,35 +143,6 @@ export function getCountrySections(
     getCountrySection(countrySlug, slug),
   ).filter((entry) => !hasPublishedCountry(countrySlug) || isPublished(entry))
     .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
-}
-
-// --- Universities ---
-
-export function getUniversitySlugs(): string[] {
-  return listMdxFiles(path.join(CONTENT_DIR, "universities")).map((file) =>
-    file.replace(/\.mdx?$/, ""),
-  );
-}
-
-export function getUniversity(slug: string): ContentEntry<UniversityFrontmatter> | null {
-  const filePath = path.join(CONTENT_DIR, "universities", `${slug}.mdx`);
-  if (!fs.existsSync(filePath)) return null;
-  const { frontmatter, content } = readMdxFile<UniversityFrontmatter>(filePath);
-  return { slug, frontmatter, content };
-}
-
-export function getAllUniversities(): ContentEntry<UniversityFrontmatter>[] {
-  return collectEntries(getUniversitySlugs(), getUniversity)
-    .filter((entry) => isPublished(entry) && hasPublishedCountry(entry.frontmatter.country))
-    .sort((a, b) => a.frontmatter.name.localeCompare(b.frontmatter.name));
-}
-
-export function getUniversitiesForCountry(
-  countrySlug: string,
-): ContentEntry<UniversityFrontmatter>[] {
-  return getAllUniversities().filter(
-    (university) => university.frontmatter.country === countrySlug,
-  );
 }
 
 // --- Scholarships ---
