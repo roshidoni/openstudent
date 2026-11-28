@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function ScholarshipsPage() {
-  const groups = groupByCountry(getAllScholarships(), "Turli davlatlar");
+  const groups = groupByCountry(getAllScholarships(), "Turli davlatlar", "scholarships");
 
   return (
     <div className={`${wrap} py-10 lg:py-14`}>
@@ -38,7 +38,13 @@ export default function ScholarshipsPage() {
             id: group.slug ? `country-${group.slug}` : "any-country",
             name: group.name,
             flag: group.country?.frontmatter.flag,
-            guideHref: group.slug ? `/countries/${group.slug}` : undefined,
+            guideHref: group.slug
+              ? `/countries/${group.slug}${group.fallbackSection ? "/scholarships" : ""}`
+              : undefined,
+            guideLabel: group.fallbackSection ? "Stipendiya qöllanmasini öqing" : undefined,
+            emptyMessage: group.fallbackSection
+              ? "Hozirça bu davlatdagi stipendiyalar uçun alohida qöllanma yöq."
+              : undefined,
             items: group.entries.map((scholarship) => ({
               id: scholarship.slug,
               href: `/scholarships/${scholarship.slug}`,

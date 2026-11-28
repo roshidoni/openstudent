@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function UniversitiesPage() {
-  const groups = groupByCountry(getAllUniversities(), "Boşqa davlatlar");
+  const groups = groupByCountry(getAllUniversities(), "Boşqa davlatlar", "admissions");
 
   return (
     <div className={`${wrap} py-10 pb-24 lg:py-14 lg:pb-32`}>
@@ -50,7 +50,13 @@ export default function UniversitiesPage() {
             id: group.slug ? `country-${group.slug}` : "other-countries",
             name: group.name,
             flag: group.country?.frontmatter.flag,
-            guideHref: group.slug ? `/countries/${group.slug}` : undefined,
+            guideHref: group.slug
+              ? `/countries/${group.slug}${group.fallbackSection ? "/admissions" : ""}`
+              : undefined,
+            guideLabel: group.fallbackSection ? "Qabul qöllanmasini öqing" : undefined,
+            emptyMessage: group.fallbackSection
+              ? "Hozirça bu davlatdagi universitetlar uçun alohida qöllanma yöq."
+              : undefined,
             items: group.entries.map((university) => ({
               id: university.slug,
               href: `/universities/${university.slug}`,

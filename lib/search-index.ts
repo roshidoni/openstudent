@@ -5,6 +5,7 @@ import {
   getCountrySections,
   getPage,
 } from "./content";
+import { getPageHeadings } from "./headings";
 import type { SearchDoc } from "./search";
 
 /** Rough conversion of MDX to plain text for search matching. */
@@ -36,6 +37,7 @@ export function buildSearchIndex(): SearchDoc[] {
       body: mdxToPlainText(country.content).slice(0, BODY_LIMIT),
     });
     for (const section of getCountrySections(country.slug)) {
+      const headings = getPageHeadings(section.content).map(({ text }) => text);
       docs.push({
         title: section.frontmatter.title.startsWith(
           `${country.frontmatter.name}:`,
@@ -48,7 +50,7 @@ export function buildSearchIndex(): SearchDoc[] {
         lang:
           country.frontmatter.test || section.frontmatter.test ? "en" : "uz",
         group: country.frontmatter.name,
-        keywords: `${country.slug} ${section.slug} ${section.frontmatter.navLabel}`,
+        keywords: [country.slug, section.slug, section.frontmatter.navLabel, ...headings].join(" "),
         body: mdxToPlainText(section.content).slice(0, BODY_LIMIT),
       });
     }

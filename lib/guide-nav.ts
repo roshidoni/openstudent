@@ -1,5 +1,11 @@
 import type { GuideNavItem } from "@/components/guide-nav";
 
+export const countryHubIds = {
+  contents: "guide-contents",
+  universities: "country-universities",
+  scholarships: "country-scholarships",
+} as const;
+
 /** Build guide nav: overview + ordered sections. */
 export function buildCountryGuideNav(
   countrySlug: string,

@@ -9,7 +9,7 @@ import { PageHeader } from "./page-header";
 import { TestNotice } from "./test-notice";
 import type { FlagSpec, SourceLink } from "@/lib/content";
 import { getPageHeadings } from "@/lib/headings";
-import { wrap } from "@/lib/styles";
+import { textLink, wrap } from "@/lib/styles";
 
 export function GuideLayout({
   title,
@@ -22,6 +22,7 @@ export function GuideLayout({
   flag,
   currentHref,
   mdxSource,
+  jumpLinks,
   contents,
   outro,
   test,
@@ -36,6 +37,7 @@ export function GuideLayout({
   flag?: FlagSpec;
   currentHref: string;
   mdxSource: string;
+  jumpLinks?: { id: string; label: string }[];
   /** Chapter navigation rendered after the overview text. */
   contents?: ReactNode;
   /** Rendered after the MDX body, before the pager. */
@@ -48,17 +50,15 @@ export function GuideLayout({
     <div lang={test ? "en" : "uz"} className={`${wrap} py-5 lg:py-14`}>
       <Breadcrumbs items={breadcrumbs} className="mb-4 lg:mb-8" />
       <div className="guide-reading-layout lg:grid lg:grid-cols-[13.75rem_minmax(0,1fr)] lg:gap-16">
-        <div className="sticky top-0 z-30 mb-5 bg-canvas py-2 lg:hidden print:hidden">
-          <GuideMobileNav
-            key={currentHref}
-            items={navItems}
-            countryName={countryName}
-            flag={flag}
-            currentHref={currentHref}
-            headings={headings}
-            contentLanguage={test ? "en" : "uz"}
-          />
-        </div>
+        <GuideMobileNav
+          key={currentHref}
+          items={navItems}
+          countryName={countryName}
+          flag={flag}
+          currentHref={currentHref}
+          headings={headings}
+          contentLanguage={test ? "en" : "uz"}
+        />
         <aside className="hidden min-w-0 lg:block">
           <GuideNav
             items={navItems}
@@ -81,13 +81,18 @@ export function GuideLayout({
             }
           />
 
-          {contents ? (
-            <a
-              href="#guide-contents"
-              className="mb-4 inline-block text-sm text-accent underline underline-offset-3"
-            >
-              Qöllanma bölimlariga öting
-            </a>
+          {jumpLinks?.length ? (
+            <nav lang="uz" aria-label="Qöllanma tarkibi" className="mb-4">
+              <ul className="flex flex-wrap gap-x-5">
+                {jumpLinks.map(({ id, label }) => (
+                  <li key={id}>
+                    <a href={`#${id}`} className={`inline-flex min-h-11 items-center text-sm ${textLink}`}>
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           ) : null}
           <Mdx source={mdxSource} />
           {contents}

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  useEffect,
   useId,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -55,10 +55,17 @@ function Highlighted({ text, tokens }: { text: string; tokens: string[] }) {
   );
 }
 
+export type SearchPosition = {
+  query: string;
+  activeIndex: number;
+  scrollTop: number;
+};
+
 export function SearchPanel({
   index,
   autoFocus = false,
   inputId,
+  initialPosition,
   leading,
   trailing,
   onNavigate,
@@ -66,23 +73,28 @@ export function SearchPanel({
   index: SearchDoc[];
   autoFocus?: boolean;
   inputId: string;
+  initialPosition: SearchPosition;
   leading?: ReactNode;
   trailing?: ReactNode;
-  onNavigate?: () => void;
+  onNavigate: (url: string, position: SearchPosition) => void;
 }) {
   const router = useRouter();
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const [query, setQuery] = useState("");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [query, setQuery] = useState(initialPosition.query);
+  const [activeIndex, setActiveIndex] = useState(initialPosition.activeIndex);
 
-  const tokens = tokenizeQuery(query);
+  const tokens = useMemo(() => tokenizeQuery(query), [query]);
   const ranked = useMemo(
     () => (tokens.length === 0 ? [] : rankResults(index, tokens)),
     [index, tokens],
   );
   const groups = useMemo(() => groupResults(ranked), [ranked]);
+  const displayed = useMemo(
+    () => groups.flatMap((group) => group.results),
+    [groups],
+  );
   const groupStarts = useMemo(
     () =>
       groups.map((_, index) =>
@@ -96,37 +108,25 @@ export function SearchPanel({
   const updateQuery = (next: string) => {
     setQuery(next);
     setActiveIndex(0);
+    if (listRef.current) listRef.current.scrollTop = 0;
   };
 
-  const goTo = (url: string) => {
-    onNavigate?.();
-    router.push(url);
+  const recordNavigation = (url: string, selectedIndex = activeIndex) => {
+    onNavigate(url, {
+      query,
+      activeIndex: selectedIndex,
+      scrollTop: listRef.current?.scrollTop ?? 0,
+    });
   };
-
-  const onInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (ranked.length === 0) return;
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      setActiveIndex((current) => (current + 1) % ranked.length);
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      setActiveIndex((current) =>
-        current <= 0 ? ranked.length - 1 : current - 1,
-      );
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      const displayed = groups.flatMap((group) => group.results);
-      const target = displayed[activeIndex] ?? displayed[0];
-      if (target) goTo(target.doc.url);
-    }
-  };
-
-  const activeId =
-    ranked.length > 0 ? `${listId}-option-${activeIndex}` : undefined;
 
   useEffect(() => {
+    if (listRef.current) listRef.current.scrollTop = initialPosition.scrollTop;
+  }, [initialPosition]);
+
+  const selectWithKeyboard = (index: number) => {
+    setActiveIndex(index);
     const list = listRef.current;
-    const option = list?.querySelector<HTMLElement>('[aria-selected="true"]');
+    const option = document.getElementById(`${listId}-option-${index}`);
     if (!list || !option) return;
 
     const listBounds = list.getBoundingClientRect();
@@ -136,14 +136,32 @@ export function SearchPanel({
     } else if (optionBounds.bottom > listBounds.bottom) {
       list.scrollTop += optionBounds.bottom - listBounds.bottom;
     }
-  }, [activeId, query]);
+  };
+
+  const onInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    const count = displayed.length;
+    if (count === 0) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      selectWithKeyboard((activeIndex + step + count) % count);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      const { url } = (displayed[activeIndex] ?? displayed[0]).doc;
+      recordNavigation(url);
+      router.push(url);
+    }
+  };
+
+  const activeId =
+    ranked.length > 0 ? `${listId}-option-${activeIndex}` : undefined;
 
   return (
-    <div lang="uz">
+    <div lang="uz" className="flex min-h-0 flex-col">
       <label htmlFor={inputId} className="sr-only">
         Saytdan qidiriş
       </label>
-      <div className="flex items-center gap-3 px-4">
+      <div className="flex min-h-14 shrink-0 items-center gap-3 px-4">
         {leading}
         <input
           ref={inputRef}
@@ -161,14 +179,14 @@ export function SearchPanel({
           placeholder="Viza, apostil, stipendiya"
           autoFocus={autoFocus}
           autoComplete="off"
-          className="h-14 min-w-0 flex-1 appearance-none border-0 bg-transparent px-0 text-base text-ink shadow-none outline-none ring-0 placeholder:text-ink-3 focus:outline-none focus-visible:outline-none"
+          className="h-11 min-w-0 flex-1 appearance-none rounded-sm border-0 bg-transparent px-1 text-base text-ink placeholder:text-ink-3"
         />
         {trailing}
       </div>
 
-      <div aria-live="polite" className="border-t border-line">
+      <div aria-live="polite" className="flex min-h-0 flex-col border-t border-line">
         {query.trim() === "" ? (
-          <div className="px-4 py-5">
+          <div className="overflow-y-auto px-4 py-5">
             <p className="text-sm text-ink-3">
               Davlat, universitet, stipendiya yoki atamani qidiring.
             </p>
@@ -190,11 +208,11 @@ export function SearchPanel({
             </ul>
           </div>
         ) : ranked.length === 0 ? (
-          <div className="px-4 py-5 text-sm text-ink-2">
+          <div className="overflow-y-auto px-4 py-5 text-sm text-ink-2">
             <p>“{query}” böyiça natija topilmadi. Boşqa söz bilan qidiring.</p>
             <Link
               href="/countries"
-              onClick={() => onNavigate?.()}
+              onNavigate={() => recordNavigation("/countries")}
               className="mt-3 inline-flex min-h-11 items-center text-accent underline underline-offset-3"
             >
               Davlat qöllanmalarini köring
@@ -202,7 +220,7 @@ export function SearchPanel({
           </div>
         ) : (
           <>
-            <p className="px-4 pt-3 pb-1 text-sm text-ink-3">
+            <p className="shrink-0 px-4 pt-3 pb-1 text-sm text-ink-3">
               {ranked.length} ta natija
             </p>
             <div
@@ -210,7 +228,7 @@ export function SearchPanel({
               id={listId}
               role="listbox"
               aria-label="Qidiruv natijalari"
-              className="max-h-[min(24rem,50dvh)] overflow-y-auto"
+              className="max-h-[min(24rem,50dvh)] overflow-y-auto overscroll-contain"
             >
               {groups.map((group, groupPosition) => {
                 const start = groupStarts[groupPosition] ?? 0;
@@ -233,7 +251,7 @@ export function SearchPanel({
                           <Link
                             href={doc.url}
                             tabIndex={-1}
-                            onClick={() => onNavigate?.()}
+                            onNavigate={() => recordNavigation(doc.url, indexInList)}
                             onMouseEnter={() => setActiveIndex(indexInList)}
                             className={`block px-4 py-3 transition-colors duration-200 ease-out ${
                               selected ? "bg-accent-wash" : "hover:bg-hover"
@@ -250,7 +268,7 @@ export function SearchPanel({
                                 {typeLabels[doc.type]}
                               </span>
                             </span>
-                            <span className="mt-1 block text-sm leading-relaxed text-ink-2">
+                            <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-2 sm:line-clamp-none">
                               <Highlighted
                                 text={excerpt(doc, tokens)}
                                 tokens={tokens}

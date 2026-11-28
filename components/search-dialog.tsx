@@ -1,8 +1,16 @@
 "use client";
 
 import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import type { SearchPanel } from "@/components/search-panel";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import type { SearchPanel, SearchPosition } from "@/components/search-panel";
 import { SEARCH_OPEN_EVENT } from "@/lib/search-events";
 import type { SearchDoc } from "@/lib/search";
 import { btnSecondarySmall } from "@/lib/styles";
@@ -10,6 +18,8 @@ import { btnSecondarySmall } from "@/lib/styles";
 const iconProps = { size: 18, weight: "regular" as const };
 
 type SearchResources = { Panel: typeof SearchPanel; index: SearchDoc[] };
+type SearchHistoryEntry = { href: string; position: SearchPosition };
+const emptyPosition: SearchPosition = { query: "", activeIndex: 0, scrollTop: 0 };
 
 // Share in-flight work and keep successful resources across dialog mounts.
 let searchResources: Promise<SearchResources> | undefined;
@@ -51,7 +61,8 @@ export function OpenSearchButton({
 
 export function SearchDialog({ onOpen }: { onOpen?: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
+  const [position, setPosition] = useState<SearchPosition | null>(null);
+  const open = position !== null;
   const [resources, setResources] = useState<SearchResources | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -76,11 +87,38 @@ export function SearchDialog({ onOpen }: { onOpen?: () => void }) {
     };
   }, [open, resources, attempt]);
 
-  const openDialog = () => {
+  const openDialog = useCallback((restored?: SearchPosition) => {
+    if (!restored && dialogRef.current?.open) {
+      dialogRef.current.querySelector("input")?.focus();
+      return;
+    }
     onOpen?.();
     setLoadFailed(false);
     setAttempt((value) => value + 1);
-    setOpen(true);
+    setPosition(restored ?? emptyPosition);
+  }, [onOpen]);
+
+  const dismissDialog = useCallback(() => {
+    const state = window.history.state;
+    if (state?.openStudentSearch) {
+      const nextState = { ...state };
+      delete nextState.openStudentSearch;
+      window.history.replaceState(nextState, "");
+    }
+    setPosition(null);
+  }, []);
+
+  const navigateFromSearch = (url: string, resultPosition: SearchPosition) => {
+    const href = window.location.href;
+    if (new URL(url, href).href === href) {
+      dismissDialog();
+      return;
+    }
+
+    // Keep search on the entry the reader will return to after visiting a result.
+    const entry: SearchHistoryEntry = { href, position: resultPosition };
+    window.history.replaceState({ ...window.history.state, openStudentSearch: entry }, "");
+    setPosition(null);
   };
 
   useEffect(() => {
@@ -91,27 +129,29 @@ export function SearchDialog({ onOpen }: { onOpen?: () => void }) {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        onOpen?.();
-        setLoadFailed(false);
-        setAttempt((value) => value + 1);
-        setOpen(true);
+        openDialog();
       }
     };
-    const onCustomOpen = () => {
-      onOpen?.();
-      setLoadFailed(false);
-      setAttempt((value) => value + 1);
-      setOpen(true);
+    const onCustomOpen = () => openDialog();
+    const onPopState = (event: PopStateEvent) => {
+      const entry = event.state?.openStudentSearch as SearchHistoryEntry | undefined;
+      if (entry?.href === window.location.href) {
+        openDialog(entry.position);
+      } else {
+        setPosition(null);
+      }
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener(SEARCH_OPEN_EVENT, onCustomOpen);
+    window.addEventListener("popstate", onPopState);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener(SEARCH_OPEN_EVENT, onCustomOpen);
+      window.removeEventListener("popstate", onPopState);
     };
-  }, [onOpen]);
+  }, [openDialog]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open) {
@@ -125,18 +165,18 @@ export function SearchDialog({ onOpen }: { onOpen?: () => void }) {
     const dialog = dialogRef.current;
     if (!dialog) return;
     const onBackdropClick = (event: MouseEvent) => {
-      if (event.target === dialog) dialog.close();
+      if (event.target === dialog) dismissDialog();
     };
     dialog.addEventListener("click", onBackdropClick);
     return () => dialog.removeEventListener("click", onBackdropClick);
-  }, []);
+  }, [dismissDialog]);
 
   const Panel = resources?.Panel;
   const closeButton = (
     <button
       lang="uz"
       type="button"
-      onClick={() => setOpen(false)}
+      onClick={dismissDialog}
       aria-label="Qidiruvni yopiş"
       className="flex size-11 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors duration-200 ease-out hover:bg-hover hover:text-ink"
     >
@@ -148,7 +188,7 @@ export function SearchDialog({ onOpen }: { onOpen?: () => void }) {
     <>
       <button
         type="button"
-        onClick={openDialog}
+        onClick={() => openDialog()}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={dialogId}
@@ -167,17 +207,22 @@ export function SearchDialog({ onOpen }: { onOpen?: () => void }) {
         id={dialogId}
         className="os-search-dialog"
         aria-labelledby={titleId}
-        onClose={() => setOpen(false)}
+        onCancel={(event) => {
+          event.preventDefault();
+          dismissDialog();
+        }}
       >
         <h2 id={titleId} className="sr-only">
           Qidiriş
         </h2>
-        {open && Panel && resources ? (
+        {position && Panel && resources ? (
           <Panel
+            key={attempt}
             index={resources.index}
             autoFocus
             inputId={inputId}
-            onNavigate={() => setOpen(false)}
+            initialPosition={position}
+            onNavigate={navigateFromSearch}
             leading={
               <MagnifyingGlassIcon
                 size={20}

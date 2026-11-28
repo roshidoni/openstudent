@@ -50,7 +50,7 @@ const preparation = [
   {
     title: "Hujjatlarni tayyorlang.",
     body: "Attestat yoki diplom, tarjima va til hujjatiga qöyilgan talablarni aniqlang. Noaniq talab bölsa, qabul bölimidan yozma javob oling.",
-    href: "/start/toolkit",
+    href: "/start/toolkit#universitetga-xat-yoziş",
     label: "Qabul bölimiga xat namunasi",
   },
   {
@@ -92,7 +92,7 @@ export default function HomePage() {
                 <Image
                   src={image}
                   alt={alt}
-                  sizes="(max-width: 700px) 50vw, 30vw"
+                  sizes="(max-width: 700px) and (max-height: 480px) and (orientation: landscape) 30vw, (max-width: 700px) 50vw, 30vw"
                   preload={index < 2}
                 />
               </div>

@@ -12,7 +12,7 @@ export type SearchDoc = {
   body: string;
   /** Result grouping label: country name, or Scholarships / Resources / Pages. */
   group: string;
-  /** Short chapter labels and alternate names a reader may search for. */
+  /** Chapter labels, section headings, and alternate names a reader may search for. */
   keywords?: string;
 };
 
@@ -34,12 +34,8 @@ const TYPE_WEIGHT: Record<SearchDocType, number> = {
   Page: 1,
 };
 
-const GROUP_FALLBACK_ORDER = [
-  "Scholarships",
-  "Universities",
-  "Resources",
-  "Pages",
-];
+const wordPattern = /[\p{L}\p{M}\p{N}]+/gu;
+const commonQueryWords = new Set(["va", "uçun", "bilan"]);
 
 const CHARACTER_FOLDS: Record<string, string> = {
   ö: "o",
@@ -91,41 +87,55 @@ export function normalizeSearch(value: string): string {
 }
 
 export function tokenizeQuery(query: string): string[] {
-  return normalizeSearch(query).split(/\s+/).filter(Boolean);
+  return normalizeSearch(query).match(wordPattern) ?? [];
+}
+
+/** Match common forms such as vizasi → viza and universitetlari → universitet. */
+function baseWord(token: string): string {
+  const base = token
+    .replace(/(?:ning|dan|ga|da|ni)$/u, "")
+    .replace(/(?:lari?|(?<=[aeiou])si)$/u, "");
+  return base.length >= 3 ? base : token;
+}
+
+function wordMatch(words: string[], token: string, base: string): number {
+  if (words.includes(token)) return 4;
+  const prefixes = words.filter((word) => word.startsWith(base));
+  if (prefixes.some((word) => baseWord(word) === base)) return 3;
+  return prefixes.length > 0 ? 1 : 0;
 }
 
 export function scoreDoc(doc: SearchDoc, tokens: string[]): number {
-  const title = normalizeSearch(doc.title);
-  const description = normalizeSearch(doc.description);
-  const body = normalizeSearch(doc.body);
-  const keywords = normalizeSearch(doc.keywords ?? "");
-
+  const fields = [
+    { words: tokenizeQuery(doc.title), weight: 12 },
+    { words: tokenizeQuery(doc.keywords ?? ""), weight: 9 },
+    { words: tokenizeQuery(doc.description), weight: 5 },
+    { words: tokenizeQuery(doc.body), weight: 2 },
+  ];
   let score = 0;
   for (const token of tokens) {
-    if (title.includes(token)) score += 12;
-    if (keywords.includes(token)) score += 9;
-    if (description.includes(token)) score += 5;
-    if (body.includes(token)) score += 2;
+    const base = baseWord(token);
+    const match = Math.max(
+      ...fields.map(({ words, weight }) => wordMatch(words, token, base) * weight),
+    );
+    if (!match) return 0;
+    score += match;
   }
-  const allMatch = tokens.every(
-    (token) =>
-      title.includes(token) ||
-      keywords.includes(token) ||
-      description.includes(token) ||
-      body.includes(token),
-  );
-  if (!allMatch) return 0;
-  return score + TYPE_WEIGHT[doc.type];
+  return score > 0 ? score + TYPE_WEIGHT[doc.type] : 0;
 }
 
 export function excerpt(doc: SearchDoc, tokens: string[]): string {
   const body = doc.body;
   const { text: lower, offsets } = normalizedText(body);
+  const words = Array.from(lower.matchAll(wordPattern));
   for (const token of tokens) {
-    const index = lower.indexOf(token);
-    if (index >= 0) {
-      const start = Math.max(0, offsets[index] - 60);
-      const end = Math.min(body.length, offsets[index] + 120);
+    const base = baseWord(token);
+    const word =
+      words.find(([word]) => word === token) ??
+      words.find(([word]) => word.startsWith(base));
+    if (word) {
+      const start = Math.max(0, offsets[word.index] - 60);
+      const end = Math.min(body.length, offsets[word.index] + 120);
       return `${start > 0 ? "…" : ""}${body.slice(start, end).trim()}${end < body.length ? "…" : ""}`;
     }
   }
@@ -136,15 +146,18 @@ export function rankResults(
   index: SearchDoc[],
   tokens: string[],
 ): RankedSearchDoc[] {
+  const keyTerms = tokens.filter((token) => !commonQueryWords.has(token));
+  const query = keyTerms.length > 0 ? keyTerms : tokens;
   const scored: RankedSearchDoc[] = [];
   for (const doc of index) {
-    const score = scoreDoc(doc, tokens);
+    const score = scoreDoc(doc, query);
     if (score > 0) scored.push({ doc, score });
   }
   scored.sort((a, b) => b.score - a.score);
   return scored.slice(0, 20);
 }
 
+/** Put the best result from each group ahead of related matches. */
 export function groupResults(ranked: RankedSearchDoc[]): SearchGroup[] {
   const buckets = new Map<string, RankedSearchDoc[]>();
   for (const item of ranked) {
@@ -153,38 +166,18 @@ export function groupResults(ranked: RankedSearchDoc[]): SearchGroup[] {
     buckets.set(item.doc.group, list);
   }
 
-  for (const list of buckets.values()) {
-    list.sort((a, b) => {
-      const typeDelta = TYPE_WEIGHT[b.doc.type] - TYPE_WEIGHT[a.doc.type];
-      if (typeDelta !== 0) return typeDelta;
-      return b.score - a.score;
-    });
-  }
+  const groups = Array.from(buckets, ([label, results]) => ({ label, results }));
+  if (groups.length < 2 || groups.length === ranked.length) return groups;
 
-  const countryOrder: string[] = [];
-  for (const item of ranked) {
-    const label = item.doc.group;
-    if (
-      !GROUP_FALLBACK_ORDER.includes(label) &&
-      !countryOrder.includes(label)
-    ) {
-      countryOrder.push(label);
-    }
-  }
-
-  const labels = [
-    ...countryOrder.filter((label) => buckets.has(label)),
-    ...GROUP_FALLBACK_ORDER.filter((label) => buckets.has(label)),
+  return [
+    {
+      label: "Eng mos natijalar",
+      results: groups.map(({ results }) => results[0]),
+    },
+    ...groups
+      .filter(({ results }) => results.length > 1)
+      .map(({ label, results }) => ({ label, results: results.slice(1) })),
   ];
-
-  return labels.map((label) => ({
-    label,
-    results: buckets.get(label) ?? [],
-  }));
-}
-
-export function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 export function splitHighlight(
@@ -195,15 +188,14 @@ export function splitHighlight(
     return [{ text, match: false }];
   }
   const { text: normalized, offsets } = normalizedText(text);
-  const pattern = new RegExp(
-    tokens.map(normalizeSearch).map(escapeRegExp).join("|"),
-    "gi",
-  );
+  const terms = tokens.flatMap((token) => [token, baseWord(token)]);
   const parts: { text: string; match: boolean }[] = [];
   let cursor = 0;
-  for (const match of normalized.matchAll(pattern)) {
+  for (const match of normalized.matchAll(wordPattern)) {
+    const term = terms.find((term) => match[0].startsWith(term));
+    if (!term) continue;
     const start = offsets[match.index];
-    const end = offsets[match.index + match[0].length];
+    const end = offsets[match.index + term.length];
     if (start > cursor)
       parts.push({ text: text.slice(cursor, start), match: false });
     parts.push({ text: text.slice(start, end), match: true });

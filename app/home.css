@@ -99,7 +99,8 @@
   min-width: 0;
 }
 .home-masthead-photo > div {
-  height: clamp(200px, 22vw, 360px);
+  /* Leave room for the guide links on shorter desktop viewports. */
+  height: min(clamp(200px, 22vw, 360px), clamp(120px, 100svh - 34rem, 360px));
   overflow: hidden;
   background: var(--home-inverse);
 }
@@ -511,13 +512,13 @@
     padding-inline: 0;
   }
   .home-masthead-photo > div {
-    height: 116px;
+    height: min(116px, 16svh);
   }
   .home-masthead-photo figcaption {
     display: none;
   }
   .home-masthead-photo:nth-child(n + 3) > div {
-    height: 88px;
+    height: min(88px, 12svh);
   }
   .home-masthead-photo img {
     object-position: center 55%;
@@ -636,5 +637,38 @@
     flex-wrap: wrap;
     gap: 16px;
     margin-top: 24px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 480px) and (width < 64rem) {
+  .os-home {
+    --home-display: clamp(29px, 4.3vw, 42px);
+  }
+  .home-masthead {
+    grid-template-columns: 2fr 2fr 1.4fr 1.4fr;
+  }
+  .home-masthead-photo > div,
+  .home-masthead-photo:nth-child(n + 3) > div {
+    height: min(64px, 13svh);
+  }
+  .home-masthead-photo figcaption {
+    display: none;
+  }
+  .home-hero-layout {
+    gap: 16px;
+    padding-block: 16px 32px;
+  }
+  .home-hero-description {
+    max-width: 54ch;
+    margin-top: 12px;
+  }
+  .home-hero-actions {
+    gap: 6px 16px;
+    margin-top: 12px;
+  }
+  .home-hero-actions .home-button {
+    width: auto;
+    min-height: 44px;
+    padding: 10px 18px;
   }
 }

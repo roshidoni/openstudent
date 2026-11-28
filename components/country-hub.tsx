@@ -7,6 +7,7 @@ import type {
   ScholarshipFrontmatter,
   UniversityFrontmatter,
 } from "@/lib/content";
+import { countryHubIds } from "@/lib/guide-nav";
 import { cardLink, textLink } from "@/lib/styles";
 
 export function GuideContents({
@@ -18,8 +19,8 @@ export function GuideContents({
 }) {
   if (sections.length === 0) return null;
   return (
-    <section aria-labelledby="guide-contents" className="my-10 scroll-mt-24">
-      <h2 lang="uz" id="guide-contents" className="text-lg font-medium text-ink">
+    <section aria-labelledby={countryHubIds.contents} className="my-10">
+      <h2 lang="uz" id={countryHubIds.contents} tabIndex={-1} className="text-lg font-medium text-ink">
         Qöllanma bölimlari
       </h2>
       <ol className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -69,7 +70,7 @@ function HubSection({
   return (
     <section aria-labelledby={id} className="mt-14">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 id={id} className="flex items-center gap-2 text-xl font-medium tracking-tight text-ink">
+        <h2 id={id} tabIndex={-1} className="flex items-center gap-2 text-xl font-medium tracking-tight text-ink">
           {icon}
           {title}
         </h2>
@@ -127,18 +128,20 @@ const iconProps = { size: 20, weight: "regular" as const, "aria-hidden": true, c
 export function CountryDirectory({
   countrySlug,
   countryName,
+  sections,
   universities,
   scholarships,
 }: {
   countrySlug: string;
   countryName: string;
+  sections: ContentEntry<CountrySectionFrontmatter>[];
   universities: ContentEntry<UniversityFrontmatter>[];
   scholarships: ContentEntry<ScholarshipFrontmatter>[];
 }) {
   return (
     <div lang="uz" className="mt-4 border-t border-line pt-2">
       <HubSection
-        id="country-universities"
+        id={countryHubIds.universities}
         title={`${countryName} universitetlari`}
         icon={<GraduationCap {...iconProps} />}
         allHref="/universities"
@@ -157,15 +160,15 @@ export function CountryDirectory({
               />
             ))}
           </ul>
-        ) : (
+        ) : sections.some(({ slug }) => slug === "admissions") ? (
           <EmptyHubNote>
             <Link href={`/countries/${countrySlug}/admissions`} className={textLink}>Qabul tartibi va rasmiy dastur manbalarini oçing.</Link>
           </EmptyHubNote>
-        )}
+        ) : null}
       </HubSection>
 
       <HubSection
-        id="country-scholarships"
+        id={countryHubIds.scholarships}
         title={`${countryName} stipendiyalari`}
         icon={<Money {...iconProps} />}
         allHref="/scholarships"
@@ -184,11 +187,11 @@ export function CountryDirectory({
               />
             ))}
           </ul>
-        ) : (
+        ) : sections.some(({ slug }) => slug === "scholarships") ? (
           <EmptyHubNote>
-            <Link href={`/countries/${countrySlug}`} className={textLink}>Davlat qöllanmasidagi moliyalaş manbalarini tekşiring.</Link>
+            <Link href={`/countries/${countrySlug}/scholarships`} className={textLink}>Stipendiya va kontrakt çegirmalari qöllanmasini oçing.</Link>
           </EmptyHubNote>
-        )}
+        ) : null}
       </HubSection>
     </div>
   );

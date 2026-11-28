@@ -2,14 +2,14 @@
 
 import { CaretDown } from "@phosphor-icons/react";
 import Link from "next/link";
-import { useCallback, useEffect, useId, useRef } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef } from "react";
 import { CountryFlag } from "./country-flag";
 import type { GuideNavItem } from "./guide-nav";
 import type { FlagSpec } from "@/lib/content";
 import type { PageHeading } from "@/lib/headings";
 
 const summaryClass =
-  "flex min-h-14 cursor-pointer list-none items-center justify-between gap-2 border border-[var(--os-control-line)] bg-canvas px-3 py-2 [&::-webkit-details-marker]:hidden";
+  "flex h-full min-h-14 cursor-pointer list-none items-center justify-between gap-1.5 border border-[var(--os-control-line)] bg-canvas px-2 py-2 min-[360px]:gap-2 min-[360px]:px-3 [&::-webkit-details-marker]:hidden";
 const panelClass =
   "absolute inset-x-0 top-full z-10 mt-1 max-h-[min(28rem,calc(100dvh-14rem))] overflow-y-auto overscroll-contain border border-[var(--os-control-line)] bg-canvas p-1.5";
 const linkClass =
@@ -34,6 +34,27 @@ export function GuideMobileNav({
   const groupName = useId();
   const root = useRef<HTMLElement>(null);
   const current = items.find((item) => item.href === currentHref);
+  const hasContents = headings.length > 1;
+  const columns = hasContents
+    ? "grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] max-[359px]:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
+    : "grid-cols-1";
+
+  useLayoutEffect(() => {
+    const nav = root.current;
+    const layout = nav?.parentElement;
+    if (!nav || !layout) return;
+
+    const updateHeight = () => {
+      layout.style.setProperty("--guide-toolbar-height", `${nav.offsetHeight}px`);
+    };
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(nav);
+    return () => {
+      observer.disconnect();
+      layout.style.removeProperty("--guide-toolbar-height");
+    };
+  }, []);
 
   const closeMenus = useCallback(() => {
     root.current
@@ -57,7 +78,7 @@ export function GuideMobileNav({
       ref={root}
       lang="uz"
       aria-label={`${countryName}: qöllanma va sahifa bölimlari`}
-      className={`relative grid gap-2 ${headings.length > 1 ? "grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" : "grid-cols-1"}`}
+      className={`sticky top-0 z-30 mb-5 grid gap-2 bg-canvas py-2 lg:hidden print:hidden ${columns}`}
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
         const details = (event.target as HTMLElement).closest("details");
@@ -82,14 +103,19 @@ export function GuideMobileNav({
           aria-label={`${countryName}: ${current?.label ?? "Qöllanma"}. Qöllanma bölimlari`}
         >
           <span className="flex min-w-0 items-center gap-2">
-            <CountryFlag flag={flag} name={countryName} size={20} />
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-medium">
+            <CountryFlag
+              flag={flag}
+              name={countryName}
+              size={20}
+              className={hasContents ? "max-[359px]:hidden" : undefined}
+            />
+            <span className="min-w-0 wrap-anywhere">
+              <span className="block text-sm font-medium">
                 {countryName}
               </span>
               <span
                 lang={currentHref === items[0]?.href ? "uz" : contentLanguage}
-                className="block truncate text-[13px] text-ink-2"
+                className="block text-[13px] text-ink-2"
               >
                 {current?.label ?? "Qöllanma"}
               </span>
@@ -117,7 +143,7 @@ export function GuideMobileNav({
           ))}
         </ul>
       </details>
-      {headings.length > 1 ? (
+      {hasContents ? (
         <details name={groupName}>
           <summary className={summaryClass}>
             <span className="min-w-0">

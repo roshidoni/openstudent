@@ -10,7 +10,7 @@ import {
   getScholarshipsForCountry,
   getUniversitiesForCountry,
 } from "@/lib/content";
-import { buildCountryGuideNav } from "@/lib/guide-nav";
+import { buildCountryGuideNav, countryHubIds } from "@/lib/guide-nav";
 import { testRobots } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -48,6 +48,13 @@ export default async function CountryOverviewPage({
   const { name, flag } = country.frontmatter;
   const sections = getCountrySections(slug);
   const navItems = buildCountryGuideNav(slug, sections);
+  const jumpLinks: { id: string; label: string }[] = [
+    { id: countryHubIds.universities, label: "Universitetlar" },
+    { id: countryHubIds.scholarships, label: "Stipendiyalar" },
+  ];
+  if (sections.length > 0) {
+    jumpLinks.unshift({ id: countryHubIds.contents, label: "Qöllanma bölimlari" });
+  }
 
   return (
     <GuideLayout
@@ -65,11 +72,13 @@ export default async function CountryOverviewPage({
       currentHref={`/countries/${slug}`}
       mdxSource={country.content}
       test={country.frontmatter.test}
+      jumpLinks={jumpLinks}
       contents={<GuideContents countrySlug={slug} sections={sections} />}
       outro={
         <CountryDirectory
           countrySlug={slug}
           countryName={name}
+          sections={sections}
           universities={getUniversitiesForCountry(slug)}
           scholarships={getScholarshipsForCountry(slug)}
         />

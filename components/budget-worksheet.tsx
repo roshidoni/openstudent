@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, useSyncExternalStore } from "react";
-import { btnSecondarySmall } from "@/lib/styles";
+import { btnSecondarySmall, textLink } from "@/lib/styles";
 
 const costs = [
   {
@@ -63,48 +63,71 @@ const serverReady = () => false;
 const numberFormat = new Intl.NumberFormat("uz-Latn", {
   maximumFractionDigits: 2,
 });
-const money = (value: number, currency: string) =>
-  `${numberFormat.format(value)} ${currency}`;
+
+const amountFormatHint =
+  "Summani 1200 yoki 1\u00a0200,50 shaklida kiriting.";
+const amountError =
+  "0 dan 1\u00a0000\u00a0000\u00a0000 gaça summa kiriting. Mingliklarni boş joy bilan ajrating. Kasr qismida köpi bilan ikki raqam yozing.";
+const amountPattern =
+  /^(?:(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[.,]\d{0,2})?|[.,]\d{1,2})$/;
+
+function parseAmount(raw: string) {
+  const value = raw.trim();
+  if (value === "") return 0;
+  if (!amountPattern.test(value)) return NaN;
+  const amount = Number(value.replace(/[ \u00a0\u202f]/g, "").replace(",", "."));
+  return amount <= 1_000_000_000 ? amount : NaN;
+}
+
+function money(value: number, currency: string) {
+  // Keep the separators consistent with the inputs even when locale data varies.
+  const formatted = numberFormat
+    .formatToParts(value)
+    .map((part) => {
+      if (part.type === "group") return "\u00a0";
+      if (part.type === "decimal") return ",";
+      return part.value;
+    })
+    .join("");
+  return `${formatted} ${currency}`;
+}
 
 function calculateBudget(values: Values) {
-  const amount = (key: keyof Values) => Number(values[key] || 0);
-  const months = amount("months");
+  const amounts = Object.fromEntries(
+    costs.map(({ key }) => [key, parseAmount(values[key])]),
+  ) as Record<CostKey, number>;
+  const duration = values.months.trim();
+  const months = Number(duration);
   const invalidCosts = costs
-    .filter(
-      ({ key }) =>
-        !Number.isFinite(amount(key)) ||
-        amount(key) < 0 ||
-        amount(key) > 1_000_000_000,
-    )
+    .filter(({ key }) => Number.isNaN(amounts[key]))
     .map(({ key }) => key);
   const invalidMonths =
-    values.months !== "" &&
-    (!Number.isInteger(months) || months < 1 || months > 120);
-  const needsMonths = (amount("rent") > 0 || amount("living") > 0) && !months;
-  let error: string | undefined;
-  if (invalidCosts.length)
-    error = "Xarajatni 0 dan 1 000 000 000 gaça kiriting.";
-  else if (invalidMonths)
-    error = "Oy sonini 1 dan 120 gaça butun son bilan kiriting.";
+    duration !== "" && (!/^\d+$/.test(duration) || months < 1 || months > 120);
+  const needsMonths =
+    duration === "" && (amounts.rent > 0 || amounts.living > 0);
+  let monthError: string | undefined;
+  if (invalidMonths)
+    monthError = "Oy sonini 1 dan 120 gaça butun son bilan kiriting.";
   else if (needsMonths)
-    error = "Oylik xarajatlarni hisoblaş uçun oy sonini ham kiriting.";
-  const monthlyTotal = (amount("rent") + amount("living")) * months;
+    monthError = "Oylik xarajatlarni hisoblaş uçun oy sonini ham kiriting.";
+  const monthlyTotal = (amounts.rent + amounts.living) * months;
   const oneOff =
-    amount("tuition") +
-    amount("documents") +
-    amount("insurance") +
-    amount("travel") +
-    amount("other");
+    amounts.tuition +
+    amounts.documents +
+    amounts.insurance +
+    amounts.travel +
+    amounts.other;
   return {
+    amounts,
     months,
     monthlyTotal,
     oneOff,
-    error,
+    hasError: !!monthError || invalidCosts.length > 0,
     invalidCosts,
-    monthError: invalidMonths || needsMonths,
-    hasInput: costs.some(({ key }) => values[key] !== ""),
+    monthError,
+    hasInput: costs.some(({ key }) => values[key].trim() !== ""),
     total: oneOff + monthlyTotal,
-    deposit: amount("deposit"),
+    deposit: amounts.deposit,
   };
 }
 
@@ -116,7 +139,7 @@ function budgetText(values: Values, budget: Budget, currency: string) {
     `Valyuta: ${currency}. Oy soni: ${budget.months || "kiritilmagan"}.`,
     ...costs.map(
       ({ key, label }) =>
-        `${label}: ${values[key] === "" ? "kiritilmagan" : money(Number(values[key]), currency)}`,
+        `${label}: ${values[key].trim() === "" ? "kiritilmagan" : money(budget.amounts[key], currency)}`,
     ),
     `Oylik xarajatlar jami: ${money(budget.monthlyTotal, currency)}`,
     `Depozitsiz jami: ${money(budget.total, currency)}`,
@@ -128,16 +151,14 @@ function budgetText(values: Values, budget: Budget, currency: string) {
 function BudgetSummary({
   budget,
   currency,
-  errorId,
 }: {
   budget: Budget;
   currency: string;
-  errorId: string;
 }) {
-  if (budget.error)
+  if (budget.hasError)
     return (
-      <p id={errorId} className="text-sm text-error">
-        {budget.error}
+      <p className="text-sm text-ink-2">
+        Hisoblaş uçun kataklardagi xatolarni tuzating.
       </p>
     );
   if (!budget.hasInput)
@@ -186,7 +207,8 @@ export function BudgetWorksheet() {
     status: "copied" | "failed";
   } | null>(null);
   const budget = calculateBudget(values);
-  const text = budgetText(values, budget, currency);
+  const canCopy = budget.hasInput && !budget.hasError;
+  const text = canCopy ? budgetText(values, budget, currency) : "";
   const copyStatus = copyResult?.text === text ? copyResult.status : "idle";
 
   function update(key: keyof Values, value: string) {
@@ -246,18 +268,22 @@ export function BudgetWorksheet() {
               </label>
               <input
                 id={`${id}-months`}
-                type="number"
+                type="text"
                 inputMode="numeric"
-                min="1"
-                max="120"
-                step="1"
                 value={values.months}
                 onChange={(event) => update("months", event.target.value)}
                 placeholder="Masalan, 12"
-                aria-invalid={budget.monthError || undefined}
-                aria-describedby={budget.monthError ? `${id}-error` : undefined}
+                aria-invalid={!!budget.monthError || undefined}
+                aria-describedby={`${id}-months-error`}
                 className="mt-2 min-h-11 w-full border border-line-strong bg-canvas px-3 text-base"
               />
+              <p
+                id={`${id}-months-error`}
+                aria-live="polite"
+                className="text-sm text-error not-empty:mt-1.5"
+              >
+                {budget.monthError}
+              </p>
             </div>
           </div>
           <p
@@ -267,9 +293,16 @@ export function BudgetWorksheet() {
             Barça summalarni bitta valyutada kiriting. Valyutani almaştiriş
             summalarni konvertatsiya qilmaydi.
           </p>
-          <div className="mt-6 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+          <p id={`${id}-amount-format`} className="mt-4 text-sm text-ink-2">
+            {amountFormatHint}
+          </p>
+          <div className="mt-3 grid gap-x-6 gap-y-5 sm:grid-cols-2">
             {costs.map(({ key, label, hint }) => {
               const invalid = budget.invalidCosts.includes(key);
+              const showMonthLink =
+                budget.monthError &&
+                (key === "rent" || key === "living") &&
+                budget.amounts[key] > 0;
               return (
                 <div key={key}>
                   <label
@@ -281,24 +314,44 @@ export function BudgetWorksheet() {
                   </label>
                   <input
                     id={`${id}-${key}`}
-                    type="number"
+                    type="text"
                     inputMode="decimal"
-                    min="0"
-                    max="1000000000"
-                    step="0.01"
                     value={values[key]}
                     onChange={(event) => update(key, event.target.value)}
                     placeholder="0"
                     aria-invalid={invalid || undefined}
-                    aria-describedby={`${id}-${key}-hint${invalid ? ` ${id}-error` : ""}`}
+                    aria-describedby={[
+                      `${id}-${key}-hint`,
+                      `${id}-amount-format`,
+                      `${id}-${key}-error`,
+                      showMonthLink && `${id}-${key}-months`,
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
                     className="mt-2 min-h-11 w-full border border-line-strong bg-canvas px-3 text-base"
                   />
+                  <p
+                    id={`${id}-${key}-error`}
+                    aria-live="polite"
+                    className="text-sm text-error not-empty:mt-1.5"
+                  >
+                    {invalid ? amountError : null}
+                  </p>
                   <p
                     id={`${id}-${key}-hint`}
                     className="mt-1.5 text-sm leading-relaxed text-ink-2"
                   >
                     {hint}
                   </p>
+                  {showMonthLink ? (
+                    <a
+                      id={`${id}-${key}-months`}
+                      href={`#${id}-months`}
+                      className={`mt-1 inline-flex min-h-8 items-center text-sm ${textLink}`}
+                    >
+                      {values.months.trim() === "" ? "Oy sonini kiriting" : "Oy sonini tuzating"}
+                    </a>
+                  ) : null}
                 </div>
               );
             })}
@@ -308,11 +361,7 @@ export function BudgetWorksheet() {
             aria-live="polite"
             aria-atomic="true"
           >
-            <BudgetSummary
-              budget={budget}
-              currency={currency}
-              errorId={`${id}-error`}
-            />
+            <BudgetSummary budget={budget} currency={currency} />
           </div>
           <p className="mt-4 text-sm leading-relaxed text-ink-2">
             Böş kataklar hisobda 0 deb olinadi; bu xarajat yöq degani emas.
@@ -321,7 +370,7 @@ export function BudgetWorksheet() {
           <div className="mt-5 flex flex-wrap gap-3">
             <button
               type="button"
-              disabled={!budget.hasInput || !!budget.error}
+              disabled={!canCopy}
               onClick={copyBudget}
               className={btnSecondarySmall}
             >

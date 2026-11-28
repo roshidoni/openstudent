@@ -221,26 +221,32 @@ export type CountryGroup<T> = {
   name: string;
   country: ContentEntry<CountryFrontmatter> | null;
   entries: ContentEntry<T>[];
+  fallbackSection?: ContentEntry<CountrySectionFrontmatter>;
 };
 
 /** Group entries by country in the same order as the country directory. */
 export function groupByCountry<T extends { country?: string }>(
   entries: ContentEntry<T>[],
   otherLabel: string,
+  fallbackSlug?: string,
 ): CountryGroup<T>[] {
   const groups: CountryGroup<T>[] = [];
   for (const country of getAllCountries()) {
     const matching = entries.filter(
       (entry) => entry.frontmatter.country === country.slug,
     );
-    if (matching.length > 0) {
-      groups.push({
-        slug: country.slug,
-        name: country.frontmatter.name,
-        country,
-        entries: matching,
-      });
-    }
+    const section = matching.length === 0 && fallbackSlug
+      ? getCountrySection(country.slug, fallbackSlug)
+      : null;
+    const fallbackSection = section && isPublished(section) ? section : undefined;
+    if (matching.length === 0 && !fallbackSection) continue;
+    groups.push({
+      slug: country.slug,
+      name: country.frontmatter.name,
+      country,
+      entries: matching,
+      fallbackSection,
+    });
   }
   const known = new Set(getCountrySlugs());
   const other = entries.filter(
