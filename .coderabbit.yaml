@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+reviews:
+  auto_review:
+    enabled: true
+  path_instructions:
+    - path: "content/**/*.mdx"
+      instructions: >
+        Flag a new or changed visa or admissions requirement if it lacks an
+        <Official> label or a nearby link to the responsible authority.
+        Distinguish binding requirements from practical advice (<Guidance>)
+        and personal accounts (<Experience>).
+    - path: "{app,components}/**/*.tsx"
+      instructions: >
+        Flag changes that break keyboard navigation, hide keyboard focus,
+        or leave interactive controls without an accessible name.
+        Describe the interaction a keyboard or screen reader user would lose.
