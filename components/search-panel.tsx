@@ -158,9 +158,9 @@ export function SearchPanel({
   return (
     <div lang="uz" className="flex min-h-0 flex-col">
       <label htmlFor={inputId} className="sr-only">
-        Saytdan qidiriş
+        Qidiriş
       </label>
-      <div className="flex min-h-14 shrink-0 items-center gap-3 px-4">
+      <div className="flex min-h-14 shrink-0 items-center gap-3 border-b-2 border-line px-4 has-[input:focus-visible]:border-accent">
         {leading}
         <input
           ref={inputRef}
@@ -175,7 +175,7 @@ export function SearchPanel({
           value={query}
           onChange={(event) => updateQuery(event.target.value)}
           onKeyDown={onInputKeyDown}
-          placeholder="Viza, apostil, stipendiya"
+          placeholder="Qidiring..."
           autoFocus={autoFocus}
           autoComplete="off"
           className="h-11 min-w-0 flex-1 appearance-none rounded-sm border-0 bg-transparent px-1 text-base text-ink placeholder:text-ink-3"
@@ -183,7 +183,7 @@ export function SearchPanel({
         {trailing}
       </div>
 
-      <div aria-live="polite" className="flex min-h-0 flex-col border-t border-line">
+      <div aria-live="polite" className="flex min-h-0 flex-col">
         {query.trim() === "" ? (
           <div className="overflow-y-auto px-4 py-5">
             <p className="text-sm text-ink-3">

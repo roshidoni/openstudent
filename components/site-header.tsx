@@ -164,16 +164,6 @@ export function SiteHeader({ navItems }: { navItems: NavItem[] }) {
                   </li>
                 );
               })}
-              <li>
-                <Link
-                  href="/contribute"
-                  onClick={closeMenu}
-                  tabIndex={menuOpen ? undefined : -1}
-                  className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-2 hover:bg-hover hover:text-accent"
-                >
-                  Hissa qöşiş
-                </Link>
-              </li>
             </ul>
           </nav>
         </div>

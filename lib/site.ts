@@ -31,10 +31,14 @@ export const primaryNav: NavItem[] = [
   { label: "Manbalar", href: "/resources" },
 ];
 
+const contributeLink = { label: "Hissa qöşiş", href: "/contribute" };
+
+export const headerNav = [...primaryNav, contributeLink];
+
 export const footerNav = [
   { label: "Tayyorgarlikni boşlaş", href: "/start" },
   { label: "Loyiha haqida", href: "/about" },
-  { label: "Hissa qöşiş", href: "/contribute" },
+  contributeLink,
   { label: "Maʼlumotlarni qanday tekşiramiz?", href: "/about#sources-and-methodology" },
   { label: "Boğlaniş", href: "/about#contact" },
 ] as const;

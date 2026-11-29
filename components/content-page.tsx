@@ -12,6 +12,7 @@ export function ContentPage({ slug }: { slug: string }) {
   if (!page) notFound();
   const headings = getPageHeadings(page.content);
   const nested = slug === "toolkit";
+  const showReviewDetails = slug !== "about";
   const contents = (
     <ul className="space-y-1">
       {headings.map((heading) => (
@@ -66,10 +67,10 @@ export function ContentPage({ slug }: { slug: string }) {
           <PageHeader
             title={page.frontmatter.title}
             description={page.frontmatter.description}
-            meta={<LastReviewed date={page.frontmatter.lastReviewed} />}
+            meta={showReviewDetails && <LastReviewed date={page.frontmatter.lastReviewed} />}
           />
           <Mdx source={page.content} />
-          <ReportOutdated pageTitle={page.frontmatter.title} />
+          {showReviewDetails && <ReportOutdated pageTitle={page.frontmatter.title} />}
         </article>
       </div>
     </div>

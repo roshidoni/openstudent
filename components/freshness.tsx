@@ -36,11 +36,11 @@ export function GuideFreshness({
 }) {
   if (!lastReviewed && !sources?.length) return null;
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-0">
+    <div className="flex flex-wrap items-start gap-x-4 has-[details]:[&>span]:min-h-11">
       <LastReviewed date={lastReviewed} />
       {sources && sources.length > 0 ? (
-        <details className="group text-sm">
-          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
+        <details className="group min-w-0 flex-[1_1_11rem] text-sm">
+          <summary className="inline-flex min-h-11 cursor-pointer list-none select-none items-center gap-2 rounded-md text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
             Sahifa manbalari ({sources.length})
             <CaretDown
               size={14}

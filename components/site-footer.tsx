@@ -36,7 +36,9 @@ export function SiteFooter({
         className={`${wrap} grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]`}
       >
         <div className="sm:col-span-2 lg:col-span-1 lg:max-w-sm">
-          <Wordmark />
+          <Link href="/" className="inline-flex min-h-11 items-center rounded-sm">
+            <Wordmark />
+          </Link>
           <p className="mt-4 text-sm leading-relaxed text-ink-2">
             Xorijda mustaqil öqiş uçun bepul qöllanmalar va rasmiy manbalar.
           </p>

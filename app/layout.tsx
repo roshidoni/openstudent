@@ -3,7 +3,7 @@ import { Figtree } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getAllCountries } from "@/lib/content";
-import { primaryNav, siteConfig } from "@/lib/site";
+import { headerNav, primaryNav, siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -52,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Asosiy matnga ötiş
         </a>
-        <SiteHeader navItems={primaryNav} />
+        <SiteHeader navItems={headerNav} />
         <main id="main-content" lang="uz" className="flex-1">
           {children}
         </main>

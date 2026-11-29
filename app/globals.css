@@ -234,6 +234,10 @@ html:has(dialog:modal) {
   appearance: none;
 }
 
+.os-search-dialog input:focus-visible {
+  outline: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .os-press:active {
     transform: scale(0.98);

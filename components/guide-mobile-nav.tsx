@@ -11,7 +11,7 @@ import type { PageHeading } from "@/lib/headings";
 const summaryClass =
   "flex h-full min-h-14 cursor-pointer list-none items-center justify-between gap-1.5 border border-[var(--os-control-line)] bg-canvas px-2 py-2 min-[360px]:gap-2 min-[360px]:px-3 [&::-webkit-details-marker]:hidden";
 const panelClass =
-  "absolute inset-x-0 top-full z-10 mt-1 max-h-[min(28rem,calc(100dvh-14rem))] overflow-y-auto overscroll-contain border border-[var(--os-control-line)] bg-canvas p-1.5";
+  "absolute inset-x-0 top-full z-10 mt-1 max-h-[min(28rem,calc(100dvh-14rem))] space-y-1 overflow-y-auto overscroll-contain border border-[var(--os-control-line)] bg-canvas p-1.5";
 const linkClass =
   "flex min-h-11 items-center rounded-md px-3 py-2.5 text-sm leading-relaxed text-ink-2 hover:bg-hover hover:text-accent";
 
