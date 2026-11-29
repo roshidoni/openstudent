@@ -49,6 +49,7 @@ export function OpenSearchButton({
   return (
     <button
       type="button"
+      aria-haspopup="dialog"
       className={className}
       onClick={() => {
         window.dispatchEvent(new CustomEvent(SEARCH_OPEN_EVENT));
