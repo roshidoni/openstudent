@@ -44,8 +44,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Local agent skills
+# Local agent and editor files
 /.agents/
+/.cursor/
 
 # Local design directions, screenshots, and inspection reports
 /.taste-skill/
