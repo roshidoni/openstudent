@@ -4,9 +4,9 @@ import { ContactOptions } from "@/components/contact-options";
 import { ReportForm } from "@/components/report-form";
 import { wrap } from "@/lib/styles";
 
-const title = "Open Student ga hissa qöşiş";
+const title = "Open Student qöllanmalariga hissa qöşiş";
 const description =
-  "Eskirgan maʼlumotni tuzatiş, qöllanmalarni yaxşilaş yoki talabalik tajribangiz bilan bölişiş.";
+  "Qöllanmada xato topdingizmi? Bizga yozing yoki xorijda qanday öqişga kirganingizni aytib bering.";
 
 export const metadata: Metadata = {
   title,
@@ -25,40 +25,40 @@ export default function ContributePage() {
         </header>
         <div className="prose max-w-none prose-headings:scroll-mt-24 prose-h2:mt-12 prose-h2:text-2xl">
           <p>
-            Qöllanmada xato topdingizmi yoki Latviya va Polşaga topşiriş tajribangiz bormi?
-            Quyidagi forma orqali yozing. Dasturlaşni biliş şart emas.
+            Qöllanmaning biror joyi tuşunarsizmi? Siz ariza topşirganingizda tartib
+            boşqaça bölganmi? Quyidagi forma orqali bizga yozing.
           </p>
           <ContactOptions />
 
           <h2 id="report-outdated-information">Eskirgan maʼlumotni bildiriş</h2>
           <p>
-            Qaysi sahifada nima özgarganini yozing. Imkon bölsa, hozirgi talabni
-            körsatadigan rasmiy manba havolasini ham qöşing. Qöllanmalardagi
-            xabar formasi sahifa nomini avtomatik töldiradi.
+            Qaysi sahifada nima özgarganini yozing. Imkon bölsa, yangi talab eʼlon
+            qilingan rasmiy sahifaga havola qöşing. Qöllanmaning özidan yozsangiz,
+            sahifa nomi xabarga avtomatik qöşiladi.
           </p>
           <p>
-            Xabarlarni qölda körib çiqamiz. Maʼlumot qayta tekşirilgaç,
-            qöllanmadagi tekşiruv sanasini yangilaymiz.
+            Har bir xabarni öqib çiqamiz. Maʼlumotni tekşirgaç, qöllanmadagi sanani yangilaymiz.
           </p>
 
           <h2 id="improve-or-extend-the-guides">Qöllanmani yaxşilaş</h2>
           <p>
-            Tuşuniş qiyin bölgan joyni körsating yoki örniga yoziş mumkin bölgan
-            matnni yuboring. Yangi talab yoki tölovni yozsangiz, rasmiy manbani
-            yoniga qöşing.
+            Tuşunarsiz jumlani bizga yuboring. Xohlasangiz, örniga öz variantingizni ham
+            taklif qiling. Yangi talab yoki tölov haqida yozsangiz,
+            rasmiy manbaga havola qöşing.
           </p>
           <Guidance>
             <p>
-              Rasmiy talab, bizning tuşuntirişimiz va talaba tajribasi alohida
-              belgilanadi. Tajribangiz rasmiy talab sifatida berilmaydi.
+              Qöllanmada rasmiy talablar va maslahatlar alohida belgilangan. Siz
+              yuborgan hikoyaga “Talaba tajribasi” deb yozamiz.
             </p>
           </Guidance>
 
-          <h2 id="share-your-experience">Tajribangiz bilan bölişiş</h2>
+          <h2 id="share-your-experience">Tajribangizni aytib bering</h2>
           <p>
-            Latviya yoki Polşada öqigan yoki universitetga topşirgan bölsangiz, sizga nima
-            yordam berganini yozing. Qaysi universitetga va qaçon topşirganingizni
-            ayting. Haqiqiy xarajat, valyuta, qiyin bölgan qadam va uni qanday hal qilganingizni yozing. Ismingizni körsatiş yoki anonim qoliş istagingizni ayting. Matnni qöllanmaga qöşişga roziligingizni ham bildiring.
+            Qaysi universitetga, qaysi yili topşirdingiz? Qança pul sarfladingiz va
+            qaysi valyutada? Qayerda qiynaldingiz, nima yordam berdi? Hikoyangizni
+            qöllanmada eʼlon qilişimizga rozimisiz, şuni ham yozing. Xohlasangiz,
+            ismingizni körsatmaymiz.
           </p>
         </div>
         <section id="contribution-form" className="scroll-mt-24">

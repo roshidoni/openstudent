@@ -57,7 +57,7 @@ export function Guidance({
   if (inline) {
     return (
       <span>
-        <strong>Bizning izoh. </strong>
+        <strong>Maslahat. </strong>
         {children}
       </span>
     );
@@ -65,7 +65,7 @@ export function Guidance({
 
   return (
     <Callout
-      label="Bizning izoh"
+      label="Maslahat"
       className="border-guidance-line bg-guidance-wash"
       labelClassName="text-guidance-ink"
       icon={<Lightbulb {...iconProps} aria-hidden="true" />}

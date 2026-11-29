@@ -45,7 +45,7 @@ export default function OpenGraphImage() {
         }}
       >
         <div>Xorijda öqing.</div>
-        <div>Mustaqil topşiring.</div>
+        <div>Arizani özingiz topşiring.</div>
       </div>
       <div
         style={{

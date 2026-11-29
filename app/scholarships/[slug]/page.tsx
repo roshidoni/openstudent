@@ -74,7 +74,7 @@ export default async function ScholarshipPage({
       officialWebsite={scholarship.frontmatter.officialWebsite}
       mdxSource={scholarship.content}
       country={country}
-      countryNote="Qabul, viza va mablağ hujjatlari uçun davlat qöllanmasini öqing."
+      countryNote="Öqişga va vizaga topşiriş uçun qanday hujjatlar kerakligini davlat qöllanmasidan bilib oling."
       test={scholarship.frontmatter.test || country?.frontmatter.test}
     />
   );

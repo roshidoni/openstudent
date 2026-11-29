@@ -9,7 +9,7 @@ export function ContactOptions() {
         <Link href="/contribute#contribution-form" className={textLink}>
           Taklif yoki xabar yuboriş
         </Link>
-        {" "}— tuzatiş, savol yoki talabalik tajribangizni yozing.
+        {" "}— xatoni körsating, savol bering yoki tajribangizni aytib bering.
       </li>
       {siteConfig.contactEmail ? (
         <li>
@@ -22,7 +22,7 @@ export function ContactOptions() {
       {siteConfig.repositoryUrl ? (
         <li>
           <a href={siteConfig.repositoryUrl} className={textLink}>
-            GitHub da loyiha fayllarini oçiş
+            Loyiha fayllarini GitHubda oçiş
           </a>
           {" "}— qöllanmani tahrirlang va özgartiriş taklifini yuboring.
         </li>

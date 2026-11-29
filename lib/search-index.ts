@@ -118,14 +118,14 @@ export function buildSearchIndex(): SearchDoc[] {
   }
 
   docs.push({
-    title: "Open Student ga hissa qöşiş",
+    title: "Open Student qöllanmalariga hissa qöşiş",
     description:
-      "Eskirgan maʼlumotni tuzatiş, qöllanmalarni yaxşilaş yoki talabalik tajribangiz bilan bölişiş.",
+      "Qöllanmada xato topdingizmi? Bizga yozing yoki xorijda qanday öqişga kirganingizni aytib bering.",
     url: "/contribute",
     type: "Page",
     lang: "uz",
     group: "Sahifalar",
-    body: "Eskirgan maʼlumotni bildiriş. Qöllanmani yaxşilaş. Tajribangiz bilan bölişiş. Taklif yoki xabar yuboriş. GitHub. Elektron poçta.",
+    body: "Eskirgan maʼlumotni bildiriş. Qöllanmani yaxşilaş. Tajribangizni aytib bering. Taklif yoki xabar yuboriş. GitHub. Elektron poçta.",
   });
 
   return docs;

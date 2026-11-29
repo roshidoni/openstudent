@@ -59,7 +59,7 @@ export function validateReport(fields: ReportFields): ReportValidation {
     errors.page = `Sahifa nomi ${PAGE_MAX} belgidan oşmasin.`;
   }
 
-  if (!fields.issue) errors.issue = "Eskirgan yoki xato maʼlumotni yozing.";
+  if (!fields.issue) errors.issue = "Xabaringizni yozing.";
   else if (fields.issue.length > ISSUE_MAX) {
     errors.issue = `Matn ${ISSUE_MAX} belgidan oşmasin.`;
   }

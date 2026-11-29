@@ -197,7 +197,7 @@ body {
   }
 }
 
-html:has(.os-search-dialog[open]) {
+html:has(dialog:modal) {
   overflow: hidden;
 }
 

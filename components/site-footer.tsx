@@ -61,7 +61,7 @@ export function SiteFooter({
         </nav>
 
         <nav aria-label="Sayt bölimlari">
-          <p className="mb-3 text-sm font-medium text-ink">Örganing</p>
+          <p className="mb-3 text-sm font-medium text-ink">Qöllanmalar</p>
           <ul>
             {navItems.map((item) => (
               <li key={item.href}>

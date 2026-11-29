@@ -22,7 +22,8 @@ export default function CountriesPage() {
           Davlatlar
         </h1>
         <p className="mt-4 text-[17px] leading-relaxed text-ink-2">
-          Davlatni tanlang. Qöllanmada qabul, hujjatlar, viza, xarajatlar va rasmiy manbalarni topasiz.
+          Qayerda öqimoqçisiz? Qiziqqan davlatingizni tanlab, qabul talablari,
+          xarajatlar va talaba vizasi haqida öqing.
         </p>
       </div>
 

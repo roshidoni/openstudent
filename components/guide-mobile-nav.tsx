@@ -149,7 +149,7 @@ export function GuideMobileNav({
             <span className="min-w-0">
               <span className="block text-sm font-medium">Şu sahifada</span>
               <span className="block text-[13px] text-ink-2">
-                {headings.length} mavzu
+                {headings.length} ta mavzu
               </span>
             </span>
             <CaretDown

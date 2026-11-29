@@ -7,7 +7,7 @@ const costs = [
   {
     key: "tuition",
     label: "Öqiş tölovi",
-    hint: "Hisoblayotgan davringiz uçun jami kontrakt.",
+    hint: "Tanlagan davringizda kontraktga qança tölaysiz?",
   },
   {
     key: "rent",
@@ -27,7 +27,7 @@ const costs = [
   {
     key: "insurance",
     label: "Suğurta",
-    hint: "Hisoblayotgan davringiz uçun jami.",
+    hint: "Tanlagan davringiz uçun suğurta narxi.",
   },
   { key: "travel", label: "Safar", hint: "Çipta va yöl xarajatlari jami." },
   {
@@ -65,9 +65,9 @@ const numberFormat = new Intl.NumberFormat("uz-Latn", {
 });
 
 const amountFormatHint =
-  "Summani 1200 yoki 1\u00a0200,50 shaklida kiriting.";
+  "Summani 1200 yoki 1\u00a0200,50 şaklida kiriting.";
 const amountError =
-  "0 dan 1\u00a0000\u00a0000\u00a0000 gaça summa kiriting. Mingliklarni boş joy bilan ajrating. Kasr qismida köpi bilan ikki raqam yozing.";
+  "0 dan 1\u00a0000\u00a0000\u00a0000 gaça summa kiriting. Mingliklarni böş joy bilan ajratiş mumkin. Kasr qismida köpi bilan ikki raqam yozing.";
 const amountPattern =
   /^(?:(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[.,]\d{0,2})?|[.,]\d{1,2})$/;
 
@@ -107,9 +107,9 @@ function calculateBudget(values: Values) {
     duration === "" && (amounts.rent > 0 || amounts.living > 0);
   let monthError: string | undefined;
   if (invalidMonths)
-    monthError = "Oy sonini 1 dan 120 gaça butun son bilan kiriting.";
+    monthError = "Oylar sonini butun son bilan yozing (1–120).";
   else if (needsMonths)
-    monthError = "Oylik xarajatlarni hisoblaş uçun oy sonini ham kiriting.";
+    monthError = "Oylik xarajatlarni hisoblaş uçun oylar sonini ham kiriting.";
   const monthlyTotal = (amounts.rent + amounts.living) * months;
   const oneOff =
     amounts.tuition +
@@ -136,15 +136,15 @@ type Budget = ReturnType<typeof calculateBudget>;
 function budgetText(values: Values, budget: Budget, currency: string) {
   return [
     "Öqiş xarajatlari — mening hisobim",
-    `Valyuta: ${currency}. Oy soni: ${budget.months || "kiritilmagan"}.`,
+    `Valyuta: ${currency}. Oylar soni: ${budget.months || "kiritilmagan"}.`,
     ...costs.map(
       ({ key, label }) =>
         `${label}: ${values[key].trim() === "" ? "kiritilmagan" : money(budget.amounts[key], currency)}`,
     ),
-    `Oylik xarajatlar jami: ${money(budget.monthlyTotal, currency)}`,
+    `Tanlangan davr uçun ijara va kundalik xarajatlar: ${money(budget.monthlyTotal, currency)}`,
     `Depozitsiz jami: ${money(budget.total, currency)}`,
     `Depozit bilan jami: ${money(budget.total + budget.deposit, currency)}`,
-    "Böş kataklar hisobda 0 deb olindi. Bu rasmiy narx yoki mablağ talabi emas.",
+    "Böş kataklar 0 deb hisoblandi. Bu özingiz kiritgan narxlar asosidagi taxminiy hisob.",
   ].join("\n");
 }
 
@@ -192,8 +192,8 @@ function BudgetSummary({
 
 const copyMessages = {
   idle: "",
-  copied: "Hisob nusxalandi. Uni öz qaydlaringizga joylaşingiz mumkin.",
-  failed: "Nusxalanmadi. Natijani belgilang va qölda nusxalang.",
+  copied: "Natija nusxalandi.",
+  failed: "Nusxalab bölmadi. Natijani belgilab, özingiz nusxalang.",
 };
 
 export function BudgetWorksheet() {
@@ -264,7 +264,7 @@ export function BudgetWorksheet() {
                 htmlFor={`${id}-months`}
                 className="block text-sm font-medium"
               >
-                Neça oyni hisoblaysiz?
+                Oylar soni
               </label>
               <input
                 id={`${id}-months`}
@@ -290,8 +290,8 @@ export function BudgetWorksheet() {
             id={`${id}-currency-note`}
             className="mt-3 text-sm leading-relaxed text-ink-2"
           >
-            Barça summalarni bitta valyutada kiriting. Valyutani almaştiriş
-            summalarni konvertatsiya qilmaydi.
+            Barça narxlarni bitta valyutada kiriting. Boşqa valyutani tanlasangiz,
+            kiritgan raqamlaringiz özgarmaydi.
           </p>
           <p id={`${id}-amount-format`} className="mt-4 text-sm text-ink-2">
             {amountFormatHint}
@@ -349,7 +349,7 @@ export function BudgetWorksheet() {
                       href={`#${id}-months`}
                       className={`mt-1 inline-flex min-h-8 items-center text-sm ${textLink}`}
                     >
-                      {values.months.trim() === "" ? "Oy sonini kiriting" : "Oy sonini tuzating"}
+                      {values.months.trim() === "" ? "Oylar sonini kiriting" : "Oylar sonini tuzating"}
                     </a>
                   ) : null}
                 </div>
@@ -364,8 +364,9 @@ export function BudgetWorksheet() {
             <BudgetSummary budget={budget} currency={currency} />
           </div>
           <p className="mt-4 text-sm leading-relaxed text-ink-2">
-            Böş kataklar hisobda 0 deb olinadi; bu xarajat yöq degani emas.
-            Summalar şu sahifada qoladi va sahifa yangilansa öçadi.
+            Böş kataklar 0 deb hisoblanadi. Biror narxni hali bilmasangiz, jami
+            xarajat keyin oşişi mumkin. Sahifani yangilasangiz, kiritgan
+            summalaringiz öçadi.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <button
@@ -374,7 +375,7 @@ export function BudgetWorksheet() {
               onClick={copyBudget}
               className={btnSecondarySmall}
             >
-              {copyStatus === "copied" ? "Nusxalandi" : "Hisobni nusxalaş"}
+              {copyStatus === "copied" ? "Nusxalandi" : "Natijani nusxalaş"}
             </button>
             <button
               type="button"

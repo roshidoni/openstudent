@@ -24,7 +24,10 @@ export default function ScholarshipsPage() {
           Stipendiyalar
         </h1>
         <p className="mt-4 text-[17px] leading-relaxed text-ink-2">
-          Har bir dasturda kim topşira olişi, qaysi xarajatlar qoplanişi va tanlov muddatini tekşiring. Universitet çegirmalari böyicha qöllanmada esa özingizning dasturingiz uçun yordam izlaş tartibi bor.
+          Har bir stipendiya sahifasida kim topşira olişi, stipendiya nimalarni
+          qoplaşi va ariza muddati yozilgan. Universitet çegirmalari haqidagi
+          qöllanmadan dasturingiz uçun qanday yordam söraş mumkinligini bilib
+          olasiz.
         </p>
       </div>
 
@@ -43,7 +46,7 @@ export default function ScholarshipsPage() {
               : undefined,
             guideLabel: group.fallbackSection ? "Stipendiya qöllanmasini öqing" : undefined,
             emptyMessage: group.fallbackSection
-              ? "Hozirça bu davlatdagi stipendiyalar uçun alohida qöllanma yöq."
+              ? "Stipendiya şartlari va ariza muddatlari davlat qöllanmasida berilgan."
               : undefined,
             items: group.entries.map((scholarship) => ({
               id: scholarship.slug,

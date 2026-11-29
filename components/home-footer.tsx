@@ -31,9 +31,9 @@ export function HomeFooter({
       <div className="home-frame">
         <div className="home-footer-row">
           <p className="home-footer-statement">
-            Xorijda öqiş tartibini örganing.
+            Xorijda öqiş uçun
             <br />
-            Qarorni özingiz qabul qiling.
+            özbekça qöllanmalar.
           </p>
           <div className="home-footer-links">
             <nav aria-label="Davlatlar">
@@ -45,7 +45,7 @@ export function HomeFooter({
               ))}
             </nav>
             <nav aria-label="Sayt bölimlari">
-              <p>Örganing</p>
+              <p>Qöllanmalar</p>
               {navItems.map((item) => (
                 <Link href={item.href} key={item.href}>
                   {item.label}
@@ -67,8 +67,8 @@ export function HomeFooter({
         </Link>
         <div className="home-footer-bottom">
           <p>
-            Talablar özgarişi mumkin. Ariza topşirişdan oldin talab va
-            muddatlarni qöllanmadagi rasmiy havolalar orqali tekşiring.
+            Ariza topşirişdan oldin talab va muddatlarni rasmiy manbadan tekşiring.
+            Havolalarni qöllanmalardan topasiz.
           </p>
           <p>
             © {new Date().getFullYear()} {siteConfig.name}

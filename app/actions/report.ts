@@ -93,7 +93,7 @@ export async function submitReport(
     return {
       ok: false,
       message:
-        "Xabar yuborilmadi. Keyinroq qayta urinib köring. Matningiz şu sahifada saqlanib turadi.",
+        "Xabar yuborilmadi. Matningiz hali şu yerda. Birozdan keyin yana urinib köring.",
     };
   }
 

@@ -23,7 +23,7 @@ async function sendReport(
     return {
       ok: false,
       message:
-        "Xabar yuborilganini tasdiqlab bölmadi. Matningiz formada qoldi. Keyinroq qayta urinib köring.",
+        "Xabaringiz yetib borganini tekşira olmadik. Yozganlaringiz formada turibdi. Birozdan keyin qayta yuborib köring.",
     };
   }
 }
@@ -50,14 +50,14 @@ const formCopy = {
     trigger: "Taklif yoki xabar yuboriş",
     title: "Xabar yuboriş",
     introduction:
-      "Tuzatiş, savol yoki tajribangizni yozing. Rasmiy manba havolasini ham qöşişingiz mumkin.",
+      "Xatoni körsating, savol bering yoki tajribangizni aytib bering. Rasmiy manba havolasini ham qöşişingiz mumkin.",
     page: "Mavzu yoki sahifa",
     issue: "Xabaringiz",
-    placeholder: "Qaysi maʼlumotni tuzatiş kerak yoki qanday tajribangiz bor?",
+    placeholder: "Bizga nima haqida yozmoqçisiz?",
     source: "Rasmiy manba",
     sourceHelp:
       "Ixtiyoriy. Davlat idorasi, universitet yoki stipendiya sahifasi.",
-    sending: "Yuborilmoqda...",
+    sending: "Yuborilmoqda…",
     send: "Xabarni yuboriş",
     success: "Rahmat. Xabaringizni körib çiqamiz.",
   },

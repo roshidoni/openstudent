@@ -39,9 +39,9 @@ export function CountryGrid({
                 {summary}
               </span>
               <span className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-5 text-sm text-ink-3">
-                <span>{sections} bölim</span>
+                <span>{sections} ta bölim</span>
                 {scholarships > 0 ? (
-                  <span>{scholarships} stipendiya qöllanmasi</span>
+                  <span>{scholarships} ta stipendiya qöllanmasi</span>
                 ) : null}
                 <LastReviewed date={lastReviewed} />
               </span>

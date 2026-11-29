@@ -86,7 +86,7 @@ export function GuideLayout({
           />
 
           {jumpLinks?.length ? (
-            <nav lang="uz" aria-label="Qöllanma tarkibi" className="mb-4">
+            <nav lang="uz" aria-label="Qöllanma mundarijasi" className="mb-4">
               <ul className="flex flex-wrap gap-x-5">
                 {jumpLinks.map(({ id, label }) => (
                   <li key={id}>

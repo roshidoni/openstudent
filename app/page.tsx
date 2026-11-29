@@ -14,7 +14,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 const photographs = [
   {
     image: university,
-    alt: "Latviya universitetining ravoqli asosiy kirişi",
+    alt: "Latviya universitetining ravoqli kiriş eşigi",
     caption: "Latviya universiteti, Riga",
   },
   {
@@ -29,7 +29,7 @@ const photographs = [
   },
   {
     image: malaysia,
-    alt: "Malaya universitetining Cyberjaya kampusi asosiy kirişi",
+    alt: "Malaya universitetining Cyberjaya kampusiga kiriş joyi",
     caption: "Universiti Malaya, Cyberjaya",
   },
 ];
@@ -37,25 +37,25 @@ const photographs = [
 const preparation = [
   {
     title: "Avval dasturni tanlang.",
-    body: "Öqiş tili, qabul talablari va ariza muddatini universitet saytida tekşiring. Bir neçta dasturni yonma-yon soliştiring.",
+    body: "Öqiş tili, qabul talablari va ariza muddatini universitet saytida tekşiring. Bir neçta dasturni soliştirib köring.",
     href: "/resources",
     label: "Dastur izlaş uçun rasmiy manbalar",
   },
   {
     title: "Xarajatlarni hisoblang.",
-    body: "Kontrakt, turar joy va kundalik sarfga hujjat, viza va safar xarajatlarini ham qöşing. Stipendiya nimalarni qoplaşini tekşiring.",
+    body: "Kontrakt va yaşaş uçun qança pul kerakligini hisoblang. Hujjatlar, viza va yöl xarajatlarini ham qöşing. Stipendiya nimalarni qoplaşini tekşiring.",
     href: "/start/toolkit#xarajatlarni-hisoblaş",
     label: "Byudjet jadvali",
   },
   {
     title: "Hujjatlarni tayyorlang.",
-    body: "Attestat yoki diplom, tarjima va til hujjatiga qöyilgan talablarni aniqlang. Noaniq talab bölsa, qabul bölimidan yozma javob oling.",
+    body: "Qaysi hujjatga tarjima kerakligini va qaysi til sertifikati qabul qilinişini universitet saytidan bilib oling. Attestatingiz yoki diplomingiz böyiça savolingiz bölsa, qabul bölimiga yozing.",
     href: "/start/toolkit#universitetga-xat-yoziş",
     label: "Qabul bölimiga xat namunasi",
   },
   {
     title: "Safarni rejalaştiring.",
-    body: "Qabul taklifidan keyin viza, suğurta va turar joyni tayyorlang. Kelgaç, universitetda qaysi işlarni bajarişingizni yozib oling.",
+    body: "Qabul xati kelgaç, viza va suğurta hujjatlarini tayyorlang, turar joyni band qiling. Yetib borgaç, universitetda qaçon va qayerda röyxatdan ötişingizni bilib oling.",
     href: "/start/toolkit#safar-va-birinçi-hafta",
     label: "Safar va birinçi hafta röyxati",
   },
@@ -64,15 +64,15 @@ const preparation = [
 const informationTypes = [
   {
     title: "Rasmiy maʼlumot",
-    body: "Davlat idorasi, elçixona yoki universitet eʼlon qilgan talab. Havolani oçib, asl manbadan tekşirişingiz mumkin.",
+    body: "Talab yonida uni eʼlon qilgan idora, elçixona yoki universitetning rasmiy sahifasiga havola bor.",
   },
   {
-    title: "Bizning izoh",
-    body: "Jarayonni sodda tilda tuşuntiramiz va tayyorgarlik böyiça yöl körsatamiz. Bu izohlar rasmiy talab örnini bosmaydi.",
+    title: "Maslahat",
+    body: "Hujjatlarni qanday tayyorlaş va qabul bölimidan nimalarni söraş mumkinligini misollar bilan tuşuntiramiz.",
   },
   {
     title: "Talaba tajribasi",
-    body: "Talaba öz boşidan ötganlarini aytib beradi. Sizda şu jarayon boşqaça keçişi mumkin.",
+    body: "Talaba qayerga topşirgani, qayerda qiynalgani va unga nima yordam berganini aytib beradi.",
   },
 ];
 
@@ -102,7 +102,7 @@ export default function HomePage() {
         </div>
         <div className="home-frame home-hero-layout">
           <div className="home-hero-note">
-            <p>Özbekistondan xorijga mustaqil topşirayotgan talabalar uçun.</p>
+            <p>Xorijda öqimoqçi bölgan özbekistonliklar uçun.</p>
             <Link href="/about" className="home-text-link">
               Open Student haqida
             </Link>
@@ -113,12 +113,12 @@ export default function HomePage() {
                 <span>Xorijda öqing.</span>
               </span>
               <span className="home-title-line">
-                <span>Mustaqil topşiring.</span>
+                <span>Arizani özingiz topşiring.</span>
               </span>
             </h1>
             <p className="home-hero-description">
-              Dastur tanlaş, xarajatlarni hisoblaş va hujjat tayyorlaş uçun
-              özbekça qöllanmalar. Barça maʼlumotlar bepul.
+              Dasturlarni soliştiriş, xarajatlarni hisoblaş va hujjat tayyorlaş
+              uçun bepul özbekça qöllanmalar.
             </p>
             <div className="home-hero-actions">
               <Link href="#countries" className="home-button">
@@ -174,10 +174,10 @@ export default function HomePage() {
                   </h3>
                   <Link
                     href={`/countries/${country.slug}`}
-                    aria-label={`${country.frontmatter.name} qöllanmasini boşlang`}
+                    aria-label={`${country.frontmatter.name} qöllanmasini öqiş`}
                     className="home-country-guide-link"
                   >
-                    Boşlang&nbsp;<span aria-hidden="true">↗</span>
+                    Öqiş&nbsp;<span aria-hidden="true">↗</span>
                   </Link>
                   <span className="home-country-toggle" aria-hidden="true" />
                 </summary>
@@ -199,7 +199,7 @@ export default function HomePage() {
               </details>
             ))}
             <p className="home-country-note">
-              Boşqa davlat haqida maʼlumot ulaşmoqçimisiz?{" "}
+              Boşqa davlatda öqiş haqida maʼlumot qöşmoqçimisiz?{" "}
               <Link href="/contribute" className="home-text-link">
                 Hissa qöşing.
               </Link>
@@ -214,12 +214,11 @@ export default function HomePage() {
       >
         <div className="home-section-intro">
           <h2 id="home-planning-title" className="home-reveal">
-            Arizaga tayyorlaning
+            Öqişga qanday tayyorlanasiz?
           </h2>
           <p className="home-reveal">
-            <span className="home-guidance-label">Bizning izoh.</span> Qabuldan
-            taşqari, öqiş va yaşaşga ham tayyorgarlik köring. Kerakli işlarni
-            rejangizga kiriting.
+            <span className="home-guidance-label">Maslahat.</span> Dastur tanlayotganda kontrakt va ijara narxini ham bilib oling.
+            Şunda hujjat yiğişdan oldin qança pul kerakligini çamalay olasiz.
           </p>
         </div>
         <ol className="home-preparation">
@@ -245,15 +244,15 @@ export default function HomePage() {
             </h2>
             <div className="home-reveal">
               <p>
-                Qöllanmalarda maʼlumot turini va qaçon tekşirilganini
-                körsatamiz. Ariza topşirişdan oldin talablarni rasmiy havoladan
-                qayta tekşiring.
+                Har bir qöllanmada maʼlumot qayerdan olingani va uni qaçon
+                tekşirganimiz yozilgan. Ariza topşirişdan oldin rasmiy manbani
+                oçib, talablar özgarmaganini tekşiring.
               </p>
               <Link
                 href="/about#sources-and-methodology"
                 className="home-text-link"
               >
-                Manbalar va uslub
+                Maʼlumotlarni qanday tekşiramiz?
               </Link>
             </div>
           </div>
@@ -287,7 +286,7 @@ export default function HomePage() {
           <div className="home-contribute-bottom">
             <p className="home-reveal">
               Qöllanmani öqing, kerakli hujjatlar va muddatlarni yozib oling.
-              Savol tuğilsa, qöllanmadagi rasmiy manbaga murojaat qiling.
+              Savolingiz qolsa, qöllanmada körsatilgan rasmiy manbani oçing.
             </p>
             <Link href="#countries" className="home-button home-reveal">
               Qöllanmani tanlang
