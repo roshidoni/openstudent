@@ -1,12 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import {
+  ArrowRight,
+  Buildings,
+  Lightbulb,
+  User,
+} from "@phosphor-icons/react/ssr";
 import { CountryFlag } from "@/components/country-flag";
 import { getAllCountries, getCountrySections } from "@/lib/content";
 import university from "@/public/images/home/university.jpg";
 import housing from "@/public/images/home/housing.jpg";
 import warsaw from "@/public/images/home/poland-warsaw.jpg";
 import malaysia from "@/public/images/home/malaysia-entrance.jpg";
+import krakow from "@/public/images/home/poland-krakow.jpg";
+import riga from "@/public/images/home/daugava.jpg";
 import "./home.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -34,45 +42,44 @@ const photographs = [
   },
 ];
 
-const preparation = [
+const applicationTools = [
   {
-    title: "Avval dasturni tanlang.",
-    body: "Öqiş tili, qabul talablari va ariza muddatini universitet saytida tekşiring. Bir neçta dasturni soliştirib köring.",
+    label: "Dastur tanlaş",
+    detail: "Universitetlar va qabul portallari",
     href: "/resources",
-    label: "Dastur izlaş uçun rasmiy manbalar",
   },
   {
-    title: "Xarajatlarni hisoblang.",
-    body: "Kontrakt va yaşaş uçun qança pul kerakligini hisoblang. Hujjatlar, viza va yöl xarajatlarini ham qöşing. Stipendiya nimalarni qoplaşini tekşiring.",
+    label: "Xarajatlarni hisoblaş",
+    detail: "Kontrakt, ijara va safar uçun byudjet jadvali",
     href: "/start/toolkit#xarajatlarni-hisoblaş",
-    label: "Byudjet jadvali",
   },
   {
-    title: "Hujjatlarni tayyorlang.",
-    body: "Qaysi hujjatga tarjima kerakligini va qaysi til sertifikati qabul qilinişini universitet saytidan bilib oling. Attestatingiz yoki diplomingiz böyiça savolingiz bölsa, qabul bölimiga yozing.",
+    label: "Universitetga xat yoziş",
+    detail: "Qabul bölimiga inglizça xat namunalari",
     href: "/start/toolkit#universitetga-xat-yoziş",
-    label: "Qabul bölimiga xat namunasi",
   },
   {
-    title: "Safarni rejalaştiring.",
-    body: "Qabul xati kelgaç, viza va suğurta hujjatlarini tayyorlang, turar joyni band qiling. Yetib borgaç, universitetda qaçon va qayerda röyxatdan ötişingizni bilib oling.",
+    label: "Safarga tayyorlaniş",
+    detail: "Safar oldidan va birinçi haftada qilinadigan işlar",
     href: "/start/toolkit#safar-va-birinçi-hafta",
-    label: "Safar va birinçi hafta röyxati",
   },
 ];
 
-const informationTypes = [
+const sourceLabels = [
   {
-    title: "Rasmiy maʼlumot",
-    body: "Talab yonida uni eʼlon qilgan idora, elçixona yoki universitetning rasmiy sahifasiga havola bor.",
+    label: "Rasmiy maʼlumot",
+    icon: Buildings,
+    text: "Ariza muddatini universitet eʼlon qiladi. Qöllanmada sana yonidan rasmiy eʼlonga öta olasiz.",
   },
   {
-    title: "Maslahat",
-    body: "Hujjatlarni qanday tayyorlaş va qabul bölimidan nimalarni söraş mumkinligini misollar bilan tuşuntiramiz.",
+    label: "Maslahat",
+    icon: Lightbulb,
+    text: "Muddatni ötkazib yubormaslik uçun qabul qaysi vaqt mintaqasi böyiça yopilişini tekşirişni maslahat beramiz.",
   },
   {
-    title: "Talaba tajribasi",
-    body: "Talaba qayerga topşirgani, qayerda qiynalgani va unga nima yordam berganini aytib beradi.",
+    label: "Talaba tajribasi",
+    icon: User,
+    text: "Talaba arizasini qaçon yuborgani va universitetdan javobni qança kutganini aytib beradi.",
   },
 ];
 
@@ -81,6 +88,10 @@ export default function HomePage() {
     ...country,
     sections: getCountrySections(country.slug),
   }));
+
+  const checklistCountries = countries.filter(({ sections }) =>
+    sections.some(({ slug }) => slug === "checklist"),
+  );
 
   return (
     <div className="os-home">
@@ -209,91 +220,106 @@ export default function HomePage() {
       </section>
 
       <section
-        className="home-planning home-frame"
-        aria-labelledby="home-planning-title"
+        className="home-toolkit home-chapter"
+        aria-labelledby="home-toolkit-title"
       >
-        <div className="home-section-intro">
-          <h2 id="home-planning-title" className="home-reveal">
-            Öqişga qanday tayyorlanasiz?
-          </h2>
-          <p className="home-reveal">
-            <span className="home-guidance-label">Maslahat.</span> Dastur tanlayotganda kontrakt va ijara narxini ham bilib oling.
-            Şunda hujjat yiğişdan oldin qança pul kerakligini çamalay olasiz.
-          </p>
-        </div>
-        <ol className="home-preparation">
-          {preparation.map((item) => (
-            <li className="home-preparation-item home-reveal" key={item.title}>
-              <h3>{item.title}</h3>
-              <div>
-                <p>{item.body}</p>
-                <Link href={item.href} className="home-text-link">
-                  {item.label}
+        <div className="home-toolkit-index">
+          <h2 id="home-toolkit-title">Arizaga tayyorgarlik</h2>
+          <ul className="home-tool-list">
+            {applicationTools.map(({ label, detail, href }) => (
+              <li key={href}>
+                <Link href={href}>
+                  <span>
+                    <strong>{label}</strong>
+                    <small>{detail}</small>
+                  </span>
+                  <ArrowRight aria-hidden="true" />
                 </Link>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="home-trust" aria-labelledby="home-trust-title">
-        <div className="home-frame">
-          <div className="home-section-intro">
-            <h2 id="home-trust-title" className="home-reveal">
-              Manbani tekşiring
-            </h2>
-            <div className="home-reveal">
-              <p>
-                Har bir qöllanmada maʼlumot qayerdan olingani va uni qaçon
-                tekşirganimiz yozilgan. Ariza topşirişdan oldin rasmiy manbani
-                oçib, talablar özgarmaganini tekşiring.
-              </p>
-              <Link
-                href="/about#sources-and-methodology"
-                className="home-text-link"
-              >
-                Maʼlumotlarni qanday tekşiramiz?
-              </Link>
-            </div>
-          </div>
-          <dl className="home-information-types">
-            {informationTypes.map((item) => (
-              <div key={item.title} className="home-reveal">
-                <dt>{item.title}</dt>
-                <dd>{item.body}</dd>
-              </div>
+              </li>
             ))}
-          </dl>
-          <Link
-            href="/resources"
-            className="home-text-link home-source-link home-reveal"
-          >
-            Rasmiy manbalar töplami
+          </ul>
+        </div>
+        <div className="home-book-stage">
+          <Link href="/start/toolkit" className="home-book">
+            <span className="home-book-publisher">Open Student</span>
+            <span className="home-book-title">
+              Ariza
+              <br />
+              namunalari
+            </span>
+            <Image src={krakow} alt="" sizes="(max-width: 700px) 62vw, 26vw" />
+            <span className="home-book-action">
+              Namunalarni oçiş <ArrowRight aria-hidden="true" />
+            </span>
           </Link>
         </div>
       </section>
 
-      <section
-        className="home-contribute"
-        aria-labelledby="home-contribute-title"
-      >
-        <div className="home-frame">
-          <h2 id="home-contribute-title" className="home-reveal">
-            Birinçi qadam:
-            <br />
-            davlatni tanlang.
-          </h2>
-          <div className="home-contribute-bottom">
-            <p className="home-reveal">
-              Qöllanmani öqing, kerakli hujjatlar va muddatlarni yozib oling.
-              Savolingiz qolsa, qöllanmada körsatilgan rasmiy manbani oçing.
+      <section className="home-sources" aria-labelledby="home-sources-title">
+        <div className="home-chapter home-sources-layout">
+          <div className="home-sources-intro">
+            <h2 id="home-sources-title">Qöllanmadagi belgilar</h2>
+            <p>
+              Ariza muddati haqida öqiyotganingizda maʼlumot kimdan kelganini şu
+              uçta belgidan bilasiz.
             </p>
-            <Link href="#countries" className="home-button home-reveal">
-              Qöllanmani tanlang
+            <Link
+              href="/about#sources-and-methodology"
+              className="home-text-link"
+            >
+              Maʼlumotlarni qanday tekşiramiz?
             </Link>
           </div>
+          <dl className="home-source-key">
+            {sourceLabels.map(({ label, icon: Icon, text }) => (
+              <div key={label}>
+                <dt>
+                  <Icon size={26} aria-hidden="true" />
+                  {label}
+                </dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
+
+      {checklistCountries.length > 0 && (
+        <section
+          className="home-checklists"
+          aria-labelledby="home-checklists-title"
+        >
+          <div className="home-chapter">
+            <figure>
+              <Image
+                src={riga}
+                alt="Riga tomlari ortida Daugava daryosi va köprik körinadi"
+                sizes="(max-width: 700px) 100vw, 50vw"
+              />
+              <figcaption>Riga, Latviya</figcaption>
+            </figure>
+            <div className="home-checklist-copy">
+              <h2 id="home-checklists-title">Tayyorgarlik röyxati</h2>
+              <p>
+                Davlatingiz uçun röyxatni oçing. Uni çop etib, ariza topşirişdan
+                to safargaça bajargan işlaringizni belgilab boring.
+              </p>
+              <nav aria-label="Davlatlar böyiça tayyorgarlik röyxatlari">
+                {checklistCountries.map(({ slug, frontmatter: { name } }) => (
+                  <Link
+                    key={slug}
+                    href={`/countries/${slug}/checklist`}
+                    aria-label={`${name} uçun tayyorgarlik röyxati`}
+                  >
+                    {name}
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

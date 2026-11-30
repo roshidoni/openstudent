@@ -11,11 +11,8 @@ import polandCredits from "@/public/images/home/poland-credits.json";
 import malaysiaCredits from "@/public/images/home/malaysia-credits.json";
 
 const homeCredits = [
-  ...credits.filter(
-    ({ file }) =>
-      file.endsWith("/university.jpg") || file.endsWith("/housing.jpg"),
-  ),
-  ...polandCredits.filter(({ file }) => file.endsWith("/poland-warsaw.jpg")),
+  ...credits.filter(({ file }) => !file.endsWith("/riga.jpg")),
+  ...polandCredits,
   ...malaysiaCredits,
 ];
 
@@ -28,13 +25,16 @@ export function HomeFooter({
 }) {
   return (
     <footer lang="uz" className="home-footer">
-      <div className="home-frame">
+      <div className="home-chapter">
         <div className="home-footer-row">
-          <p className="home-footer-statement">
-            Xorijda öqiş uçun
-            <br />
-            özbekça qöllanmalar.
-          </p>
+          <div>
+            <Link href="/" className="home-footer-name">
+              {siteConfig.name}
+            </Link>
+            <p className="home-footer-statement">
+              Xorijda mustaqil öqiş uçun bepul özbekça qöllanmalar.
+            </p>
+          </div>
           <div className="home-footer-links">
             <nav aria-label="Davlatlar">
               <p>Davlatlar</p>
@@ -62,36 +62,29 @@ export function HomeFooter({
             </nav>
           </div>
         </div>
-        <Link href="/" className="home-footer-name">
-          {siteConfig.name}
-        </Link>
         <div className="home-footer-bottom">
-          <p>
-            Ariza topşirişdan oldin talab va muddatlarni rasmiy manbadan tekşiring.
-            Havolalarni qöllanmalardan topasiz.
-          </p>
           <p>
             © {new Date().getFullYear()} {siteConfig.name}
           </p>
+          <details className="home-credits">
+            <summary>Suratlar va litsenziyalar</summary>
+            <ul>
+              {homeCredits.map((credit) => (
+                <li key={credit.file}>
+                  <a href={credit.page} lang="en">
+                    {credit.title}
+                  </a>
+                  {" — "}
+                  {credit.creator},{" "}
+                  <a href={credit.licenseUrl} lang="en">
+                    {credit.license}
+                  </a>
+                  . {credit.via}.
+                </li>
+              ))}
+            </ul>
+          </details>
         </div>
-        <details className="home-credits">
-          <summary>Suratlar va litsenziyalar</summary>
-          <ul>
-            {homeCredits.map((credit) => (
-              <li key={credit.file}>
-                <a href={credit.page} lang="en">
-                  {credit.title}
-                </a>
-                {" — "}
-                {credit.creator},{" "}
-                <a href={credit.licenseUrl} lang="en">
-                  {credit.license}
-                </a>
-                . {credit.via}.
-              </li>
-            ))}
-          </ul>
-        </details>
       </div>
     </footer>
   );
