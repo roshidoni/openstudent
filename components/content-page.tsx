@@ -1,3 +1,4 @@
+import { HashIcon } from "@phosphor-icons/react/ssr";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { LastReviewed, ReportOutdated } from "@/components/freshness";
@@ -18,9 +19,10 @@ export function ContentPage({ slug }: { slug: string }) {
         <li key={heading.id}>
           <a
             href={`#${heading.id}`}
-            className="block rounded-md px-3 py-2 text-sm leading-relaxed text-ink-2 hover:bg-hover hover:text-accent"
+            className="flex items-start gap-2 rounded-md px-3 py-2 text-sm leading-relaxed text-ink-2 hover:bg-hover hover:text-accent"
           >
-            {heading.text}
+            <HashIcon size={14} aria-hidden="true" className="mt-1 shrink-0" />
+            <span>{heading.text}</span>
           </a>
         </li>
       ))}

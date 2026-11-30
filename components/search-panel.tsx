@@ -162,29 +162,29 @@ export function SearchPanel({
 
   return (
     <div lang="uz" className="flex min-h-0 flex-col">
-      <label htmlFor={inputId} className="sr-only">
-        Qidiriş
-      </label>
-      <div className="flex min-h-14 shrink-0 items-center gap-3 border-b-2 border-line px-4 has-[input:focus-visible]:border-accent">
-        {leading}
-        <input
-          ref={inputRef}
-          id={inputId}
-          type="text"
-          inputMode="search"
-          role="combobox"
-          aria-expanded={ranked.length > 0}
-          aria-controls={ranked.length > 0 ? listId : undefined}
-          aria-activedescendant={activeId}
-          aria-autocomplete="list"
-          value={query}
-          onChange={(event) => updateQuery(event.target.value)}
-          onKeyDown={onInputKeyDown}
-          placeholder="Qidiring..."
-          autoFocus={autoFocus}
-          autoComplete="off"
-          className="h-11 min-w-0 flex-1 appearance-none rounded-sm border-0 bg-transparent px-1 text-base text-ink placeholder:text-ink-3"
-        />
+      <div className="flex min-h-14 shrink-0 items-center gap-3 border-b-2 border-line pr-4 has-[input:focus-visible]:border-accent">
+        <label htmlFor={inputId} className="flex min-w-0 flex-1 cursor-text items-center gap-3 self-stretch pl-4">
+          <span className="sr-only">Qidiriş</span>
+          {leading}
+          <input
+            ref={inputRef}
+            id={inputId}
+            type="text"
+            inputMode="search"
+            role="combobox"
+            aria-expanded={ranked.length > 0}
+            aria-controls={ranked.length > 0 ? listId : undefined}
+            aria-activedescendant={activeId}
+            aria-autocomplete="list"
+            value={query}
+            onChange={(event) => updateQuery(event.target.value)}
+            onKeyDown={onInputKeyDown}
+            placeholder="Qidiring..."
+            autoFocus={autoFocus}
+            autoComplete="off"
+            className="h-11 min-w-0 flex-1 appearance-none rounded-sm border-0 bg-transparent px-1 text-base text-ink placeholder:text-ink-3"
+          />
+        </label>
         {trailing}
       </div>
 

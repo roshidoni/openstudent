@@ -75,6 +75,12 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+@layer base {
+  button:enabled {
+    cursor: pointer;
+  }
+}
+
 html {
   color-scheme: light;
 }

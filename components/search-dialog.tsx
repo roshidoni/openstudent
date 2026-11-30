@@ -193,7 +193,7 @@ export function SearchDialog({ onOpen }: { onOpen?: () => void }) {
         aria-expanded={open}
         aria-controls={dialogId}
         aria-label="Qidiriş"
-        className={`${btnSecondarySmall} font-normal`}
+        className={`${btnSecondarySmall} cursor-text font-normal hover:border-accent`}
       >
         <MagnifyingGlassIcon {...iconProps} aria-hidden="true" />
         <span className="hidden sm:inline">Qidiriş</span>

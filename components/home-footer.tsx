@@ -11,7 +11,7 @@ import polandCredits from "@/public/images/home/poland-credits.json";
 import malaysiaCredits from "@/public/images/home/malaysia-credits.json";
 
 const homeCredits = [
-  ...credits.filter(({ file }) => !file.endsWith("/riga.jpg")),
+  ...credits.filter(({ file }) => !file.endsWith("/daugava.jpg")),
   ...polandCredits,
   ...malaysiaCredits,
 ];

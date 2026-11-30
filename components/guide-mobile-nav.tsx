@@ -1,6 +1,6 @@
 "use client";
 
-import { CaretDown } from "@phosphor-icons/react";
+import { CaretDown, HashIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef } from "react";
 import { CountryFlag } from "./country-flag";
@@ -165,9 +165,10 @@ export function GuideMobileNav({
                   href={`#${heading.id}`}
                   lang={contentLanguage}
                   onClick={closeMenus}
-                  className={linkClass}
+                  className={`${linkClass} gap-2`}
                 >
-                  {heading.text}
+                  <HashIcon size={14} aria-hidden="true" className="mt-1 shrink-0 self-start" />
+                  <span>{heading.text}</span>
                 </a>
               </li>
             ))}

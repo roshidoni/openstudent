@@ -1,3 +1,4 @@
+import { HashIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { CountryFlag } from "./country-flag";
 import type { FlagSpec } from "@/lib/content";
@@ -80,9 +81,10 @@ export function GuideNav({
                         <a
                           href={`#${heading.id}`}
                           lang={contentLanguage}
-                          className="block py-1 pl-3 text-[13px] leading-snug text-ink-3 transition-colors duration-200 ease-out hover:text-accent"
+                          className="flex items-start gap-2 py-1 pl-3 text-[13px] leading-snug text-ink-3 transition-colors duration-200 ease-out hover:text-accent"
                         >
-                          {heading.text}
+                          <HashIcon size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
+                          <span>{heading.text}</span>
                         </a>
                       </li>
                     ))}
