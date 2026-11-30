@@ -11,7 +11,6 @@ export function ContentPage({ slug }: { slug: string }) {
   const page = getPage(slug);
   if (!page) notFound();
   const headings = getPageHeadings(page.content);
-  const nested = slug === "toolkit";
   const showReviewDetails = slug !== "about";
   const contents = (
     <ul className="space-y-1">
@@ -31,10 +30,7 @@ export function ContentPage({ slug }: { slug: string }) {
   return (
     <div className={`${wrap} py-8 lg:py-14`}>
       <Breadcrumbs
-        items={[
-          ...(nested ? [{ label: "Tayyorgarlik", href: "/start" }] : []),
-          { label: page.frontmatter.title },
-        ]}
+        items={[{ label: page.frontmatter.title }]}
         className="mb-6 lg:mb-8"
       />
       <div

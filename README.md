@@ -30,8 +30,7 @@ personal experience.
   with its own page linked back to its country guide.
 - Inline explanations for unfamiliar terms (apostille, residence permit,
   proof of funds) with Uzbek equivalents, available directly in the text.
-- Application templates, printable country checklists, and a browser-only
-  budget worksheet using the student's own amounts in a single currency.
+- Printable application and travel checklists for each country.
 - Breadcrumbs, a per-guide section menu with on-page headings, and
   previous/next links on every guide page.
 - Site-wide search using an index generated from published MDX content.

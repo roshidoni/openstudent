@@ -10,7 +10,6 @@ import { Term } from "./term";
 import { MdxTable } from "./mdx-table";
 
 import { PrintGuide } from "./print-guide";
-import { BudgetWorksheet } from "./budget-worksheet";
 
 function SectionHeading(props: ComponentPropsWithoutRef<"h2">) {
   return <h2 {...props} tabIndex={-1} />;
@@ -30,7 +29,6 @@ const components = {
   GuideLead,
   AmountTable,
   PrintGuide,
-  BudgetWorksheet,
   ContactOptions,
   Official,
   Guidance,

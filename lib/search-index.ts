@@ -4,7 +4,7 @@ import {
   getCountrySections,
   getPage,
 } from "./content";
-import { getPageHeadings } from "./headings";
+import { getHeadingSections } from "./headings";
 import type { SearchDoc } from "./search";
 
 /** Rough conversion of MDX to plain text for search matching. */
@@ -20,6 +20,17 @@ function mdxToPlainText(mdx: string): string {
 
 const BODY_LIMIT = 4000;
 
+function searchableContent(source: string) {
+  const topics = getHeadingSections(source).map(({ id, text, body }) => {
+    const plainText = mdxToPlainText(body);
+    const preview = plainText.length > 220
+      ? plainText.slice(0, 220).replace(/\s+\S*$/, "") + "…"
+      : plainText;
+    return { id, text, preview };
+  });
+  return { topics, body: mdxToPlainText(source).slice(0, BODY_LIMIT) };
+}
+
 export function buildSearchIndex(): SearchDoc[] {
   const docs: SearchDoc[] = [];
 
@@ -33,10 +44,9 @@ export function buildSearchIndex(): SearchDoc[] {
       lang: country.frontmatter.test ? "en" : "uz",
       group: country.frontmatter.name,
       keywords: `${country.slug} ${country.frontmatter.title}`,
-      body: mdxToPlainText(country.content).slice(0, BODY_LIMIT),
+      ...searchableContent(country.content),
     });
     for (const section of getCountrySections(country.slug)) {
-      const headings = getPageHeadings(section.content).map(({ text }) => text);
       docs.push({
         title: section.frontmatter.title.startsWith(
           `${country.frontmatter.name}:`,
@@ -49,8 +59,8 @@ export function buildSearchIndex(): SearchDoc[] {
         lang:
           country.frontmatter.test || section.frontmatter.test ? "en" : "uz",
         group: country.frontmatter.name,
-        keywords: [country.slug, section.slug, section.frontmatter.navLabel, ...headings].join(" "),
-        body: mdxToPlainText(section.content).slice(0, BODY_LIMIT),
+        keywords: [country.slug, section.slug, section.frontmatter.navLabel].join(" "),
+        ...searchableContent(section.content),
       });
     }
   }
@@ -73,21 +83,20 @@ export function buildSearchIndex(): SearchDoc[] {
       type: "Scholarship",
       lang: scholarship.frontmatter.test ? "en" : "uz",
       group: countryName ?? "Stipendiyalar",
-      body: mdxToPlainText(scholarship.content).slice(0, BODY_LIMIT),
+      ...searchableContent(scholarship.content),
     });
   }
 
-  for (const slug of ["start", "toolkit"]) {
-    const page = getPage(slug);
-    if (!page) continue;
+  const page = getPage("start");
+  if (page) {
     docs.push({
       title: page.frontmatter.title,
       description: page.frontmatter.description,
-      url: slug === "start" ? "/start" : `/start/${slug}`,
+      url: "/start",
       type: "Page",
       lang: "uz",
       group: "Tayyorgarlik",
-      body: mdxToPlainText(page.content).slice(0, BODY_LIMIT),
+      ...searchableContent(page.content),
     });
   }
 
@@ -100,7 +109,7 @@ export function buildSearchIndex(): SearchDoc[] {
       type: "Resource",
       lang: "uz",
       group: "Manbalar",
-      body: mdxToPlainText(resources.content).slice(0, BODY_LIMIT),
+      ...searchableContent(resources.content),
     });
   }
 
@@ -113,7 +122,7 @@ export function buildSearchIndex(): SearchDoc[] {
       type: "Page",
       lang: "uz",
       group: "Sahifalar",
-      body: mdxToPlainText(about.content).slice(0, BODY_LIMIT),
+      ...searchableContent(about.content),
     });
   }
 

@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
-  ArrowRight,
   Buildings,
   Lightbulb,
   User,
@@ -13,8 +12,6 @@ import university from "@/public/images/home/university.jpg";
 import housing from "@/public/images/home/housing.jpg";
 import warsaw from "@/public/images/home/poland-warsaw.jpg";
 import malaysia from "@/public/images/home/malaysia-entrance.jpg";
-import krakow from "@/public/images/home/poland-krakow.jpg";
-import riga from "@/public/images/home/daugava.jpg";
 import "./home.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -42,29 +39,6 @@ const photographs = [
   },
 ];
 
-const applicationTools = [
-  {
-    label: "Dastur tanlaş",
-    detail: "Universitetlar va qabul portallari",
-    href: "/resources",
-  },
-  {
-    label: "Xarajatlarni hisoblaş",
-    detail: "Kontrakt, ijara va safar uçun byudjet jadvali",
-    href: "/start/toolkit#xarajatlarni-hisoblaş",
-  },
-  {
-    label: "Universitetga xat yoziş",
-    detail: "Qabul bölimiga inglizça xat namunalari",
-    href: "/start/toolkit#universitetga-xat-yoziş",
-  },
-  {
-    label: "Safarga tayyorlaniş",
-    detail: "Safar oldidan va birinçi haftada qilinadigan işlar",
-    href: "/start/toolkit#safar-va-birinçi-hafta",
-  },
-];
-
 const sourceLabels = [
   {
     label: "Rasmiy maʼlumot",
@@ -88,10 +62,6 @@ export default function HomePage() {
     ...country,
     sections: getCountrySections(country.slug),
   }));
-
-  const checklistCountries = countries.filter(({ sections }) =>
-    sections.some(({ slug }) => slug === "checklist"),
-  );
 
   return (
     <div className="os-home">
@@ -165,6 +135,9 @@ export default function HomePage() {
             <h2 id="home-guides" className="home-reveal">
               Davlat qöllanmalari
             </h2>
+            <Link href="/resources" className="home-text-link">
+              Universitetlar va qabul portallari
+            </Link>
           </div>
           <div className="home-country-index">
             {countries.map((country, index) => (
@@ -219,42 +192,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section
-        className="home-toolkit home-chapter"
-        aria-labelledby="home-toolkit-title"
-      >
-        <div className="home-toolkit-index">
-          <h2 id="home-toolkit-title">Arizaga tayyorgarlik</h2>
-          <ul className="home-tool-list">
-            {applicationTools.map(({ label, detail, href }) => (
-              <li key={href}>
-                <Link href={href}>
-                  <span>
-                    <strong>{label}</strong>
-                    <small>{detail}</small>
-                  </span>
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="home-book-stage">
-          <Link href="/start/toolkit" className="home-book">
-            <span className="home-book-publisher">Open Student</span>
-            <span className="home-book-title">
-              Ariza
-              <br />
-              namunalari
-            </span>
-            <Image src={krakow} alt="" sizes="(max-width: 700px) 62vw, 26vw" />
-            <span className="home-book-action">
-              Namunalarni oçiş <ArrowRight aria-hidden="true" />
-            </span>
-          </Link>
-        </div>
-      </section>
-
       <section className="home-sources" aria-labelledby="home-sources-title">
         <div className="home-chapter home-sources-layout">
           <div className="home-sources-intro">
@@ -283,43 +220,6 @@ export default function HomePage() {
           </dl>
         </div>
       </section>
-
-      {checklistCountries.length > 0 && (
-        <section
-          className="home-checklists"
-          aria-labelledby="home-checklists-title"
-        >
-          <div className="home-chapter">
-            <figure>
-              <Image
-                src={riga}
-                alt="Riga tomlari ortida Daugava daryosi va köprik körinadi"
-                sizes="(max-width: 700px) 100vw, 50vw"
-              />
-              <figcaption>Riga, Latviya</figcaption>
-            </figure>
-            <div className="home-checklist-copy">
-              <h2 id="home-checklists-title">Tayyorgarlik röyxati</h2>
-              <p>
-                Davlatingiz uçun röyxatni oçing. Uni çop etib, ariza topşirişdan
-                to safargaça bajargan işlaringizni belgilab boring.
-              </p>
-              <nav aria-label="Davlatlar böyiça tayyorgarlik röyxatlari">
-                {checklistCountries.map(({ slug, frontmatter: { name } }) => (
-                  <Link
-                    key={slug}
-                    href={`/countries/${slug}/checklist`}
-                    aria-label={`${name} uçun tayyorgarlik röyxati`}
-                  >
-                    {name}
-                    <ArrowRight aria-hidden="true" />
-                  </Link>
-                ))}
-              </nav>
-            </div>
-          </div>
-        </section>
-      )}
     </div>
   );
 }

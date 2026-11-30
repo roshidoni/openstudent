@@ -13,7 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/scholarships",
     "/resources",
     "/start",
-    "/start/toolkit",
     "/about",
     "/contribute",
   ];

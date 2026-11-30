@@ -8,7 +8,7 @@
   --home-accent: #224fc4;
   --home-inverse: #e7e9ec;
   --home-gutter: clamp(20px, 2.23vw, 40px);
-  --home-display: clamp(48px, 5.65vw, 100px);
+  --home-display: clamp(40px, 4.65vw, 78px);
   --home-heading: clamp(32px, 3.5vw, 56px);
   --home-small-heading: 24px;
   --home-body: 18px;
@@ -100,7 +100,7 @@
 }
 .home-masthead-photo > div {
   /* Leave room for the guide links on shorter desktop viewports. */
-  height: min(clamp(200px, 22vw, 360px), clamp(120px, 100svh - 34rem, 360px));
+  height: clamp(120px, min(18vw, 29svh), 280px);
   overflow: hidden;
   background: var(--home-inverse);
 }
@@ -120,10 +120,10 @@
 }
 .home-hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: 32px;
-  padding-top: 48px;
-  padding-bottom: 80px;
+  padding-top: 32px;
+  padding-bottom: 48px;
 }
 .home-hero-note {
   padding-top: 6px;
@@ -270,117 +270,16 @@
   font-size: inherit;
   padding: 0;
 }
-/* Shared reading width for the application tools, source key and checklists. */
 .home-chapter {
   width: min(100%, 1220px);
   margin-inline: auto;
   padding-inline: var(--home-gutter);
 }
-.home-toolkit,
-.home-sources-layout,
-.home-checklists .home-chapter {
+.home-sources-layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(48px, 7vw, 112px);
   align-items: center;
-}
-.home-toolkit {
-  padding-block: clamp(60px, 7vw, 108px);
-}
-.home-tool-list {
-  margin-top: 32px;
-}
-.home-tool-list li + li {
-  border-top: 1px solid var(--os-line-strong);
-}
-.home-tool-list a {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding-block: 16px;
-}
-.home-tool-list strong,
-.home-tool-list small {
-  display: block;
-}
-.home-tool-list strong {
-  font-size: clamp(20px, 1.9vw, 29px);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-}
-.home-tool-list small {
-  margin-top: 2px;
-  color: var(--home-muted);
-  font-size: 16px;
-  line-height: 1.45;
-}
-.home-tool-list svg,
-.home-book-action svg,
-.home-checklist-copy svg {
-  width: 22px;
-  height: 22px;
-  flex: none;
-}
-.os-home .home-tool-list a:hover {
-  color: var(--home-accent);
-  text-decoration: none;
-}
-.home-tool-list a:hover strong {
-  text-decoration: underline;
-}
-.home-book-stage {
-  display: grid;
-  place-items: center;
-  background: #eeeae2;
-  padding: clamp(30px, 4vw, 62px) 26px;
-}
-.home-book {
-  position: relative;
-  display: block;
-  width: min(77%, 310px);
-  background: var(--home-accent);
-  color: white;
-  transform: rotate(3deg);
-  border-right: 4px solid #ded9ce;
-  border-bottom: 3px solid #c7c0b3;
-  container-type: inline-size;
-}
-.os-home .home-book:hover,
-.os-home .home-book:focus-visible {
-  transform: rotate(0deg);
-  text-decoration: none;
-}
-.home-book-publisher,
-.home-book-title,
-.home-book-action {
-  padding-inline: 9%;
-}
-.home-book-publisher {
-  display: block;
-  padding-top: 7%;
-  font-weight: 600;
-  font-size: 15px;
-}
-.home-book-title {
-  display: block;
-  margin-block: 12% 9%;
-  font-size: 18cqi;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
-}
-.home-book img {
-  width: 100%;
-  aspect-ratio: 2.4;
-  object-fit: cover;
-}
-.home-book-action {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-block: 6%;
-  font-size: 16px;
 }
 .home-sources {
   background: #eff3f7;
@@ -389,8 +288,7 @@
   align-items: start;
   padding-block: clamp(56px, 6.6vw, 100px);
 }
-.home-sources-intro > p,
-.home-checklist-copy > p {
+.home-sources-intro > p {
   max-width: 39ch;
   margin-top: 20px;
 }
@@ -419,59 +317,6 @@
   font-size: 17px;
   line-height: 1.5;
   max-width: 48ch;
-}
-.home-checklists {
-  padding-block: clamp(56px, 7vw, 108px);
-}
-.home-checklists .home-chapter {
-  gap: 0;
-  align-items: stretch;
-}
-.home-checklists figure {
-  position: relative;
-  min-height: 300px;
-}
-.home-checklists img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.home-checklists figcaption {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  background: var(--home-ground);
-  padding: 6px 12px 6px 0;
-  font-size: var(--home-note);
-}
-.home-checklist-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: var(--home-accent);
-  color: white;
-  padding: clamp(32px, 4vw, 68px);
-}
-.home-checklist-copy nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-  margin-top: 24px;
-}
-.home-checklist-copy a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-size: var(--home-body);
-  text-decoration: underline;
-}
-.home-checklist-copy a:focus-visible {
-  outline-color: white;
-}
-.home-checklist-copy svg {
-  width: 17px;
 }
 .home-footer {
   background: var(--home-ink);
@@ -662,28 +507,10 @@
   .home-country-note {
     margin-top: 20px;
   }
-  .home-toolkit,
   .home-sources-layout,
-  .home-checklists .home-chapter,
   .home-footer-row {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-  .home-tool-list {
-    margin-top: 16px;
-  }
-  .home-book {
-    width: min(82%, 265px);
-  }
-  .home-checklists .home-chapter {
-    gap: 0;
-  }
-  .home-checklists figure {
-    min-height: 0;
-    aspect-ratio: 2.1;
-  }
-  .home-checklist-copy {
-    padding: 32px 24px;
   }
   .home-footer-links {
     gap: 24px;

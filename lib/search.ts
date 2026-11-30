@@ -14,11 +14,13 @@ export type SearchDoc = {
   group: string;
   /** Chapter labels, section headings, and alternate names a reader may search for. */
   keywords?: string;
+  topics?: { id: string; text: string; preview: string }[];
 };
 
 export type RankedSearchDoc = {
   doc: SearchDoc;
   score: number;
+  topic?: NonNullable<SearchDoc["topics"]>[number];
 };
 
 export type SearchGroup = {
@@ -107,7 +109,7 @@ function wordMatch(words: string[], token: string, base: string): number {
 export function scoreDoc(doc: SearchDoc, tokens: string[]): number {
   const fields = [
     { words: tokenizeQuery(doc.title), weight: 12 },
-    { words: tokenizeQuery(doc.keywords ?? ""), weight: 9 },
+    { words: tokenizeQuery([doc.keywords, ...(doc.topics ?? []).map(topic => topic.text)].join(" ")), weight: 9 },
     { words: tokenizeQuery(doc.description), weight: 5 },
     { words: tokenizeQuery(doc.body), weight: 2 },
   ];
@@ -141,6 +143,28 @@ export function excerpt(doc: SearchDoc, tokens: string[]): string {
   return doc.description;
 }
 
+function matchingTopic(doc: SearchDoc, query: string[]) {
+  if (!doc.topics?.length) return;
+  // Country and chapter terms establish context. The remaining terms locate the topic.
+  const context = tokenizeQuery([doc.title, doc.group, doc.keywords].join(" "));
+  const specific = query.filter(token => !wordMatch(context, token, baseWord(token)));
+  if (!specific.length) return;
+
+  let best: RankedSearchDoc["topic"];
+  let bestScore = 0;
+  for (const topic of doc.topics) {
+    const words = tokenizeQuery(topic.text);
+    const matches = specific.map(token => wordMatch(words, token, baseWord(token)));
+    if (matches.includes(0)) continue;
+    const score = matches.reduce((sum, match) => sum + match, 0);
+    if (score > bestScore) {
+      bestScore = score;
+      best = topic;
+    }
+  }
+  return best;
+}
+
 export function rankResults(
   index: SearchDoc[],
   tokens: string[],
@@ -150,7 +174,9 @@ export function rankResults(
   const scored: RankedSearchDoc[] = [];
   for (const doc of index) {
     const score = scoreDoc(doc, query);
-    if (score > 0) scored.push({ doc, score });
+    if (!score) continue;
+    const topic = matchingTopic(doc, query);
+    scored.push({ doc, score: score + (topic ? 4 : 0), topic });
   }
   scored.sort((a, b) => b.score - a.score);
   return scored.slice(0, 20);

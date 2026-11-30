@@ -18,8 +18,13 @@ import {
   splitHighlight,
   tokenizeQuery,
   type SearchDoc,
+  type RankedSearchDoc,
 } from "@/lib/search";
 import { chip } from "@/lib/styles";
+
+function resultUrl({ doc, topic }: RankedSearchDoc) {
+  return topic ? `${doc.url}#${topic.id}` : doc.url;
+}
 
 const typeLabels: Record<SearchDoc["type"], string> = {
   "Country guide": "Davlat qöllanmasi",
@@ -146,7 +151,7 @@ export function SearchPanel({
       selectWithKeyboard((activeIndex + step + count) % count);
     } else if (event.key === "Enter") {
       event.preventDefault();
-      const { url } = (displayed[activeIndex] ?? displayed[0]).doc;
+      const url = resultUrl(displayed[activeIndex] ?? displayed[0]);
       recordNavigation(url);
       router.push(url);
     }
@@ -236,7 +241,9 @@ export function SearchPanel({
                     <p className="px-4 pt-3 pb-1 text-sm font-medium text-ink">
                       {group.label}
                     </p>
-                    {group.results.map(({ doc }, groupIndex) => {
+                    {group.results.map((result, groupIndex) => {
+                      const { doc, topic } = result;
+                      const url = resultUrl(result);
                       const indexInList = start + groupIndex;
                       const selected = indexInList === activeIndex;
                       return (
@@ -248,9 +255,9 @@ export function SearchPanel({
                           aria-selected={selected}
                         >
                           <Link
-                            href={doc.url}
+                            href={url}
                             tabIndex={-1}
-                            onNavigate={() => recordNavigation(doc.url, indexInList)}
+                            onNavigate={() => recordNavigation(url, indexInList)}
                             onMouseEnter={() => setActiveIndex(indexInList)}
                             className={`block px-4 py-3 transition-colors duration-200 ease-out ${
                               selected ? "bg-accent-wash" : "hover:bg-hover"
@@ -261,15 +268,15 @@ export function SearchPanel({
                                 lang={doc.titleLang}
                                 className="font-medium text-ink"
                               >
-                                <Highlighted text={doc.title} tokens={tokens} />
+                                <Highlighted text={topic?.text ?? doc.title} tokens={tokens} />
                               </span>
                               <span lang="uz" className="text-sm text-ink-3">
-                                {typeLabels[doc.type]}
+                                {topic ? doc.title : typeLabels[doc.type]}
                               </span>
                             </span>
-                            <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-2 sm:line-clamp-none">
+                            <span className={`mt-1 text-sm leading-relaxed text-ink-2 sm:line-clamp-none ${topic ? "line-clamp-3" : "line-clamp-2"}`}>
                               <Highlighted
-                                text={excerpt(doc, tokens)}
+                                text={topic?.preview || excerpt(doc, tokens)}
                                 tokens={tokens}
                               />
                             </span>
