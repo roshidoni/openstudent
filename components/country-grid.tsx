@@ -2,7 +2,6 @@ import Link from "next/link";
 import { CountryFlag } from "./country-flag";
 import { LastReviewed } from "./freshness";
 import {
-  getCountrySections,
   getScholarshipsForCountry,
   type ContentEntry,
   type CountryFrontmatter,
@@ -18,7 +17,6 @@ export function CountryGrid({
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {countries.map((country) => {
         const { name, flag, summary, lastReviewed, test } = country.frontmatter;
-        const sections = getCountrySections(country.slug).length + 1;
         const scholarships = getScholarshipsForCountry(country.slug).length;
         return (
           <li key={country.slug}>
@@ -39,7 +37,6 @@ export function CountryGrid({
                 {summary}
               </span>
               <span className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-5 text-sm text-ink-3">
-                <span>{sections} ta bölim</span>
                 {scholarships > 0 ? (
                   <span>{scholarships} ta stipendiya qöllanmasi</span>
                 ) : null}

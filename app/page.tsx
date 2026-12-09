@@ -78,7 +78,7 @@ export default function HomePage() {
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-masthead">
           {photographs.map(({ image, alt, caption }, index) => (
-            <figure className="home-masthead-photo" key={caption}>
+            <figure className="home-masthead-photo" key={caption} tabIndex={0}>
               <div>
                 <Image
                   src={image}
@@ -112,9 +112,6 @@ export default function HomePage() {
               uçun bepul özbekça qöllanmalar.
             </p>
             <div className="home-hero-actions">
-              <Link href="#countries" className="home-button">
-                Qöllanmani tanlang <span aria-hidden="true">↓</span>
-              </Link>
               <nav className="home-destinations" aria-label="Davlat qöllanmalari">
                 {countries.map(({ slug, frontmatter: { name, flag } }) => (
                   <Link

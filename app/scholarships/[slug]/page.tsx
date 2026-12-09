@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { CountryFlag } from "@/components/country-flag";
 import { EntryPage } from "@/components/entry-page";
@@ -11,9 +11,10 @@ export function generateStaticParams() {
   return getScholarshipSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/scholarships/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/scholarships/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const scholarship = getScholarship(slug);
   if (!scholarship) return {};
@@ -23,6 +24,7 @@ export async function generateMetadata({
     alternates: { canonical: `/scholarships/${slug}` },
     robots: scholarship.frontmatter.test ? testRobots : undefined,
     openGraph: {
+      images: (await parent).openGraph?.images,
       title: scholarship.frontmatter.title,
       description: scholarship.frontmatter.description,
       url: `/scholarships/${slug}`,

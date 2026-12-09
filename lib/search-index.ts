@@ -33,15 +33,16 @@ function searchableContent(source: string) {
 
 export function buildSearchIndex(): SearchDoc[] {
   const docs: SearchDoc[] = [];
+  const countries = getAllCountries();
 
-  for (const country of getAllCountries()) {
+  for (const country of countries) {
     docs.push({
       title: `${country.frontmatter.name} qöllanmasi`,
       titleLang: "uz",
       description: country.frontmatter.summary,
       url: `/countries/${country.slug}`,
       type: "Country guide",
-      lang: country.frontmatter.test ? "en" : "uz",
+      lang: "uz",
       group: country.frontmatter.name,
       keywords: `${country.slug} ${country.frontmatter.title}`,
       ...searchableContent(country.content),
@@ -56,8 +57,7 @@ export function buildSearchIndex(): SearchDoc[] {
         description: section.frontmatter.description,
         url: `/countries/${country.slug}/${section.slug}`,
         type: "Country guide",
-        lang:
-          country.frontmatter.test || section.frontmatter.test ? "en" : "uz",
+        lang: "uz",
         group: country.frontmatter.name,
         keywords: [country.slug, section.slug, section.frontmatter.navLabel].join(" "),
         ...searchableContent(section.content),
@@ -66,7 +66,7 @@ export function buildSearchIndex(): SearchDoc[] {
   }
 
   const countryNames = new Map(
-    getAllCountries().map((country) => [
+    countries.map((country) => [
       country.slug,
       country.frontmatter.name,
     ]),
@@ -81,7 +81,7 @@ export function buildSearchIndex(): SearchDoc[] {
       description: scholarship.frontmatter.summary,
       url: `/scholarships/${scholarship.slug}`,
       type: "Scholarship",
-      lang: scholarship.frontmatter.test ? "en" : "uz",
+      lang: "uz",
       group: countryName ?? "Stipendiyalar",
       ...searchableContent(scholarship.content),
     });

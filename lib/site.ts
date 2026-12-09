@@ -3,8 +3,11 @@ export const siteConfig = {
   tagline: "Xorijda öqing. Arizani özingiz topşiring.",
   description:
     "Latviya, Polşa va Malayziya universitetlariga mustaqil topşiruvçilar uçun bepul özbekça qöllanmalar va rasmiy manbalar.",
-  /** Override with NEXT_PUBLIC_SITE_URL in production. Local default is fine for development. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
   /** Optional. Do not invent a GitHub URL; set NEXT_PUBLIC_REPOSITORY_URL when a public repo exists. */
   repositoryUrl: process.env.NEXT_PUBLIC_REPOSITORY_URL || undefined,
   /** Optional contact inbox; the contribution form is always available. */
@@ -17,12 +20,6 @@ export const testRobots = { index: false, follow: false };
 export type NavItem = {
   label: string;
   href: string;
-};
-
-export const countryDisplayNames: Record<string, string> = {
-  latvia: "Latviya",
-  poland: "Polşa",
-  malaysia: "Malayziya",
 };
 
 export const primaryNav: NavItem[] = [

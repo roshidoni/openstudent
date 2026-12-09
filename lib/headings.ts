@@ -1,46 +1,49 @@
-import GithubSlugger from "github-slugger";
+import { createProcessor, nodeTypes } from "@mdx-js/mdx";
+import { toString } from "hast-util-to-string";
+import { toHast } from "mdast-util-to-hast";
+import rehypeSlug from "rehype-slug";
+import remarkGfm from "remark-gfm";
+import { visit } from "unist-util-visit";
 
 export type PageHeading = {
   id: string;
   text: string;
 };
 
-function headingText(raw: string): string {
-  return raw
-    .replace(/<[^>]+>/g, "")
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/[*_`~]/g, "")
-    .trim();
-}
+const parser = createProcessor({ remarkPlugins: [remarkGfm] });
+const addHeadingIds = rehypeSlug();
 
-/**
- * Level-2 headings of an MDX document, with the same ids `rehype-slug`
- * assigns. Every heading level goes through one slugger so duplicate
- * suffixes (`-1`, `-2`) match the rendered page.
- */
 export function getHeadingSections(source: string) {
-  const slugger = new GithubSlugger();
-  const headings: (PageHeading & { start: number; bodyStart: number })[] = [];
-  let offset = 0;
-  let inFence = false;
+  const tree = toHast(parser.parse(source), { passThrough: [...nodeTypes] });
+  if (tree.type !== "root") return [];
+  addHeadingIds(tree);
 
-  for (const line of source.split("\n")) {
-    const start = offset;
-    offset += line.length + 1;
-    if (/^\s*(```|~~~)/.test(line)) {
-      inFence = !inFence;
-      continue;
+  const headings: (PageHeading & { start: number; end: number })[] = [];
+  visit(tree, (node) => {
+    let id: unknown;
+    if (node.type === "element" && node.tagName === "h2") {
+      id = node.properties.id;
+    } else if (
+      (node.type === "mdxJsxTextElement" || node.type === "mdxJsxFlowElement") &&
+      node.name === "h2"
+    ) {
+      const attr = node.attributes.find(
+        (attribute) => attribute.type === "mdxJsxAttribute" && attribute.name === "id",
+      );
+      if (attr?.type === "mdxJsxAttribute") id = attr.value;
+    } else {
+      return;
     }
-    if (inFence) continue;
-    const match = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
-    if (!match) continue;
-    const text = headingText(match[2]);
-    const id = slugger.slug(text);
-    if (match[1].length === 2) headings.push({ id, text, start, bodyStart: offset });
-  }
 
-  return headings.map(({ id, text, bodyStart }, index) => ({
-    id, text, body: source.slice(bodyStart, headings[index + 1]?.start),
+    const start = node.position?.start.offset;
+    const end = node.position?.end.offset;
+    if (typeof id === "string" && start !== undefined && end !== undefined) {
+      headings.push({ id, text: toString(node), start, end });
+    }
+  });
+
+  return headings.map(({ id, text, end }, index) => ({
+    id, text, body: source.slice(end, headings[index + 1]?.start),
   }));
 }
 

@@ -7,14 +7,16 @@ export function Sources({
   title = "Manbalar",
 }: {
   links: SourceLink[];
-  title?: string;
+  title?: string | null;
 }) {
   if (!links?.length) return null;
   return (
-    <div className="not-prose my-8">
-      <p lang="uz" className="mb-3 text-sm font-medium text-ink">
-        {title}
-      </p>
+    <div className={title ? "not-prose my-8" : "not-prose mt-2 mb-8"}>
+      {title ? (
+        <p lang="uz" className="mb-3 text-sm font-medium text-ink">
+          {title}
+        </p>
+      ) : null}
       <ul className="space-y-2">
         {links.map((link) => (
           <li key={link.url} className="flex items-start gap-2 text-sm">

@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt =
@@ -5,7 +7,8 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const passport = await readFile(join(process.cwd(), "app/icon.svg"), "base64");
   return new ImageResponse(
     <div
       style={{
@@ -27,7 +30,17 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
         }}
       >
-        <div style={{ fontSize: 36, fontWeight: 700, letterSpacing: "-1.5px" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            fontSize: 36,
+            fontWeight: 700,
+            letterSpacing: "-1.5px",
+          }}
+        >
+          <img alt="" src={`data:image/svg+xml;base64,${passport}`} width={56} height={56} />
           Open Student
         </div>
         <div style={{ fontSize: 24, color: "#555555" }}>

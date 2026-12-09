@@ -48,7 +48,7 @@ export function GuideFreshness({
               className="transition-transform group-open:rotate-180"
             />
           </summary>
-          <Sources links={sources} title="Sahifada foydalanilgan manbalar" />
+          <Sources links={sources} title={null} />
         </details>
       ) : null}
     </div>

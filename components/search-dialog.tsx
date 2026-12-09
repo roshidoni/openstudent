@@ -11,11 +11,11 @@ import {
   type ReactNode,
 } from "react";
 import type { SearchPanel, SearchPosition } from "@/components/search-panel";
-import { SEARCH_OPEN_EVENT } from "@/lib/search-events";
 import type { SearchDoc } from "@/lib/search";
 import { btnSecondarySmall } from "@/lib/styles";
 
 const iconProps = { size: 18, weight: "regular" as const };
+const SEARCH_OPEN_EVENT = "openstudent:search";
 
 type SearchResources = { Panel: typeof SearchPanel; index: SearchDoc[] };
 type SearchHistoryEntry = { href: string; position: SearchPosition };

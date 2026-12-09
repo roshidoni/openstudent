@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { CountryDirectory, GuideContents } from "@/components/country-hub";
 import { CountryFlag } from "@/components/country-flag";
@@ -18,9 +18,10 @@ export function generateStaticParams() {
   return getCountrySlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/countries/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/countries/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const country = getCountry(slug);
   if (!country) return {};
@@ -30,6 +31,7 @@ export async function generateMetadata({
     alternates: { canonical: `/countries/${slug}` },
     robots: country.frontmatter.test ? testRobots : undefined,
     openGraph: {
+      images: (await parent).openGraph?.images,
       title: country.frontmatter.title,
       description: country.frontmatter.description,
       url: `/countries/${slug}`,

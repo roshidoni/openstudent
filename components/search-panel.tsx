@@ -243,6 +243,10 @@ export function SearchPanel({
                     </p>
                     {group.results.map((result, groupIndex) => {
                       const { doc, topic } = result;
+                      const countryPrefix = `${group.label}: `;
+                      const title = group.label === doc.group && doc.type === "Country guide" && doc.title.startsWith(countryPrefix)
+                        ? doc.title.slice(countryPrefix.length)
+                        : doc.title;
                       const url = resultUrl(result);
                       const indexInList = start + groupIndex;
                       const selected = indexInList === activeIndex;
@@ -268,10 +272,10 @@ export function SearchPanel({
                                 lang={doc.titleLang}
                                 className="font-medium text-ink"
                               >
-                                <Highlighted text={topic?.text ?? doc.title} tokens={tokens} />
+                                <Highlighted text={topic?.text ?? title} tokens={tokens} />
                               </span>
                               <span lang="uz" className="text-sm text-ink-3">
-                                {topic ? doc.title : typeLabels[doc.type]}
+                                {topic ? title : typeLabels[doc.type]}
                               </span>
                             </span>
                             <span className={`mt-1 text-sm leading-relaxed text-ink-2 sm:line-clamp-none ${topic ? "line-clamp-3" : "line-clamp-2"}`}>

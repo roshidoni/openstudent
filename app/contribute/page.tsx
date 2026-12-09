@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Guidance } from "@/components/callouts";
 import { ContactOptions } from "@/components/contact-options";
-import { ReportForm } from "@/components/report-form";
+import { ContributionMessageButton, ReportForm } from "@/components/report-form";
 import { wrap } from "@/lib/styles";
 
 const title = "Open Student qöllanmalariga hissa qöşiş";
@@ -23,47 +23,46 @@ export default function ContributePage() {
             {title}
           </h1>
         </header>
-        <div className="prose max-w-none prose-headings:scroll-mt-24 prose-h2:mt-12 prose-h2:text-2xl">
-          <p>
-            Qöllanmaning biror joyi tuşunarsizmi? Siz ariza topşirganingizda tartib
-            boşqaça bölganmi? Quyidagi forma orqali bizga yozing.
-          </p>
-          <ContactOptions />
-
-          <h2 id="report-outdated-information">Eskirgan maʼlumotni bildiriş</h2>
-          <p>
-            Qaysi sahifada nima özgarganini yozing. Imkon bölsa, yangi talab eʼlon
-            qilingan rasmiy sahifaga havola qöşing. Qöllanmaning özidan yozsangiz,
-            sahifa nomi xabarga avtomatik qöşiladi.
-          </p>
-          <p>
-            Har bir xabarni öqib çiqamiz. Maʼlumotni tekşirgaç, qöllanmadagi sanani yangilaymiz.
-          </p>
-
-          <h2 id="improve-or-extend-the-guides">Qöllanmani yaxşilaş</h2>
-          <p>
-            Tuşunarsiz jumlani bizga yuboring. Xohlasangiz, örniga öz variantingizni ham
-            taklif qiling. Yangi talab yoki tölov haqida yozsangiz,
-            rasmiy manbaga havola qöşing.
-          </p>
-          <Guidance>
+        <ReportForm pageTitle="" purpose="contribution">
+          <div className="prose max-w-none prose-headings:scroll-mt-24 prose-h2:mt-12 prose-h2:text-2xl">
             <p>
-              Qöllanmada rasmiy talablar va maslahatlar alohida belgilangan. Siz
-              yuborgan hikoyaga “Talaba tajribasi” deb yozamiz.
+              Qöllanmaning biror joyi tuşunarsizmi? Siz ariza topşirganingizda tartib
+              boşqaça bölganmi? Quyidagi forma orqali bizga yozing.
             </p>
-          </Guidance>
+            <ContactOptions messageAction={<ContributionMessageButton />} />
 
-          <h2 id="share-your-experience">Tajribangizni aytib bering</h2>
-          <p>
-            Qaysi universitetga, qaysi yili topşirdingiz? Qança pul sarfladingiz va
-            qaysi valyutada? Qayerda qiynaldingiz, nima yordam berdi? Hikoyangizni
-            qöllanmada eʼlon qilişimizga rozimisiz, şuni ham yozing. Xohlasangiz,
-            ismingizni körsatmaymiz.
-          </p>
-        </div>
-        <section id="contribution-form" className="scroll-mt-24">
-          <ReportForm pageTitle={title} purpose="contribution" />
-        </section>
+            <h2 id="report-outdated-information">Eskirgan maʼlumotni bildiriş</h2>
+            <p>
+              Qaysi sahifada nima özgarganini yozing. Imkon bölsa, yangi talab eʼlon
+              qilingan rasmiy sahifaga havola qöşing. Qöllanmaning özidan yozsangiz,
+              sahifa nomi xabarga avtomatik qöşiladi.
+            </p>
+            <p>
+              Har bir xabarni öqib çiqamiz. Maʼlumotni tekşirgaç, qöllanmadagi sanani yangilaymiz.
+            </p>
+
+            <h2 id="improve-or-extend-the-guides">Qöllanmani yaxşilaş</h2>
+            <p>
+              Tuşunarsiz jumlani bizga yuboring. Xohlasangiz, örniga öz variantingizni ham
+              taklif qiling. Yangi talab yoki tölov haqida yozsangiz,
+              rasmiy manbaga havola qöşing.
+            </p>
+            <Guidance>
+              <p>
+                Qöllanmada rasmiy talablar va maslahatlar alohida belgilangan. Siz
+                yuborgan hikoyaga “Talaba tajribasi” deb yozamiz.
+              </p>
+            </Guidance>
+
+            <h2 id="share-your-experience">Tajribangizni aytib bering</h2>
+            <p>
+              Qaysi universitetga, qaysi yili topşirdingiz? Qança pul sarfladingiz va
+              qaysi valyutada? Qayerda qiynaldingiz, nima yordam berdi? Hikoyangizni
+              qöllanmada eʼlon qilişimizga rozimisiz, şuni ham yozing. Xohlasangiz,
+              ismingizni körsatmaymiz.
+            </p>
+          </div>
+        </ReportForm>
       </div>
     </div>
   );

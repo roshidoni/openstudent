@@ -139,10 +139,11 @@ export function getCountrySection(
 export function getCountrySections(
   countrySlug: string,
 ): ContentEntry<CountrySectionFrontmatter>[] {
-  return collectEntries(getCountrySectionSlugs(countrySlug), (slug) =>
+  const sections = collectEntries(getCountrySectionSlugs(countrySlug), (slug) =>
     getCountrySection(countrySlug, slug),
-  ).filter((entry) => !hasPublishedCountry(countrySlug) || isPublished(entry))
-    .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+  );
+  const visible = hasPublishedCountry(countrySlug) ? sections.filter(isPublished) : sections;
+  return visible.sort((a, b) => a.frontmatter.order - b.frontmatter.order);
 }
 
 // --- Scholarships ---

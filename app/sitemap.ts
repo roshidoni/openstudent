@@ -17,17 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contribute",
   ];
 
-  const countryRoutes = getAllCountries()
-    .filter((country) => !country.frontmatter.test)
-    .flatMap((country) => [
-      `/countries/${country.slug}`,
-      ...getCountrySections(country.slug)
-        .filter((section) => !section.frontmatter.test)
-        .map((section) => `/countries/${country.slug}/${section.slug}`),
-    ]);
+  const countryRoutes = getAllCountries().flatMap((country) => [
+    `/countries/${country.slug}`,
+    ...getCountrySections(country.slug).map((section) => `/countries/${country.slug}/${section.slug}`),
+  ]);
 
   const scholarshipRoutes = getAllScholarships()
-    .filter((scholarship) => !scholarship.frontmatter.test)
     .map((scholarship) => `/scholarships/${scholarship.slug}`);
 
   return [

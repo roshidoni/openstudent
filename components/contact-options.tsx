@@ -1,14 +1,17 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 import { textLink } from "@/lib/styles";
 
-export function ContactOptions() {
+export function ContactOptions({ messageAction }: { messageAction?: ReactNode }) {
   return (
     <ul>
       <li>
-        <Link href="/contribute#contribution-form" className={textLink}>
-          Taklif yoki xabar yuboriş
-        </Link>
+        {messageAction ?? (
+          <Link href="/contribute#contribution-form" className={textLink}>
+            Taklif yoki xabar yuboriş
+          </Link>
+        )}
         {" "}— xatoni körsating, savol bering yoki tajribangizni aytib bering.
       </li>
       {siteConfig.contactEmail ? (

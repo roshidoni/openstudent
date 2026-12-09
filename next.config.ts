@@ -6,6 +6,9 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  redirects() {
+    return [{ source: "/start/toolkit", destination: "/start", permanent: true }];
+  },
   // Keep metadata blocking in <head> for all user agents. Streaming metadata
   // injects title/meta into a hidden body node and React hoists them, which
   // removes and re-inserts those tags and looks like flicker in DevTools.

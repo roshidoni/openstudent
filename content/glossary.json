@@ -3,7 +3,7 @@
     "id": "apostille",
     "term": "Apostille",
     "uz": "Apostil",
-    "definition": "Apostil hujjatdagi imzo va muhrni tasdiqlaydi. Apostilni tan oladigan davlatda hujjatni yana elçixonada tasdiqlatiş talab qilinmaydi.",
+    "definition": "Apostil rasmiy hujjatdagi imzo kimga tegişli ekanini, u qaysi vakolat bilan imzolaganini va hujjatda muhr bölsa, muhrning haqiqiyligini tasdiqlaydi. Apostil kerakligi hujjat turiga va ikki davlat örtasidagi qoidalarga boğliq.",
     "aliases": [
       "apostilled",
       "apostilles",
@@ -15,7 +15,7 @@
     "id": "legalization",
     "term": "Legalization",
     "uz": "Konsullik legalizatsiyasi",
-    "definition": "Xorijda berilgan hujjatni vazirlik va elçixona orqali tasdiqlatiş tartibi. Hujjat topşiriladigan davlat apostilni qabul qilmasa, konsullik tasdiği kerak böladi.",
+    "definition": "Xorijda berilgan hujjatdagi imzo yoki muhrni diplomatik vakolatxona orqali tasdiqlatiş tartibi. Qaysi hujjatga bu tasdiq kerakligini hujjatni qabul qiluvçi idoradan aniqlaysiz.",
     "aliases": [
       "legalisation",
       "legalized",
@@ -26,7 +26,7 @@
     "id": "certified-translation",
     "term": "Certified translation",
     "uz": "Tasdiqlangan tarjima",
-    "definition": "Asl hujjatga mosligini qasamyod qilgan tarjimon yoki notarius imzo va muhr bilan tasdiqlagan tarjima.",
+    "definition": "Rasmiy tartibda tasdiqlangan tarjima. Uni qasamyod qilgan tarjimon tayyorlaydimi yoki notarius tasdiqlaydimi, hujjatni qabul qiluvçi idoraning talabidan aniqlaysiz.",
     "aliases": [
       "certified translations",
       "sworn translation",
@@ -49,7 +49,7 @@
   {
     "id": "enic-naric",
     "term": "ENIC-NARIC",
-    "definition": "Xorijiy diplomlar qaysi darajaga mos kelişini aniqlaydigan milliy markazlarning Yevropa tarmoği. Latviyada bu vazifani AIC bajaradi.",
+    "definition": "Xorijiy taʼlim hujjatlarini tan oliş haqida maʼlumot beradigan milliy markazlarning ikki hamkor tarmoği. Latviyada bu vazifani AIC bajaradi.",
     "aliases": [
       "ENIC/NARIC"
     ]
@@ -78,7 +78,7 @@
     "id": "secondary-school-certificate",
     "term": "Secondary school certificate",
     "uz": "Attestat",
-    "definition": "Maktab, litsey yoki kollejni bitirganda beriladigan hujjat. Bakalavriatga aynan şu hujjat bilan topşirasiz.",
+    "definition": "Örta taʼlimni tugatganingizni tasdiqlovçi hujjat. U bilan bakalavriatga bevosita topşira olişingiz qaysi davlatda öqimoqçi ekaningizga va hujjatingiz turiga boğliq.",
     "aliases": [
       "secondary education certificate",
       "school certificate",
@@ -89,7 +89,7 @@
     "id": "bologna",
     "term": "Bologna system",
     "uz": "Boloniya tizimi",
-    "definition": "Yevropadagi umumiy oliy taʼlim tizimi: bakalavriat, magistratura va doktorantura. Şu tizim tufayli turli davlatlardagi diplomlarni soliştiriş osonroq.",
+    "definition": "Yevropa oliy taʼlim hududida diplomlarni soliştirişga yordam beradigan tizim. Asosiy uç bosqiç — bakalavriat, magistratura va doktorantura.",
     "aliases": [
       "Bologna"
     ]
@@ -98,7 +98,7 @@
     "id": "ects",
     "term": "ECTS credits",
     "uz": "Kredit",
-    "definition": "Yevropa universitetlarida kreditlar bir fanga qança vaqt ajratiş kerakligini körsatadi. Darslar ham, mustaqil öqiş ham hisobga olinadi. Bir töliq öquv yili odatda 60 kreditga teng.",
+    "definition": "ECTS krediti fanni özlaştiriş uçun kutiladigan natija va mehnat hajmini ifodalaydi. Darslar ham, mustaqil öqiş ham hisobga olinadi. Bir töliq öquv yili 60 kreditga teng.",
     "aliases": [
       "ECTS",
       "credits"
@@ -108,7 +108,7 @@
     "id": "schengen",
     "term": "Schengen Area",
     "uz": "Şengen hududi",
-    "definition": "Özaro çegara nazorati bölmagan Yevropa davlatlari guruhi. Ulardan birining yaşaş uçun ruxsatnomasi bilan boşqalariga qisqa safarlarga boriş mumkin.",
+    "definition": "Içki çegaralarida odatda nazorat bölmaydigan Yevropa davlatlari hududi. Şengen davlatining amaldagi yaşaş ruxsatnomasi va pasport bilan boşqa Şengen davlatlariga istalgan 180 kun içida jami 90 kungaça safar qiliş mumkin.",
     "aliases": [
       "Schengen"
     ]
@@ -117,7 +117,7 @@
     "id": "d-visa",
     "term": "Long-stay (D) visa",
     "uz": "Uzoq muddatli (D toifali) viza",
-    "definition": "Bir mamlakatda 90 kundan uzoq qoliş uçun beriladigan milliy viza. Masalan, uzoq muddat öqişga borsangiz, D vizasi kerak bölişi mumkin. Qisqa safarlar uçun Şengen C vizasi bor.",
+    "definition": "Bir mamlakatning milliy vizasi. Odatda 90 kundan uzoqroq qoliş uçun beriladi. Ayrim hollarda, masalan, tasdiqlangan yaşaş ruxsatnomasi kartasini oliş uçun, viza qisqaroq muddatga berilişi mumkin.",
     "aliases": [
       "D visa",
       "long-stay visa",
@@ -143,7 +143,7 @@
     "id": "invitation",
     "term": "Invitation (call)",
     "uz": "Taklifnoma",
-    "definition": "Universitet sizni qabul qilganini tasdiqlaş uçun migratsiya idorasiga yuboradigan sörov. Viza arizasida uning raqamini körsatasiz.",
+    "definition": "Latviyada universitet sizni öqişga taklif qilayotgani haqida migratsiya idorasiga yuboradigan sörov. Viza uçun tasdiqlangan taklifnomani (ielūgums) yaşaş ruxsatnomasi uçun beriladigan taklifnomadan (izsaukums) farqlang.",
     "aliases": [
       "invitation number",
       "invitation"
@@ -152,7 +152,7 @@
   {
     "id": "pmlp",
     "term": "PMLP (OCMA)",
-    "definition": "Latviyaning Fuqarolik va migratsiya işlari boşqarmasi. Viza va yaşaş uçun ruxsatnoma böyiça qarorni şu idora çiqaradi.",
+    "definition": "Latviyaning Fuqarolik va migratsiya işlari boşqarmasi. U yaşaş ruxsatnomasi arizalarini va viza uçun yuborilgan takliflarni körib çiqadi.",
     "aliases": [
       "PMLP",
       "OCMA",
@@ -172,7 +172,7 @@
     "id": "proof-of-funds",
     "term": "Proof of funds",
     "uz": "Yetarli mablağ borligini tasdiqlovçi hujjat",
-    "definition": "Öqiş davomida yaşaşga yetarli pulingiz borligini körsatadigan hujjatlar. Har bir davlat oyiga yoki yiliga kerak böladigan eng kam summani belgilaydi.",
+    "definition": "Öqiş davomida yaşaşga yetarli pulingiz borligini körsatadigan hujjatlar. Kerakli summa va qabul qilinadigan hujjatlar davlatga hamda ariza turiga boğliq.",
     "aliases": [
       "subsistence",
       "necessary subsistence",
@@ -185,7 +185,7 @@
     "id": "bank-statement",
     "term": "Bank statement",
     "uz": "Bank köçirmasi",
-    "definition": "Hisobingizga qança pul tuşgani, qança sarflangani va qança pul qolgani körsatilgan bank hujjati. Köpinça oxirgi uç oy uçun söraladi. Uni «vypiska» deb ham ataşadi.",
+    "definition": "Hisobingizga qança pul tuşgani, qança sarflangani va qança pul qolgani körsatilgan bank hujjati. Qaysi davr uçun köçirma kerakligini ariza talablaridan tekşiring. Uni «vypiska» deb ham ataşadi.",
     "aliases": [
       "bank account statement",
       "bank statements"
@@ -195,7 +195,7 @@
     "id": "sponsor",
     "term": "Sponsor",
     "uz": "Homiy",
-    "definition": "Xarajatlaringizni rasman öz zimmasiga oladigan odam, köpinça ota-onangizdan biri. Viza arizasida sizning bank hujjatlaringiz örniga uning hujjatlari körsatilişi mumkin.",
+    "definition": "Xarajatlaringizni qoplaşni zimmasiga oladigan şaxs yoki taşkilot. Uning moliyaviy hujjatlari qabul qilinişini va öz hisobingizdan ham köçirma kerakligini ariza talablaridan tekşiring.",
     "aliases": [
       "sponsor's financial documents",
       "sponsorship letter"
@@ -205,7 +205,7 @@
     "id": "criminal-record-certificate",
     "term": "Criminal record certificate",
     "uz": "Sudlanmaganlik töğrisida maʼlumotnoma",
-    "definition": "Sudlanmaganingizni tasdiqlovçi rasmiy hujjat. Unga köpinça apostil kerak böladi, amal qiliş muddati esa odatda olti oy atrofida.",
+    "definition": "Sudlanganlik holati haqida rasmiy maʼlumotnoma. Hujjat qança vaqt amal qilişi va apostil kerakligini uni qabul qiluvçi idora belgilaydi.",
     "aliases": [
       "criminal-record certificate",
       "police certificate",
@@ -243,7 +243,7 @@
     "id": "tuition-discount",
     "term": "Tuition discount",
     "uz": "Kontrakt çegirmasi",
-    "definition": "Universitet kontrakt narxini kamaytirib berişi. Köpinça yaxşi baholar uçun beriladi. Kontrakt tölovidan töliq ozod qiliş tuition waiver deb ataladi.",
+    "definition": "Universitet kontrakt narxini kamaytirib berişi. Sababi va miqdori dastur şartlariga boğliq. Full tuition waiver öqiş haqidan töliq ozod qilişni anglatadi.",
     "aliases": [
       "tuition discounts",
       "merit discount",
@@ -256,7 +256,7 @@
     "id": "application-fee",
     "term": "Application fee",
     "uz": "Ariza tölovi",
-    "definition": "Universitet arizangizni körib çiqişi uçun bir martalik tölov. Odatda qabul qilinmasangiz ham qaytarilmaydi.",
+    "definition": "Universitet arizangizni körib çiqişi uçun olinadigan tölov. Uni qaytarib oliş mumkinligini ariza yuborişdan oldin universitetning tölov şartlaridan tekşiring.",
     "aliases": [
       "application fees"
     ]
@@ -290,7 +290,7 @@
   {
     "id": "toefl",
     "term": "TOEFL iBT",
-    "definition": "AQŞda işlab çiqilgan, internet orqali topşiriladigan ingliz tili testi. Ayrim universitetlar uning natijasini IELTS örniga qabul qiladi.",
+    "definition": "Ingliz tili testi. 2026-yil 21-yanvardan boshlab TOEFL iBT natijasi 1 dan 6 gaça baholanadi. Universitet qaysi natijani qabul qilişini dastur talabidan tekşiring.",
     "aliases": [
       "TOEFL"
     ]
@@ -318,7 +318,7 @@
   {
     "id": "dreamapply",
     "term": "DreamApply",
-    "definition": "Köplab Yevropa universitetlari foydalanadigan onlayn ariza platformasi. Bitta akkaunt oçib, dasturlarga şu yerdan topşirasiz."
+    "definition": "Universitetlar ariza qabul qiliş uçun işlatadigan onlayn tizim. Ariza beriş uçun tanlagan universitetingiz qabul sahifasidagi portalga kiring."
   },
   {
     "id": "erasmus",
@@ -353,7 +353,7 @@
     "id": "dormitory",
     "term": "Dormitory",
     "uz": "Yotoqxona",
-    "definition": "Universitet yoki uning hamkorlari talabalar uçun ajratgan turar joy. Odatda eng arzon variant, viza uçun manzil tasdiği sifatida ham qabul qilinadi.",
+    "definition": "Universitet yoki uning hamkorlari talabalar uçun ajratgan turar joy. Manzilni körsatiş kerak bölsa, yotoqxonadan berilgan qaysi hujjat qabul qilinişini tekşiring.",
     "aliases": [
       "dormitories",
       "dorm",
@@ -393,7 +393,7 @@
     "id": "syrena",
     "term": "SYRENA system",
     "uz": "NAWA hujjat tizimi",
-    "definition": "Xorijiy attestatingiz bilan Polşada öqişga topşira olişingizni tasdiqlovçi maʼlumotnoma kerak bölsa, NAWAga şu tizim orqali ariza berasiz.",
+    "definition": "Xorijiy attestat yoki diplom bilan Polşada öqişga topşiriş uçun NAWA maʼlumotnomasi kerak bölsa, arizani şu tizim orqali yuborasiz.",
     "aliases": [
       "SYRENA",
       "SYRENA System"

@@ -39,11 +39,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const footerCountries = getAllCountries().map((country) => ({
     slug: country.slug,
     name: country.frontmatter.name,
-    flag: country.frontmatter.flag,
   }));
 
   return (
     <html lang="uz" className={`${figtree.variable} h-full antialiased`}>
+      <head>
+        <link rel="mask-icon" href="/icons/pinned-tab.svg" color="#395984" />
+      </head>
       <body className="flex min-h-full flex-col bg-canvas text-ink">
         <a
           lang="uz"

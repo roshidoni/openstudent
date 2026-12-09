@@ -1,6 +1,7 @@
 "use client";
 
-import { CaretDown, HashIcon } from "@phosphor-icons/react";
+import { SectionLinks } from "./section-links";
+import { CaretDown } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef } from "react";
 import { CountryFlag } from "./country-flag";
@@ -9,7 +10,7 @@ import type { FlagSpec } from "@/lib/content";
 import type { PageHeading } from "@/lib/headings";
 
 const summaryClass =
-  "flex h-full min-h-14 cursor-pointer list-none items-center justify-between gap-1.5 border border-[var(--os-control-line)] bg-canvas px-2 py-2 min-[360px]:gap-2 min-[360px]:px-3 [&::-webkit-details-marker]:hidden";
+  "flex h-full min-h-14 cursor-pointer list-none items-center justify-between gap-1.5 px-2 py-2 min-[360px]:gap-2 min-[360px]:px-3 [&::-webkit-details-marker]:hidden";
 const panelClass =
   "absolute inset-x-0 top-full z-10 mt-1 max-h-[min(28rem,calc(100dvh-14rem))] space-y-1 overflow-y-auto overscroll-contain border border-[var(--os-control-line)] bg-canvas p-1.5";
 const linkClass =
@@ -99,7 +100,7 @@ export function GuideMobileNav({
     >
       <details name={groupName}>
         <summary
-          className={summaryClass}
+          className={`${summaryClass} border border-[var(--os-control-line)] bg-canvas`}
           aria-label={`${countryName}: ${current?.label ?? "Qöllanma"}. Qöllanma bölimlari`}
         >
           <span className="flex min-w-0 items-center gap-2">
@@ -145,7 +146,7 @@ export function GuideMobileNav({
       </details>
       {hasContents ? (
         <details name={groupName}>
-          <summary className={summaryClass}>
+          <summary className={`${summaryClass} bg-wash`}>
             <span className="min-w-0">
               <span className="block text-sm font-medium">Şu sahifada</span>
               <span className="block text-[13px] text-ink-2">
@@ -158,21 +159,11 @@ export function GuideMobileNav({
               className="shrink-0 text-ink-2"
             />
           </summary>
-          <ul className={panelClass}>
-            {headings.map((heading) => (
-              <li key={heading.id}>
-                <a
-                  href={`#${heading.id}`}
-                  lang={contentLanguage}
-                  onClick={closeMenus}
-                  className={`${linkClass} gap-2`}
-                >
-                  <HashIcon size={14} aria-hidden="true" className="mt-1 shrink-0 self-start" />
-                  <span>{heading.text}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className={panelClass}>
+            <div className="px-2 py-1">
+              <SectionLinks headings={headings} lang={contentLanguage} onNavigate={closeMenus} />
+            </div>
+          </div>
         </details>
       ) : null}
     </nav>
