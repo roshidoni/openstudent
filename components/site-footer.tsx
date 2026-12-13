@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { footerNav, siteConfig, type NavItem } from "@/lib/site";
 import styles from "./site-footer.module.css";
@@ -21,11 +20,10 @@ export function SiteFooter({
         <div className={styles.row}>
           <div>
             <Link href="/" className={styles.name}>
-              <Image src="/icon.svg" width={44} height={44} alt="" />
               {siteConfig.name}
             </Link>
             <p className={styles.statement}>
-              Xorijda mustaqil öqiş uçun bepul özbekça qöllanmalar.
+              Xorijda öqişga mustaqil ariza topşiriş uçun özbekça qöllanmalar.
             </p>
           </div>
           <div className={styles.links}>
@@ -38,7 +36,7 @@ export function SiteFooter({
               ))}
             </nav>
             <nav aria-label="Sayt bölimlari">
-              <p>Qöllanmalar</p>
+              <p>Sayt bölimlari</p>
               {navItems.map((item) => (
                 <Link href={item.href} key={item.href}>
                   {item.label}

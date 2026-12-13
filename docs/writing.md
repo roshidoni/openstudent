@@ -1,5 +1,7 @@
 # Writing for Open Student
 
+Assume the student has chosen their field of study and university. They may still need to apply. Start with checking admission requirements and deadlines, preparing documents, and submitting the application. Leave university searches and advice on choosing a major or university out of the guides.
+
 Write all reader-facing text in Uzbek, using the Latin alphabet. Picture one student figuring out how to study abroad. Address them as “siz” and explain the next step the way an Uzbek-speaking fellow student would. A specific instruction like “Avval universitet saytida ariza topşiriş muddatini tekşiring” is friendly on its own. Skip pep talks and promotional introductions.
 
 When translating, read the whole passage, then explain it in your own Uzbek. Use everyday verbs and the word order you would use aloud. Keep the details that affect a student's decision, especially who a rule applies to and whether a step is required or optional.

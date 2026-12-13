@@ -1,0 +1,357 @@
+.player {
+  --bg: #c2adfa;
+  --fg: #201137;
+  --stripe: #ff644c;
+  position: relative; isolation: isolate; overflow: clip; flex: 1;
+  background: var(--bg); color: var(--fg);
+}
+.player[data-scene="2"] { --bg: #ffbb86; --fg: #321519; --stripe: #a076ed; }
+.player[data-scene="3"] { --bg: #cdec94; --fg: #113a33; --stripe: #55bdae; }
+.shell {
+  margin: auto; width: min(100%, 98rem); padding: 18px var(--margin) clamp(24px, 3vw, 48px);
+  display: flex; flex-direction: column; min-height: 100svh;
+}
+.progress { display: flex; gap: 5px; }
+.progress span { flex: 1; height: 3px; background: currentColor; opacity: .25; }
+.progress span[data-filled="true"] { opacity: 1; }
+.toolbar, .choices a, .read { display: flex; align-items: center; }
+.toolbar { justify-content: space-between; min-height: 60px; padding-block: 8px; }
+.counter { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.toolbar a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.toolbar a:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.toolbar svg { width: 19px; height: 19px; }
+.spread {
+  position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: center; gap: clamp(24px, 4vw, 72px); padding-block: 4svh;
+}
+.words { position: relative; z-index: 1; min-width: 0; }
+.words h1 {
+  font: 820 clamp(54px, 7vw, 112px)/.98 var(--font-sans), sans-serif;
+  letter-spacing: -.052em; text-wrap: balance; overflow-wrap: break-word;
+}
+.words h1:focus { outline: none; }
+.player[data-scene="3"] h1 { font-size: clamp(40px, 5.8vw, 88px); }
+.context { margin: 0 0 16px; font-size: clamp(15px, 1.35vw, 20px); font-weight: 580; }
+.context { display: flex; align-items: center; gap: 10px; }
+.player[data-scene="3"] .context { flex-wrap: wrap; gap: 4px 8px; }
+.choices {
+  --rule: 1px solid color-mix(in srgb, var(--fg) 34%, transparent);
+  margin-top: clamp(24px, 3.6vw, 52px); border-top: var(--rule);
+}
+.choices a {
+  min-height: clamp(61px, 6.6vw, 84px); padding: 8px 0; gap: clamp(14px, 1.35vw, 22px);
+  border-bottom: var(--rule); font-size: clamp(21px, 2.2vw, 32px);
+  font-weight: 640; letter-spacing: -.03em; line-height: 1.25;
+}
+.player[data-scene="2"] h1 { font-size: clamp(46px, 6.5vw, 98px); }
+.choices[data-milestones="true"] a {
+  min-height: clamp(52px, 6.8svh, 76px); gap: 10px;
+  font-size: clamp(18px, 2vw, 28px); letter-spacing: -.025em;
+}
+.number { width: 1.25em; font-variant-numeric: tabular-nums; font-size: .85em; font-weight: 500; }
+.flag { max-width: clamp(27px, 2.65vw, 38px); max-height: clamp(19px, 1.85vw, 27px); }
+.choices svg {
+  flex: none; margin-left: auto; width: clamp(38px, 3.8vw, 52px); height: auto;
+  padding: 8px; border-radius: 50%;
+}
+.choices a:is(:hover, :focus-visible) svg { background: var(--fg); color: var(--bg); transform: rotate(-30deg); }
+.read {
+  margin-top: clamp(22px, 2.5vw, 36px);
+  width: fit-content; background: var(--fg); color: var(--bg);
+  justify-content: space-between; gap: 10px; min-height: 48px;
+  padding: 10px 17px; border: 1.5px solid var(--fg); border-radius: 30px;
+  font-size: clamp(16px, 1.3vw, 20px); font-weight: 590; line-height: 1.25;
+}
+.read svg { width: 18px; height: 18px; flex: none; }
+.read:is(:hover, :focus-visible) svg { transform: translateX(4px); }
+.player .read:focus-visible { outline-color: var(--fg); }
+.artwork { width: min(100%, 70svh); justify-self: center; aspect-ratio: 1; position: relative; pointer-events: none; }
+.sculpture { position: absolute; inset: 0; }
+.stack { position: absolute; inset: 5%; transform: rotate(var(--preview-lean, var(--turn))); }
+.stack i {
+  position: absolute; top: calc(3% + var(--i) * 1.63%); left: calc(1% + var(--i) * 1.38%);
+  width: 67%; height: 55%; border-radius: 32%; border: clamp(4px, .7vw, 11px) solid var(--fg);
+  background: var(--stripe); transform: rotate(calc(-32deg + var(--i) * 5deg));
+}
+.stack i:last-child::after { opacity: 1; position: absolute; content: ""; inset: 17%; border: clamp(8px, 1.3vw, 20px) solid var(--fg); border-radius: 50%; background: var(--bg); }
+
+.player :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .read svg { transition: transform 220ms ease; }
+  .read { animation: reveal 400ms cubic-bezier(.2,.8,.2,1) 185ms backwards; }
+  .stack { transition: transform 650ms cubic-bezier(.2,.8,.15,1); }
+  .stack i { animation: drift 5s ease-in-out infinite alternate; animation-delay: calc(-.13s * var(--i)); }
+  .choices a :is([data-answer], svg) {
+    transition: transform .33s cubic-bezier(.15,.8,.2,1), background-color .18s ease, color .18s ease;
+  }
+  .choices a:is(:hover, :focus-visible) [data-answer] { transform: translateX(6px); }
+}
+@keyframes reveal { from { opacity: 0; transform: translateY(12px); } }
+@keyframes drift { from { rotate: var(--drift-from, -4deg); } to { rotate: var(--drift-to, 5deg); } }
+@media(max-width: 760px) {
+  .shell { padding-top: 12px; }
+  .spread { grid-template-columns: 1fr; gap: 12px; align-content: center; padding-block: 16px; }
+  .artwork { grid-row: 1; width: min(55vw, 25svh); justify-self: end; margin-block: -12px 0; }
+  .words h1 { font-size: clamp(40px, 12vw, 78px); }
+  .player[data-scene="3"] h1 { font-size: clamp(32px, 10vw, 48px); }
+  .player[data-scene="2"] h1 { font-size: clamp(36px, 11vw, 68px); }
+  .player[data-scene="2"] .artwork { width: min(45vw, 20svh); }
+  .choices[data-milestones="true"] { margin-top: 20px; }
+}
+@media (max-width: 380px) {
+  .separator { display: none; }
+  .separator + [data-answer] { flex-basis: 100%; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .player[data-scene="3"] .artwork { width: 16svh; }
+  .player[data-scene="3"] .spread { padding-block: 4px; }
+  .player[data-scene="3"] .context { margin-bottom: 10px; font-size: 14px; }
+  .player[data-scene="2"] .artwork { width: 16svh; }
+  .player[data-scene="2"] .context { margin-bottom: 8px; }
+  .player[data-scene="2"] .spread { padding-block: 6px; }
+  .choices[data-milestones="true"] a { min-height: 46px; padding-block: 4px; }
+}
+.player[data-scene="2"] .sculpture {
+  transform: rotate(calc(var(--turn) - 6deg)) scale(.92);
+}
+.player[data-scene="3"] .sculpture {
+  transform: scale(.58);
+  --bg: #fff1d2;
+}
+.disc {
+  position: absolute; inset: 5%; container-type: inline-size;
+  --disc-edge: #62224d; --stripe: #ff8394; --centre: #ffc465;
+}
+.player[data-destination="poland"] .disc {
+  --disc-edge: #134a54; --stripe: #34d2bb; --centre: #ffb36b;
+}
+.player[data-destination="malaysia"] .disc {
+  --disc-edge: #43366b; --stripe: #ba9eff; --centre: #ff9368;
+}
+.disc i {
+  position: absolute; background: var(--stripe);
+  top: calc(3% + var(--i) * 1.42%); left: calc(3% + var(--i) * 1.42%);
+  width: calc(94% - var(--i) * 2.85%); height: calc(94% - var(--i) * 2.85%);
+  border-radius: 50% 32%; transform: rotate(calc(var(--i) * var(--pitch)));
+  border: max(1px, .7cqw) solid var(--disc-edge);
+}
+.disc i:nth-child(3n) { background: var(--centre); }
+.disc::after {
+  content: ""; position: absolute; inset: 17%; border-radius: 50%;
+  background: #fff1d2; border: max(2px, 1cqw) solid var(--disc-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  .player *, .player *::before, .player *::after { animation: none !important; transition: none !important; }
+}
+
+.player .progress { position: relative; }
+.player .progress span { opacity: .2; }
+.playhead { position: absolute; inset: 0; background: currentColor; transform-origin: left center; }
+.player [data-answer] { display: inline-block; position: relative; }
+.player .context { position: relative; z-index: 3; }
+@media (prefers-reduced-motion: no-preference) {
+  .player {
+    --morph: 720ms cubic-bezier(.36,.02,.16,1);
+    transition: background-color var(--morph), color var(--morph);
+  }
+  .playhead { transition: transform 650ms cubic-bezier(.2,.8,.2,1); }
+  .sculpture { transition: transform var(--morph); }
+  .stack i {
+    transition: top var(--morph), left var(--morph), width var(--morph), height var(--morph),
+      border-radius var(--morph), transform var(--morph), transform-origin var(--morph), border-width var(--morph),
+      background-color var(--paint, var(--morph)), border-color var(--paint, var(--morph));
+  }
+  .stack i:last-child::after {
+    transition: opacity var(--morph), background-color var(--morph), border-color var(--morph);
+  }
+  .disc { animation: unfurl var(--morph) both; }
+}
+@keyframes unfurl {
+  from { transform: scale(.35) rotate(-35deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.sculpture[data-preview] { --preview-lean: 0deg; }
+.sculpture[data-preview] .stack i:last-child::after { opacity: 0; }
+
+/* Eight folded rhombi meet at the centre of Auseklis. Compressing each
+   rotated square by tan(22.5°) makes the adjoining edges line up. */
+.sculpture[data-preview="latvia"] .stack {
+  container-type: inline-size;
+  --garnet: #681630;
+  --carmine: #b51e3f;
+  --linen: #fff1d2;
+  --amber: #ffb447;
+  --star: polygon(50% 0, 60.36% 25%, 85.36% 14.64%, 75% 39.64%, 100% 50%,
+    75% 60.36%, 85.36% 85.36%, 60.36% 75%, 50% 100%, 39.64% 75%,
+    14.64% 85.36%, 25% 60.36%, 0 50%, 25% 39.64%, 14.64% 14.64%, 39.64% 25%);
+}
+.sculpture[data-preview="latvia"] .stack i {
+  --tile: 34%;
+  --ray: calc((var(--i) - 3) * 45deg);
+  left: calc(50% - var(--tile) / 2); top: calc(50% - var(--tile) / 2);
+  width: var(--tile); height: var(--tile);
+  transform: rotate(var(--ray)) translateY(-70.71%) scaleX(.414214) rotate(45deg);
+  border-radius: 0; border: 1.2cqw solid var(--garnet);
+  background-color: var(--carmine); animation: none;
+}
+.sculpture[data-preview="latvia"] .stack i:nth-child(-n+8)::before {
+  content: ""; position: absolute; inset: 0;
+  background: #e8444e; clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.sculpture[data-preview="latvia"] .stack i:nth-child(n+9):nth-child(-n+16) {
+  --tile: 22%;
+  --ray: calc((var(--i) - 11) * 45deg);
+  transform: rotate(var(--ray)) translateY(-109.28%) scaleX(.414214) rotate(45deg);
+  background-color: var(--linen); border-width: 1cqw;
+}
+.sculpture[data-preview="latvia"] .stack i:nth-child(n+9):nth-child(-n+16)::before {
+  content: ""; position: absolute; inset: 30%;
+  background: var(--amber); border: 1.8cqw solid var(--carmine);
+  box-shadow: -6.5cqw -6.5cqw 0 -2.4cqw var(--carmine);
+}
+/* A smaller star repeats the silhouette at the intersection. */
+.sculpture[data-preview="latvia"] .stack i:nth-child(n+17) {
+  --tile: 33%;
+  clip-path: var(--star); transform: rotate(0deg);
+  border-width: 0; background-color: var(--garnet);
+}
+.sculpture[data-preview="latvia"] .stack i:nth-child(18) {
+  --tile: 27%; background-color: var(--linen);
+}
+.sculpture[data-preview="latvia"] .stack i:nth-child(19) { --tile: 20%; }
+.sculpture[data-preview="latvia"] .stack i:nth-child(20) {
+  --tile: 16%; background-color: var(--carmine);
+}
+.sculpture[data-preview="latvia"] .stack i:nth-child(n+21) {
+  --tile: 5.75%; clip-path: none; transform: rotate(45deg); background-color: var(--linen);
+}
+.sculpture[data-preview="latvia"] .stack i:last-child {
+  --tile: 3.25%; background-color: var(--amber);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sculpture[data-preview="latvia"] .stack { animation: starTurn 7s ease-in-out infinite alternate; }
+  .sculpture[data-preview="latvia"] .stack i:nth-child(-n+8)::before {
+    animation: unfurl var(--morph) both;
+  }
+  .sculpture[data-preview="latvia"] .stack i:nth-child(n+9):nth-child(-n+16)::before {
+    animation: unfurl var(--morph, 0s) both,
+      amberPulse 5.2s ease-in-out calc(.85s + (var(--i) - 8) * .14s) infinite;
+  }
+  .player[data-scene="1"] .sculpture[data-preview="latvia"] .stack i:nth-child(-n+16) {
+    transition-delay: calc(mod(var(--i), 8) * 15ms);
+  }
+}
+@keyframes starTurn { from { rotate: -2deg; } to { rotate: 2deg; } }
+@keyframes amberPulse {
+  0%, 15%, 100% { background-color: var(--amber); border-color: var(--carmine); }
+  7.5% { background-color: #fff9ce; border-color: #ed7533; }
+}
+
+/* Keep the paper cuts aligned. The kite rocks as a whole, with the
+   tassels swinging independently from the ends of the upper sail. */
+.sculpture[data-preview="malaysia"] { --preview-lean: -9deg; --paint: 290ms ease-in; }
+.player[data-scene="3"] .sculpture[data-preview="malaysia"] { transform: scale(.51); }
+.sculpture[data-preview="malaysia"] .stack i {
+  left: var(--x); top: var(--y); width: var(--w); height: var(--h);
+  border: 0 solid transparent; border-radius: 0; background-color: transparent;
+  transform: rotate(var(--angle)); animation: none;
+}
+.stack svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; scale: .35;
+}
+.sculpture[data-preview="malaysia"] .stack svg { opacity: 1; scale: 1; }
+.sculpture[data-preview="malaysia"] .stack i:nth-child(n+8):nth-child(-n+17) {
+  transform-origin: 50% 100%;
+}
+.sculpture[data-preview="malaysia"] .stack i:is(:nth-child(19), :nth-child(20)) {
+  transform-origin: 50% 5%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sculpture[data-preview="malaysia"] .stack {
+    animation: kiteFlight 6s ease-in-out infinite;
+  }
+  .sculpture[data-preview="malaysia"] .stack i:is(:nth-child(19), :nth-child(20)) {
+    animation: flutter 2.7s ease-in-out infinite alternate;
+  }
+  .sculpture[data-preview="malaysia"] .stack i:nth-child(20) { animation-delay: -1s; }
+  .stack svg {
+    transition: opacity 300ms ease, scale var(--morph);
+  }
+  .sculpture[data-preview="malaysia"] .stack svg {
+    transition-delay: 105ms, 0ms;
+  }
+}
+@keyframes kiteFlight {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 1% -2%; rotate: 4deg; }
+}
+@keyframes flutter {
+  from { rotate: 4deg; }
+  to { rotate: 22deg; }
+}
+
+/* "Symbol of human" embroidery. Each stitch spans 4% of the stack. */
+.sculpture[data-preview="poland"] {
+  --thread: #c4163d;
+  --linen: #fff3da;
+  --drift-from: -1deg;
+  --drift-to: 1deg;
+}
+.sculpture[data-preview="poland"] .stack { container-type: inline-size; }
+.sculpture[data-preview="poland"] .stack i {
+  background: var(--thread); border-width: 0; border-radius: 0;
+  animation-delay: 0s;
+}
+/* Mirror a stepped point on each side of the central diamond. */
+.sculpture[data-preview="poland"] .stack i:nth-child(-n+8) {
+  --side: calc(var(--i) - 2);
+  --mirror: 1;
+  left: 42%; top: 36%; width: 16%; height: 28%;
+  transform: rotate(calc(var(--side) * 90deg)) scaleX(var(--mirror)) translate(-62.5%, -114.286%);
+  clip-path: polygon(0 0, 25% 0, 25% 14.286%, 50% 14.286%, 50% 28.571%,
+    75% 28.571%, 75% 42.857%, 100% 42.857%, 100% 57.143%, 75% 57.143%,
+    75% 71.429%, 50% 71.429%, 50% 85.714%, 25% 85.714%, 25% 100%, 0 100%);
+}
+.sculpture[data-preview="poland"] .stack i:nth-child(n+5):nth-child(-n+8) {
+  --side: calc(var(--i) - 6);
+  --mirror: -1;
+}
+/* Overlapping bands build the red and cream diamonds without seams. */
+.sculpture[data-preview="poland"] .stack i:nth-child(n+9) {
+  --row: calc(var(--i) - 8);
+  --span: 60%;
+  width: calc(var(--span) - var(--row) * 8%); height: calc(4% + var(--row) * 8%);
+  left: calc(50% - var(--span) / 2 + var(--row) * 4%); top: calc(48% - var(--row) * 4%);
+  transform: rotate(0deg);
+}
+.sculpture[data-preview="poland"] .stack i:nth-child(n+17) {
+  --row: calc(var(--i) - 16);
+  --span: 44%;
+  background: var(--linen);
+}
+/* Seven stitches across, with a small cross left open in the middle. */
+.sculpture[data-preview="poland"] .stack i:last-child::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 28cqw; height: 28cqw; translate: -50% -50%;
+  --bar: linear-gradient(var(--linen) 0 0);
+  background: var(--bar) center / 42.857% 14.286% no-repeat,
+    var(--bar) center / 14.286% 42.857% no-repeat, var(--thread);
+  clip-path: polygon(42.857% 0, 57.143% 0, 57.143% 14.286%, 71.429% 14.286%,
+    71.429% 28.571%, 85.714% 28.571%, 85.714% 42.857%, 100% 42.857%,
+    100% 57.143%, 85.714% 57.143%, 85.714% 71.429%, 71.429% 71.429%,
+    71.429% 85.714%, 57.143% 85.714%, 57.143% 100%, 42.857% 100%,
+    42.857% 85.714%, 28.571% 85.714%, 28.571% 71.429%, 14.286% 71.429%,
+    14.286% 57.143%, 0 57.143%, 0 42.857%, 14.286% 42.857%,
+    14.286% 28.571%, 28.571% 28.571%, 28.571% 14.286%, 42.857% 14.286%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sculpture[data-preview="poland"] .stack i:last-child::before {
+    animation: unfurl var(--morph) both;
+  }
+  .player[data-scene="1"] .stack i {
+    transition-delay: calc(var(--i) * 2ms);
+  }
+}

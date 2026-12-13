@@ -21,10 +21,10 @@ export function Sources({
         {links.map((link) => (
           <li key={link.url} className="flex items-start gap-2 text-sm">
             <ArrowSquareOut
-              size={14}
+              size={16}
               weight="regular"
               aria-hidden="true"
-              className="mt-1 shrink-0 text-ink-4"
+              className="mt-0.5 shrink-0 text-ink-4"
             />
             <a
               href={link.url}

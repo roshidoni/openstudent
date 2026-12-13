@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Student · Puls before and after</title>
+<style>
+  body { margin: 0 auto; max-width: 1680px; padding: 2vw; background: #faf8f2; color: #201137; font: 16px/1.45 system-ui, sans-serif; }
+  h1, h2 { margin: 1em 0 .4em; letter-spacing: -.04em; }
+  nav { display: flex; flex-wrap: wrap; gap: 1.2em; }
+  a { color: inherit; text-underline-offset: .25em; }
+  section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  section > h2 { grid-column: 1 / -1; margin-bottom: 0; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: .5em; font-weight: 600; }
+  img { display: block; width: 100%; }
+  .phone { max-width: 796px; margin-inline: auto; }
+  @media (max-width: 680px) { section:not(.phone) { grid-template-columns: 1fr; } }
+</style>
+<h1>Open Student · Puls</h1>
+<p>Malaysia → Offer received. Select any screenshot to open it at full size.</p>
+<nav><a href="#result">Reveal</a><a href="#stage">Stage</a><a href="#country">Country</a></nav>
+<main></main>
+<script>
+  const main = document.querySelector('main');
+  for (const [scene, title] of [['result', 'Reveal'], ['stage', 'Stage'], ['country', 'Country']]) {
+    for (const [device, size] of [['desktop', '1366 × 800'], ['mobile', '390 × 844']]) {
+      const section = document.createElement('section');
+      if (device === 'mobile') section.className = 'phone';
+      else section.id = scene;
+      const heading = document.createElement('h2');
+      heading.textContent = `${title} · ${size}`;
+      section.append(heading);
+      for (const version of ['Before', 'After']) {
+        const figure = document.createElement('figure');
+        const label = document.createElement('figcaption');
+        label.textContent = version;
+        const link = document.createElement('a');
+        const image = new Image();
+        image.src = `${device}-${scene}-${version.toLowerCase()}.png`;
+        image.alt = `${title} on ${device}, ${version.toLowerCase()}`;
+        link.href = image.src;
+        link.append(image);
+        figure.append(label, link);
+        section.append(figure);
+      }
+      main.append(section);
+    }
+  }
+</script>
+</html>

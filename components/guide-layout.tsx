@@ -6,6 +6,7 @@ import { GuidePager } from "./guide-pager";
 import { GuideFreshness, ReportOutdated } from "./freshness";
 import { Mdx } from "./mdx";
 import { PageHeader } from "./page-header";
+import { RecordCountryVisit } from "./recent-country";
 import { TestNotice } from "./test-notice";
 import type { FlagSpec, SourceLink } from "@/lib/content";
 import { getPageHeadings } from "@/lib/headings";
@@ -48,6 +49,7 @@ export function GuideLayout({
 
   return (
     <div lang={test ? "en" : "uz"} className={`guide-page ${wrap} py-5 lg:py-14`}>
+      <RecordCountryVisit guidePath={currentHref} />
       <Breadcrumbs
         items={breadcrumbs}
         mobileParentOnly

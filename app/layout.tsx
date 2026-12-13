@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteFrame } from "@/components/site-frame";
 import { SiteHeader } from "@/components/site-header";
 import { getAllCountries } from "@/lib/content";
 import { headerNav, primaryNav, siteConfig } from "@/lib/site";
@@ -54,11 +55,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Asosiy matnga ötiş
         </a>
-        <SiteHeader navItems={headerNav} />
-        <main id="main-content" lang="uz" className="flex-1">
+        <SiteFrame
+          header={<SiteHeader navItems={headerNav} />}
+          footer={<SiteFooter navItems={primaryNav} countries={footerCountries} />}
+        >
           {children}
-        </main>
-        <SiteFooter navItems={primaryNav} countries={footerCountries} />
+        </SiteFrame>
       </body>
     </html>
   );

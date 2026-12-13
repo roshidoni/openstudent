@@ -13,9 +13,12 @@ export function CountryFlag({
   size?: number;
   className?: string;
 }) {
+  // Give detailed artwork enough height for Malaysia's 14 stripes.
+  const compactImage = flag && "image" in flag && size <= 20;
   const style: CSSProperties = {
-    width: Math.round(size * 0.94),
-    height: Math.round(size * 0.7),
+    width: compactImage ? 19 : Math.round(size * 0.94),
+    height: compactImage ? 14 : Math.round(size * 0.7),
+    borderRadius: compactImage ? 2 : 3,
   };
   let artwork;
   if (flag && "image" in flag) {
@@ -48,7 +51,7 @@ export function CountryFlag({
     <span
       aria-hidden="true"
       style={style}
-      className={`relative inline-block shrink-0 overflow-hidden rounded-[3px] align-middle ${className ?? ""}`}
+      className={`relative inline-block shrink-0 overflow-hidden align-middle ${className ?? ""}`}
     >
       {artwork}
       <span className="pointer-events-none absolute inset-0 rounded-[inherit] border border-black/15" />

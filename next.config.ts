@@ -7,7 +7,11 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const nextConfig: NextConfig = {
   reactCompiler: true,
   redirects() {
-    return [{ source: "/start/toolkit", destination: "/start", permanent: true }];
+    return ["toolkit", "atlas", "daftar", "savol", "jadval", "yol", "xat", "kadr", "puls", "puls-final", "puls-stage"].map((slug) => ({
+      source: `/start/${slug}`,
+      destination: "/start",
+      permanent: slug === "toolkit" || slug === "puls",
+    }));
   },
   // Keep metadata blocking in <head> for all user agents. Streaming metadata
   // injects title/meta into a hidden body node and React hoists them, which

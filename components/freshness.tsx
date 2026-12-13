@@ -17,7 +17,7 @@ export function LastReviewed({ date }: { date?: string }) {
       lang="uz"
       className="inline-flex items-center gap-1.5 text-sm text-ink-3"
     >
-      <Clock size={14} weight="regular" aria-hidden="true" />
+      <Clock size={16} weight="regular" aria-hidden="true" />
       Tekşirilgan sana: {label}
     </span>
   );

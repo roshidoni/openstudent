@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { ContentPage } from "@/components/content-page";
 import { getPage } from "@/lib/content";
+import { getStartContent } from "./start-content";
+import { Recap } from "./recap";
+import styles from "./start-shell.module.css";
 
 export function generateMetadata(): Metadata {
   const page = getPage("start");
@@ -12,5 +14,8 @@ export function generateMetadata(): Metadata {
 }
 
 export default function StartPage() {
-  return <ContentPage slug="start" />;
+  const { countries, stages } = getStartContent();
+  return <div className={styles.page}>
+    <Recap countries={countries} stages={stages} />
+  </div>;
 }

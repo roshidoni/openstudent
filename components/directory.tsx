@@ -80,7 +80,7 @@ export function Directory({ groups }: { groups: DirectoryGroup[] }) {
                   className={`inline-flex items-center gap-1 text-sm ${group.emptyMessage ? `min-h-11 ${textLink}` : "font-medium text-accent hover:underline hover:underline-offset-3"}`}
                 >
                   {group.guideLabel ?? `${group.name} qöllanmasi`}
-                  <ArrowRight size={14} aria-hidden="true" className="shrink-0" />
+                  <ArrowRight size={16} aria-hidden="true" className="shrink-0" />
                 </Link>
               ) : null}
             </div>

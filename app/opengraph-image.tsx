@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Open Student — xorijda mustaqil öqiş uçun bepul özbekça qöllanmalar";
+  "Open Student — xorijda öqişga mustaqil ariza topşiriş uçun özbekça qöllanmalar";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,7 +44,7 @@ export default async function OpenGraphImage() {
           Open Student
         </div>
         <div style={{ fontSize: 24, color: "#555555" }}>
-          Bepul özbekça qöllanmalar
+          Özbekça qöllanmalar
         </div>
       </div>
       <div
@@ -57,7 +57,7 @@ export default async function OpenGraphImage() {
           letterSpacing: "-4px",
         }}
       >
-        <div>Xorijda öqing.</div>
+        <div>Xorijda öqimoqçimisiz?</div>
         <div>Arizani özingiz topşiring.</div>
       </div>
       <div

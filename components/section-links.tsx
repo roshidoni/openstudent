@@ -22,7 +22,7 @@ export function SectionLinks({
             onClick={onNavigate}
             className="flex min-h-11 items-start gap-2 py-2.5 text-sm leading-relaxed text-ink-2 underline-offset-4 hover:text-accent hover:underline focus-visible:text-accent lg:min-h-7 lg:py-1 lg:text-[13px] lg:leading-snug"
           >
-            <HashIcon size={14} aria-hidden="true" className="mt-1 shrink-0 text-accent lg:mt-0.5" />
+            <HashIcon size={16} aria-hidden="true" className="mt-[3px] shrink-0 text-accent lg:mt-px" />
             <span>{heading.text}</span>
           </a>
         </li>

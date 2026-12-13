@@ -1,4 +1,4 @@
-import { Buildings, Lightbulb, User } from "@phosphor-icons/react/ssr";
+import { ChatTeardropTextIcon, CompassIcon, SealCheckIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 
 function Callout({
@@ -32,7 +32,7 @@ function Callout({
   );
 }
 
-const iconProps = { size: 16, weight: "regular" as const };
+const iconProps = { size: 16, weight: "duotone" as const };
 
 export function Official({ children }: { children: ReactNode }) {
   return (
@@ -40,7 +40,7 @@ export function Official({ children }: { children: ReactNode }) {
       label="Rasmiy maʼlumot"
       className="border-official-line bg-official-wash"
       labelClassName="text-official-ink"
-      icon={<Buildings {...iconProps} aria-hidden="true" />}
+      icon={<SealCheckIcon {...iconProps} aria-hidden="true" />}
     >
       {children}
     </Callout>
@@ -68,7 +68,7 @@ export function Guidance({
       label="Maslahat"
       className="border-guidance-line bg-guidance-wash"
       labelClassName="text-guidance-ink"
-      icon={<Lightbulb {...iconProps} aria-hidden="true" />}
+      icon={<CompassIcon {...iconProps} aria-hidden="true" />}
     >
       {children}
     </Callout>
@@ -81,7 +81,7 @@ export function Experience({ children }: { children: ReactNode }) {
       label="Talaba tajribasi"
       className="border-experience-line bg-experience-wash"
       labelClassName="text-experience-ink"
-      icon={<User {...iconProps} aria-hidden="true" />}
+      icon={<ChatTeardropTextIcon {...iconProps} aria-hidden="true" />}
     >
       {children}
     </Callout>

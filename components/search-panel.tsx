@@ -192,7 +192,7 @@ export function SearchPanel({
         {query.trim() === "" ? (
           <div className="overflow-y-auto px-4 py-5">
             <p className="text-sm text-ink-3">
-              Davlat, universitet, stipendiya yoki atamani qidiring.
+              Qabul talablari, hujjatlar yoki stipendiyalarni qidiring.
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {SUGGESTIONS.map((suggestion) => (

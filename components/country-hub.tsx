@@ -78,7 +78,7 @@ function HubSection({
           className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline hover:underline-offset-3"
         >
           {allLabel}
-          <ArrowRight size={14} aria-hidden="true" />
+          <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>
       <div className="mt-4">{children}</div>

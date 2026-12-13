@@ -11,7 +11,7 @@ import { wrap } from "@/lib/styles";
 export function ContentPage({ slug }: { slug: string }) {
   const page = getPage(slug);
   if (!page) notFound();
-  const headings = getPageHeadings(page.content);
+  const headings = slug === "about" ? [] : getPageHeadings(page.content);
   const showReviewDetails = slug !== "about";
   return (
     <div className={`${wrap} py-8 lg:py-14`}>

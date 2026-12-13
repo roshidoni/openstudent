@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Open Student",
-  tagline: "Xorijda öqing. Arizani özingiz topşiring.",
+  tagline: "Xorijda öqimoqçimisiz? Arizani özingiz topşiring.",
   description:
-    "Latviya, Polşa va Malayziya universitetlariga mustaqil topşiruvçilar uçun bepul özbekça qöllanmalar va rasmiy manbalar.",
+    "Latviya, Polşa va Malayziya universitetlariga arizani özi topşirmoqçi bölganlar uçun özbekça qöllanmalar va rasmiy manbalar.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -25,7 +25,7 @@ export type NavItem = {
 export const primaryNav: NavItem[] = [
   { label: "Davlatlar", href: "/countries" },
   { label: "Stipendiyalar", href: "/scholarships" },
-  { label: "Manbalar", href: "/resources" },
+  { label: "Rasmiy manbalar", href: "/resources" },
 ];
 
 const contributeLink = { label: "Hissa qöşiş", href: "/contribute" };
@@ -33,7 +33,7 @@ const contributeLink = { label: "Hissa qöşiş", href: "/contribute" };
 export const headerNav = [...primaryNav, contributeLink];
 
 export const footerNav = [
-  { label: "Tayyorgarlikni boşlaş", href: "/start" },
+  { label: "Qayerdan boşlayman?", href: "/start" },
   { label: "Loyiha haqida", href: "/about" },
   contributeLink,
   { label: "Maʼlumotlarni qanday tekşiramiz?", href: "/about#sources-and-methodology" },

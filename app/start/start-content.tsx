@@ -1,0 +1,105 @@
+import { notFound } from "next/navigation";
+import { getAllCountries, getCountrySections, getPage } from "@/lib/content";
+import { getPageHeadings } from "@/lib/headings";
+
+type NextStep = {
+  heading: string;
+  section: string;
+  title: string;
+};
+
+type CountryStep = Partial<NextStep> & { topic: string };
+
+// New countries use the default heading and guide until a specific topic is available.
+const nextSteps: Record<string, NextStep & { countries: Partial<Record<string, CountryStep>> }> = {
+  "universitetni-tanladim": {
+    heading: "Hujjatlaringizni tekşiring.",
+    section: "documents", title: "Ariza uçun hujjatlar röyxati",
+    countries: {
+      latvia: { topic: "Universitetga topşiriş uçun hujjatlar" },
+      malaysia: { topic: "Universitetga yuboriladigan hujjatlar" },
+      poland: { topic: "Universitet uçun" },
+    },
+  },
+  "arizamni-yubordim": {
+    heading: "Arizangizni kuzating.",
+    section: "admissions", title: "Ariza va qabul xati",
+    countries: {
+      latvia: {
+        section: "documents", topic: "Diplomni tan oldiriş", title: "Hujjatlarni tekşiriş muddati",
+      },
+      malaysia: {
+        heading: "Ariza tasdiğini tekşiring.",
+        topic: "Arizani yuborgaç", title: "Arizani yuborgandan söng",
+      },
+      poland: {
+        heading: "Imtihon sanasini tekşiring.",
+        topic: "Arizani yuborgaç", title: "Imtihon va qabul natijalari",
+      },
+    },
+  },
+  "qabul-xatini-oldim": {
+    heading: "Viza tartibini tekşiring.",
+    section: "visa", title: "Viza qöllanmasi",
+    countries: {
+      latvia: {
+        topic: "Toşkentdan qaysi tartibda topşiriladi?", title: "Toşkentdan ariza topşiriş",
+      },
+      malaysia: {
+        topic: "Qabul xatidan safargaça", title: "Vizaga ariza beriş",
+      },
+      poland: {
+        heading: "Qabul xatini tekşiring.",
+        topic: "Qabul xatini olgaç", title: "Viza uçun hujjatlar röyxati",
+      },
+    },
+  },
+  "vizani-oldim": {
+    heading: "Safaringizni rejalaştiring.",
+    section: "living", title: "Birinçi haftaga tayyorgarlik",
+    countries: {
+      latvia: {
+        heading: "Yölingizni rejalaştiring.",
+        topic: "Kundalik hayot uçun ilovalar", title: "Latviyada transport va çiptalar",
+      },
+      malaysia: {
+        heading: "Kutib olişni kelişing.",
+        topic: "Aeroportdan universitetga", title: "Aeroportdan kampusga boriş",
+      },
+      poland: {
+        heading: "Kalitni olişni kelişing.",
+        topic: "Birinçi haftaga tayyorgarlik", title: "Polşadagi birinçi hafta",
+      },
+    },
+  },
+};
+
+export function getStartContent() {
+  const page = getPage("start");
+  if (!page) notFound();
+
+  const stages = getPageHeadings(page.content).map(({ id, text }) => ({
+    id,
+    label: text,
+  }));
+  const countries = getAllCountries().map(({ slug, frontmatter }) => {
+    const sections = getCountrySections(slug);
+    const guides = Object.fromEntries(stages.map(({ id }) => {
+      const { countries: overrides, ...defaults } = nextSteps[id];
+      const step = { ...defaults, ...overrides[slug] };
+      const section = sections.find((entry) => entry.slug === step.section);
+      const base = `/countries/${slug}`;
+      const topic = section && step.topic && getPageHeadings(section.content).find((item) => item.text === step.topic);
+      return [id, {
+        href: section ? `${base}/${section.slug}${topic ? "#" + topic.id : ""}` : base,
+        title: section ? step.title : `${frontmatter.name} qöllanmasi`,
+        heading: step.heading,
+      }];
+    }));
+    return { slug, name: frontmatter.name, flag: frontmatter.flag, guides };
+  });
+
+  return { title: page.frontmatter.title, stages, countries };
+}
+
+export type StartContent = ReturnType<typeof getStartContent>;
