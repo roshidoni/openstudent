@@ -1,19 +1,18 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 import { textLink } from "@/lib/styles";
 
-export function ContactOptions({ messageAction }: { messageAction?: ReactNode }) {
+export function ContactOptions({ showFormLink = true }: { showFormLink?: boolean }) {
+  if (!showFormLink && !siteConfig.contactEmail && !siteConfig.repositoryUrl) return null;
   return (
     <ul>
-      <li>
-        {messageAction ?? (
+      {showFormLink && (
+        <li>
           <Link href="/contribute#contribution-form" className={textLink}>
-            Taklif yoki xabar yuboriş
+            Xabar yuboriş
           </Link>
-        )}
-        {" "}— xatoni körsating, savol bering yoki tajribangizni aytib bering.
-      </li>
+        </li>
+      )}
       {siteConfig.contactEmail ? (
         <li>
           Elektron poçta:{" "}
@@ -25,9 +24,8 @@ export function ContactOptions({ messageAction }: { messageAction?: ReactNode })
       {siteConfig.repositoryUrl ? (
         <li>
           <a href={siteConfig.repositoryUrl} className={textLink}>
-            Loyiha fayllarini GitHubda oçiş
+            GitHubda özgartiriş taklif qiliş
           </a>
-          {" "}— qöllanmani tahrirlang va özgartiriş taklifini yuboring.
         </li>
       ) : null}
     </ul>

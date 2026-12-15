@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Open Student",
-  tagline: "Xorijda öqimoqçimisiz? Arizani özingiz topşiring.",
+  tagline: "Xorijda öqişga özingiz ariza bering.",
   description:
-    "Latviya, Polşa va Malayziya universitetlariga arizani özi topşirmoqçi bölganlar uçun özbekça qöllanmalar va rasmiy manbalar.",
+    "Xorijda öqiş uçun qabul talablari, kerakli hujjatlar, viza va xarajatlar haqida özbekça qöllanmalar.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL

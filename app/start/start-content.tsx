@@ -14,7 +14,7 @@ type CountryStep = Partial<NextStep> & { topic: string };
 const nextSteps: Record<string, NextStep & { countries: Partial<Record<string, CountryStep>> }> = {
   "universitetni-tanladim": {
     heading: "Hujjatlaringizni tekşiring.",
-    section: "documents", title: "Ariza uçun hujjatlar röyxati",
+    section: "documents", title: "Ariza uçun hujjatlar",
     countries: {
       latvia: { topic: "Universitetga topşiriş uçun hujjatlar" },
       malaysia: { topic: "Universitetga yuboriladigan hujjatlar" },
@@ -50,7 +50,7 @@ const nextSteps: Record<string, NextStep & { countries: Partial<Record<string, C
       },
       poland: {
         heading: "Qabul xatini tekşiring.",
-        topic: "Qabul xatini olgaç", title: "Viza uçun hujjatlar röyxati",
+        topic: "Qabul xatini olgaç", title: "Viza uçun hujjatlar",
       },
     },
   },
@@ -67,7 +67,7 @@ const nextSteps: Record<string, NextStep & { countries: Partial<Record<string, C
         topic: "Aeroportdan universitetga", title: "Aeroportdan kampusga boriş",
       },
       poland: {
-        heading: "Kalitni olişni kelişing.",
+        heading: "Yotoqxona kalitini qaçon olişingizni aniqlang.",
         topic: "Birinçi haftaga tayyorgarlik", title: "Polşadagi birinçi hafta",
       },
     },

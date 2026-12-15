@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { Guidance } from "@/components/callouts";
 import { ContactOptions } from "@/components/contact-options";
-import { ContributionMessageButton, ReportForm } from "@/components/report-form";
+import { ReportForm } from "@/components/report-form";
 import { wrap } from "@/lib/styles";
 
-const title = "Open Student qöllanmalariga hissa qöşiş";
+const title = "Hissa qöşiş";
 const description =
-  "Qöllanmada xato topdingizmi? Bizga yozing yoki xorijda qanday öqişga kirganingizni aytib bering.";
+  "Xato haqida xabar bering, savol bering yoki tajribangiz bilan bölişing.";
 
 export const metadata: Metadata = {
   title,
@@ -23,46 +22,31 @@ export default function ContributePage() {
             {title}
           </h1>
         </header>
-        <ReportForm pageTitle="" purpose="contribution">
-          <div className="prose max-w-none prose-headings:scroll-mt-24 prose-h2:mt-12 prose-h2:text-2xl">
-            <p>
-              Qöllanmaning biror joyi tuşunarsizmi? Siz ariza topşirganingizda tartib
-              boşqaça bölganmi? Quyidagi forma orqali bizga yozing.
-            </p>
-            <ContactOptions messageAction={<ContributionMessageButton />} />
+        <ReportForm pageTitle="" purpose="contribution" />
+        <div className="prose max-w-none prose-headings:scroll-mt-24 prose-h2:mt-12 prose-h2:text-2xl">
+          <ContactOptions showFormLink={false} />
 
-            <h2 id="report-outdated-information">Eskirgan maʼlumotni bildiriş</h2>
-            <p>
-              Qaysi sahifada nima özgarganini yozing. Imkon bölsa, yangi talab eʼlon
-              qilingan rasmiy sahifaga havola qöşing. Qöllanmaning özidan yozsangiz,
-              sahifa nomi xabarga avtomatik qöşiladi.
-            </p>
-            <p>
-              Har bir xabarni öqib çiqamiz. Maʼlumotni tekşirgaç, qöllanmadagi sanani yangilaymiz.
-            </p>
+          <h2 id="report-outdated-information">Eskirgan maʼlumot</h2>
+          <p>
+            Qaysi sahifada nima özgarganini yozing. Imkon bölsa, rasmiy manbaga
+            havola qöşing. Qöllanmadan yozsangiz, sahifa nomi avtomatik töldiriladi.
+          </p>
 
-            <h2 id="improve-or-extend-the-guides">Qöllanmani yaxşilaş</h2>
-            <p>
-              Tuşunarsiz jumlani bizga yuboring. Xohlasangiz, örniga öz variantingizni ham
-              taklif qiling. Yangi talab yoki tölov haqida yozsangiz,
-              rasmiy manbaga havola qöşing.
-            </p>
-            <Guidance>
-              <p>
-                Qöllanmada rasmiy talablar va maslahatlar alohida belgilangan. Siz
-                yuborgan hikoyaga “Talaba tajribasi” deb yozamiz.
-              </p>
-            </Guidance>
+          <h2 id="improve-or-extend-the-guides">Matnga tuzatiş</h2>
+          <p>
+            Tuşunarsiz jumlani yuboring. Xohlasangiz, örniga nima yozişni taklif qiling.
+          </p>
 
-            <h2 id="share-your-experience">Tajribangizni aytib bering</h2>
-            <p>
-              Qaysi universitetga, qaysi yili topşirdingiz? Qança pul sarfladingiz va
-              qaysi valyutada? Qayerda qiynaldingiz, nima yordam berdi? Hikoyangizni
-              qöllanmada eʼlon qilişimizga rozimisiz, şuni ham yozing. Xohlasangiz,
-              ismingizni körsatmaymiz.
-            </p>
-          </div>
-        </ReportForm>
+          <h2 id="share-your-experience">Talaba tajribasi</h2>
+          <p>
+            Qaysi yili qaysi universitetga topşirdingiz? Xarajatlarni valyutasi bilan
+            yozing. Qayerda qiynaldingiz? Nima yordam berdi?
+          </p>
+          <p>
+            Hikoyangizni “Talaba tajribasi” sifatida eʼlon qilişga rozimisiz?
+            Ismingizni körsatişimizni xohlaysizmi?
+          </p>
+        </div>
       </div>
     </div>
   );

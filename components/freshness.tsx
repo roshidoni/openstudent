@@ -18,7 +18,7 @@ export function LastReviewed({ date }: { date?: string }) {
       className="inline-flex items-center gap-1.5 text-sm text-ink-3"
     >
       <Clock size={16} weight="regular" aria-hidden="true" />
-      Tekşirilgan sana: {label}
+      Oxirgi tekşirilgan sana: {label}
     </span>
   );
 }
@@ -41,7 +41,7 @@ export function GuideFreshness({
       {sources && sources.length > 0 ? (
         <details className="group min-w-0 flex-[1_1_11rem] text-sm">
           <summary className="inline-flex min-h-11 cursor-pointer list-none select-none items-center gap-2 rounded-md text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
-            Sahifa manbalari ({sources.length})
+            Manbalar ({sources.length})
             <CaretDown
               size={14}
               aria-hidden="true"

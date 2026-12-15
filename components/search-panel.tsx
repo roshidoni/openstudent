@@ -179,7 +179,7 @@ export function SearchPanel({
             value={query}
             onChange={(event) => updateQuery(event.target.value)}
             onKeyDown={onInputKeyDown}
-            placeholder="Qidiring..."
+            placeholder="Qabul, hujjatlar, stipendiyalar…"
             autoFocus={autoFocus}
             autoComplete="off"
             className="h-11 min-w-0 flex-1 appearance-none rounded-sm border-0 bg-transparent px-1 text-base text-ink placeholder:text-ink-3"
@@ -191,10 +191,7 @@ export function SearchPanel({
       <div aria-live="polite" className="flex min-h-0 flex-col">
         {query.trim() === "" ? (
           <div className="overflow-y-auto px-4 py-5">
-            <p className="text-sm text-ink-3">
-              Qabul talablari, hujjatlar yoki stipendiyalarni qidiring.
-            </p>
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-2">
               {SUGGESTIONS.map((suggestion) => (
                 <li key={suggestion.query}>
                   <button
@@ -219,7 +216,7 @@ export function SearchPanel({
               onNavigate={() => recordNavigation("/countries")}
               className="mt-3 inline-flex min-h-11 items-center text-accent underline underline-offset-3"
             >
-              Davlat qöllanmalarini köring
+              Davlat qöllanmalari
             </Link>
           </div>
         ) : (

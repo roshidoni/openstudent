@@ -199,7 +199,7 @@ export function StartJourney({ title, stages, countries }: Props) {
         <footer className={styles.foot}>
           {chapter === 3 && <div className={styles.controls}>
             <CopyCardLink key={hash} />
-            <button onClick={() => window.print()}><PrinterIcon aria-hidden="true" /> Çop etiş</button>
+            <button onClick={() => window.print()}><PrinterIcon aria-hidden="true" /> Print qilish</button>
           </div>}
           <PhotoCredits />
         </footer>

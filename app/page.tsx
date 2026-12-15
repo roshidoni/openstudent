@@ -78,14 +78,14 @@ export default function HomePage() {
           <div className="home-hero-copy">
             <h1 id="home-title">
               <span className="home-title-line">
-                <span>Xorijda öqimoqçimisiz?</span>
+                <span>Xorijda öqişga</span>
               </span>
               <span className="home-title-line">
-                <span>Arizani özingiz topşiring.</span>
+                <span>özingiz ariza bering.</span>
               </span>
             </h1>
             <p className="home-hero-description">
-              Qabul talablarini tekşiriş va hujjatlarni tayyorlaş uçun özbekça qöllanmalar.
+              Qabul, viza va xorijda student sifatida yaşaş haqida özbekça qöllanmalar.
             </p>
             <div className="home-hero-actions">
               <CountryShortcuts

@@ -23,7 +23,7 @@ export function SiteFooter({
               {siteConfig.name}
             </Link>
             <p className={styles.statement}>
-              Xorijda öqişga mustaqil ariza topşiriş uçun özbekça qöllanmalar.
+              Xorijda öqiş uçun özbekça qöllanmalar.
             </p>
           </div>
           <div className={styles.links}>

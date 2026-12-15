@@ -21,7 +21,6 @@ export function EntryPage({
   officialWebsite,
   mdxSource,
   country,
-  countryNote,
   test,
 }: {
   breadcrumbs: Crumb[];
@@ -33,7 +32,6 @@ export function EntryPage({
   officialWebsite: string;
   mdxSource: string;
   country: ContentEntry<CountryFrontmatter> | null;
-  countryNote: string;
   test?: boolean;
 }) {
   const sections = country ? getCountrySections(country.slug) : [];
@@ -80,7 +78,6 @@ export function EntryPage({
                 {country.frontmatter.name} qöllanmasi
               </Link>
             </h2>
-            <p className="mt-1 text-sm leading-relaxed text-ink-2">{countryNote}</p>
             {sections.length > 0 ? (
               <ul lang={country.frontmatter.test ? "en" : "uz"} className="mt-4 flex flex-wrap gap-2">
                 {sections.map((section) => (

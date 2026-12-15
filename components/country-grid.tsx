@@ -16,7 +16,7 @@ export function CountryGrid({
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {countries.map((country) => {
-        const { name, flag, summary, lastReviewed, test } = country.frontmatter;
+        const { name, flag, lastReviewed, test } = country.frontmatter;
         const scholarships = getScholarshipsForCountry(country.slug).length;
         return (
           <li key={country.slug}>
@@ -29,12 +29,6 @@ export function CountryGrid({
                 <span className="text-2xl font-medium tracking-tight text-ink group-hover:text-accent">
                   {name}
                 </span>
-              </span>
-              <span
-                lang={test ? "en" : "uz"}
-                className="mt-4 block text-base leading-relaxed text-ink-2"
-              >
-                {summary}
               </span>
               <span className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-5 text-sm text-ink-3">
                 {scholarships > 0 ? (

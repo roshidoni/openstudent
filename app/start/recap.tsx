@@ -91,7 +91,7 @@ export function Recap({ countries, stages }: Props) {
   }
   const back = chapter === 3 ? href(country?.slug) : "#";
   const guide = complete ? country.guides[stage.id] : null;
-  const title = guide?.heading ?? (choosingCountry ? "Qaysi davlatni tanladingiz?" : "Qayergaça yetib keldingiz?");
+  const title = guide?.heading ?? (choosingCountry ? "Qaysi davlatni tanladingiz?" : "Qaysi bosqiçdasiz?");
   if (!countries.length || !stages.length) return <Link href="/countries">Davlat qöllanmalari</Link>;
 
   return <section ref={panel} onClickCapture={capture} className={styles.player}

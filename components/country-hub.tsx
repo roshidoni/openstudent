@@ -39,7 +39,7 @@ export function GuideContents({
                 <span className="block font-medium text-ink group-hover:text-accent">
                   {section.frontmatter.navLabel}
                 </span>
-                <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-3">
+                <span className="mt-1 block text-sm leading-relaxed text-ink-3">
                   {section.frontmatter.description}
                 </span>
               </span>
@@ -159,7 +159,7 @@ export function CountryDirectory({
           </ul>
         ) : sections.some(({ slug }) => slug === "scholarships") ? (
           <EmptyHubNote>
-            <Link href={`/countries/${countrySlug}/scholarships`} className={textLink}>Stipendiya va kontrakt çegirmalari qöllanmasini oçing.</Link>
+            <Link href={`/countries/${countrySlug}/scholarships`} className={textLink}>Stipendiya va kontrakt çegirmalari</Link>
           </EmptyHubNote>
         ) : null}
       </HubSection>

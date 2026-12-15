@@ -19,21 +19,17 @@ export default function ScholarshipsPage() {
   return (
     <div className={`${wrap} py-10 lg:py-14`}>
       <Breadcrumbs items={[{ label: "Stipendiyalar" }]} className="mb-8" />
-      <div className="max-w-2xl">
-        <h1 className="text-3xl font-medium tracking-tight text-ink sm:text-4xl sm:leading-[1.15]">
-          Stipendiyalar
-        </h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-ink-2">
-          Har bir stipendiya sahifasida kim topşira olişi, stipendiya nimalarni
-          qoplaşi va ariza muddati yozilgan. Universitet çegirmalari haqidagi
-          qöllanmadan dasturingiz uçun qanday yordam söraş mumkinligini bilib
-          olasiz.
-        </p>
-      </div>
+      <h1 className="text-3xl font-medium tracking-tight text-ink sm:text-4xl sm:leading-[1.15]">
+        Stipendiyalar
+      </h1>
+      <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink-2">
+        Stipendiya şartlari, qoplanadigan xarajatlar, ariza muddatlari va kontrakt
+        çegirmalari.
+      </p>
 
       {groups.length === 0 ? (
         <p className="mt-12 max-w-2xl text-[17px] leading-relaxed text-ink-2">
-          <Link href="/countries" className={textLink}>Davlat qöllanmalaridagi stipendiya manbalarini oçing.</Link>
+          <Link href="/countries" className={textLink}>Davlat qöllanmalaridan stipendiyalarni izlang.</Link>
         </p>
       ) : (
         <Directory
@@ -44,10 +40,7 @@ export default function ScholarshipsPage() {
             guideHref: group.slug
               ? `/countries/${group.slug}${group.fallbackSection ? "/scholarships" : ""}`
               : undefined,
-            guideLabel: group.fallbackSection ? "Stipendiya qöllanmasini öqing" : undefined,
-            emptyMessage: group.fallbackSection
-              ? "Stipendiya şartlari va ariza muddatlari davlat qöllanmasida berilgan."
-              : undefined,
+            guideLabel: group.fallbackSection ? "Stipendiya şartlari va muddatlari" : undefined,
             items: group.entries.map((scholarship) => ({
               id: scholarship.slug,
               href: `/scholarships/${scholarship.slug}`,

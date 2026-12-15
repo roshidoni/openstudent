@@ -39,7 +39,7 @@ export async function submitReport(
   if (!result.ok) {
     return {
       ok: false,
-      message: "Quyidagi maydonlarni tekşirib, qayta urinib köring.",
+      message: "Belgilangan maydonlarni tekşiring.",
       errors: result.errors,
     };
   }
@@ -93,7 +93,7 @@ export async function submitReport(
     return {
       ok: false,
       message:
-        "Xabar yuborilmadi. Matningiz hali şu yerda. Birozdan keyin yana urinib köring.",
+        "Xabaringiz yuborilmadi. Yozganlaringiz öçmadi. Keyinroq qayta urinib köring.",
     };
   }
 

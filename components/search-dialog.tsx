@@ -238,7 +238,7 @@ export function SearchDialog({ onOpen }: { onOpen?: () => void }) {
             <div className="flex-1">
               {loadFailed ? (
                 <>
-                  <p role="alert">Qidiruv yuklanmadi. Qayta urinib köring.</p>
+                  <p role="alert">Qidiruv yuklanmadi.</p>
                   <button
                     type="button"
                     className={`${btnSecondarySmall} mt-3`}
