@@ -38,7 +38,7 @@
     "id": "diploma-recognition",
     "term": "Diploma recognition",
     "uz": "Diplomni tan oliş (nostrifikatsiya)",
-    "definition": "Diplomingizning haqiqiyligini va u siz öqimoqçi bölgan mamlakatda qaysi taʼlim darajasiga mos kelişini tekşiriş. Masalan, Latviyada hujjatlarni odatda universitet yuboradi.",
+    "definition": "Mutaxassislar diplomingiz haqiqiyligini va u siz öqimoqçi bölgan davlatda qaysi taʼlim darajasiga mos kelişini tekşiradi. Latviyada hujjatlarni tekşiruvga odatda universitetning özi yuboradi.",
     "aliases": [
       "recognition",
       "academic recognition",
@@ -49,7 +49,7 @@
   {
     "id": "enic-naric",
     "term": "ENIC-NARIC",
-    "definition": "Xorijiy taʼlim hujjatlarini tan oliş haqida maʼlumot beradigan milliy markazlarning ikki hamkor tarmoği. Latviyada bu vazifani AIC bajaradi.",
+    "definition": "ENIC va NARIC turli davlatlardagi taʼlim markazlarini birlaştiradi. Bu markazlar çet elda olgan diplomingizni qanday tan oldirişni tuşuntiradi. Latviyada şu iş bilan AIC şuğullanadi.",
     "aliases": [
       "ENIC/NARIC"
     ]
@@ -57,7 +57,7 @@
   {
     "id": "aic",
     "term": "AIC (Academic Information Centre)",
-    "definition": "Latviyada çet el diplomlarini tekşiradigan rasmiy idora. Qabul jarayonida hujjatlaringizni unga odatda universitet özi yuboradi.",
+    "definition": "Bu markaz attestat yoki diplomingiz Latviyada qaysi taʼlim darajasiga mos kelişini tekşiradi. Hujjatlaringizni odatda universitetning özi yuboradi.",
     "aliases": [
       "AIC",
       "Academic Information Centre"
@@ -143,7 +143,7 @@
     "id": "invitation",
     "term": "Invitation (call)",
     "uz": "Taklifnoma",
-    "definition": "Latviyada universitet sizni öqişga taklif qilayotgani haqida migratsiya idorasiga yuboradigan sörov. Viza uçun tasdiqlangan taklifnomani (ielūgums) yaşaş ruxsatnomasi uçun beriladigan taklifnomadan (izsaukums) farqlang.",
+    "definition": "Universitet sizni öqişga taklif qilayotgani haqida Latviya migratsiya idorasiga sörov yuboradi. Viza uçun taklifnoma latişça ielūgums, yaşaş ruxsatnomasi uçun esa izsaukums deb ataladi.",
     "aliases": [
       "invitation number",
       "invitation"
@@ -152,7 +152,7 @@
   {
     "id": "pmlp",
     "term": "PMLP (OCMA)",
-    "definition": "Latviyaning Fuqarolik va migratsiya işlari boşqarmasi. U yaşaş ruxsatnomasi arizalarini va viza uçun yuborilgan takliflarni körib çiqadi.",
+    "definition": "Latviyaning Fuqarolik va migratsiya işlari boşqarmasi. Bu idora universitet yuborgan taklifnomani ham, yaşaş ruxsatnomasi uçun bergan arizangizni ham körib çiqadi. Inglizça hujjatlarda uni OCMA deb yozişadi.",
     "aliases": [
       "PMLP",
       "OCMA",
