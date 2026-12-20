@@ -2,6 +2,7 @@
   --bg: #c2adfa;
   --fg: #201137;
   --stripe: #ff644c;
+  --hover-ease: cubic-bezier(.16,1,.3,1);
   position: relative; isolation: isolate; overflow: clip; flex: 1;
   background: var(--bg); color: var(--fg);
 }
@@ -17,7 +18,10 @@
 .toolbar, .choices a, .read { display: flex; align-items: center; }
 .toolbar { justify-content: space-between; min-height: 60px; padding-block: 8px; }
 .counter { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
-.toolbar a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.toolbar a {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  transition: background-color 260ms var(--hover-ease), color 260ms var(--hover-ease), transform 360ms var(--hover-ease);
+}
 .toolbar a:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 .toolbar svg { width: 19px; height: 19px; }
 .spread {
@@ -78,14 +82,26 @@
 .player :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .read svg { transition: transform 220ms ease; }
+  .toolbar a:hover { transform: translateY(-1px); }
+  .choices a {
+    transition: background-color 280ms var(--hover-ease), color 280ms var(--hover-ease);
+  }
+  .choices a:is(:hover, :focus-visible) {
+    background-color: color-mix(in srgb, var(--fg) 6%, transparent);
+  }
+  .read {
+    transition: background-color 280ms var(--hover-ease), border-color 280ms var(--hover-ease), transform 360ms var(--hover-ease);
+  }
+  .read:hover { background-color: color-mix(in srgb, var(--fg) 88%, white); border-color: color-mix(in srgb, var(--fg) 88%, white); transform: translateY(-2px); }
+  .read svg { transition: transform 360ms var(--hover-ease); }
   .read { animation: reveal 400ms cubic-bezier(.2,.8,.2,1) 185ms backwards; }
   .stack { transition: transform 650ms cubic-bezier(.2,.8,.15,1); }
   .stack i { animation: drift 5s ease-in-out infinite alternate; animation-delay: calc(-.13s * var(--i)); }
   .choices a :is([data-answer], svg) {
-    transition: transform .33s cubic-bezier(.15,.8,.2,1), background-color .18s ease, color .18s ease;
+    transition: transform 380ms var(--hover-ease), background-color 260ms var(--hover-ease), color 260ms var(--hover-ease);
   }
-  .choices a:is(:hover, :focus-visible) [data-answer] { transform: translateX(6px); }
+  .choices a:is(:hover, :focus-visible) [data-answer] { transform: translateX(7px); }
+  .choices a:is(:hover, :focus-visible) svg { transform: translateX(2px) rotate(-30deg); }
 }
 @keyframes reveal { from { opacity: 0; transform: translateY(12px); } }
 @keyframes drift { from { rotate: var(--drift-from, -4deg); } to { rotate: var(--drift-to, 5deg); } }
