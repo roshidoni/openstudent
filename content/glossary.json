@@ -1,7 +1,7 @@
 [
   {
     "id": "apostille",
-    "term": "Apostille",
+    "term": "apostille",
     "uz": "Apostil",
     "definition": "Apostil rasmiy hujjatdagi imzo kimga tegişli ekanini, u qaysi vakolat bilan imzolaganini va hujjatda muhr bölsa, muhrning haqiqiyligini tasdiqlaydi. Apostil kerakligi hujjat turiga va ikki davlat örtasidagi qoidalarga boğliq.",
     "aliases": [
@@ -13,7 +13,7 @@
   },
   {
     "id": "legalization",
-    "term": "Legalization",
+    "term": "legalization",
     "uz": "Konsullik legalizatsiyasi",
     "definition": "Xorijda berilgan hujjatdagi imzo yoki muhrni diplomatik vakolatxona orqali tasdiqlatiş tartibi. Qaysi hujjatga bu tasdiq kerakligini hujjatni qabul qiluvçi idoradan aniqlaysiz.",
     "aliases": [
@@ -24,7 +24,7 @@
   },
   {
     "id": "certified-translation",
-    "term": "Certified translation",
+    "term": "certified translation",
     "uz": "Tasdiqlangan tarjima",
     "definition": "Rasmiy tartibda tasdiqlangan tarjima. Uni qasamyod qilgan tarjimon tayyorlaydimi yoki notarius tasdiqlaydimi, hujjatni qabul qiluvçi idoraning talabidan aniqlaysiz.",
     "aliases": [
@@ -36,7 +36,7 @@
   },
   {
     "id": "diploma-recognition",
-    "term": "Diploma recognition",
+    "term": "diploma recognition",
     "uz": "Diplomni tan oliş (nostrifikatsiya)",
     "definition": "Mutaxassislar diplomingiz haqiqiyligini va u siz öqimoqçi bölgan davlatda qaysi taʼlim darajasiga mos kelişini tekşiradi. Latviyada hujjatlarni tekşiruvga odatda universitetning özi yuboradi.",
     "aliases": [
@@ -56,16 +56,17 @@
   },
   {
     "id": "aic",
-    "term": "AIC (Academic Information Centre)",
+    "term": "Academic Information Centre (AIC)",
     "definition": "Bu markaz attestat yoki diplomingiz Latviyada qaysi taʼlim darajasiga mos kelişini tekşiradi. Hujjatlaringizni odatda universitetning özi yuboradi.",
     "aliases": [
       "AIC",
-      "Academic Information Centre"
+      "Academic Information Centre",
+      "AIC (Academic Information Centre)"
     ]
   },
   {
     "id": "transcript",
-    "term": "Transcript",
+    "term": "transcript",
     "uz": "Baholar ilovasi",
     "definition": "Öqigan fanlaringiz va ulardan olgan baholaringiz yozilgan rasmiy hujjat. Uni maktabingiz yoki universitetingiz beradi.",
     "aliases": [
@@ -76,7 +77,7 @@
   },
   {
     "id": "secondary-school-certificate",
-    "term": "Secondary school certificate",
+    "term": "secondary school certificate",
     "uz": "Attestat",
     "definition": "Örta taʼlimni tugatganingizni tasdiqlovçi hujjat. U bilan bakalavriatga bevosita topşira olişingiz qaysi davlatda öqimoqçi ekaningizga va hujjatingiz turiga boğliq.",
     "aliases": [
@@ -115,7 +116,7 @@
   },
   {
     "id": "d-visa",
-    "term": "Long-stay (D) visa",
+    "term": "long-stay (D) visa",
     "uz": "Uzoq muddatli (D toifali) viza",
     "definition": "Bir mamlakatning milliy vizasi. Odatda 90 kundan uzoqroq qoliş uçun beriladi. Ayrim hollarda, masalan, tasdiqlangan yaşaş ruxsatnomasi kartasini oliş uçun, viza qisqaroq muddatga berilişi mumkin.",
     "aliases": [
@@ -128,7 +129,7 @@
   },
   {
     "id": "residence-permit",
-    "term": "Residence permit",
+    "term": "residence permit",
     "uz": "Yaşaş ruxsatnomasi",
     "definition": "Mamlakatda belgilangan muddat yaşaş huquqini beradigan hujjat. Odatda karta şaklida beriladi. Uni qaçon yangilaş kerakligi qaysi davlatda öqiyotganingizga va ruxsatnomangiz muddatiga boğliq.",
     "aliases": [
@@ -141,7 +142,7 @@
   },
   {
     "id": "invitation",
-    "term": "Invitation (call)",
+    "term": "invitation (call)",
     "uz": "Taklifnoma",
     "definition": "Universitet sizni öqişga taklif qilayotgani haqida Latviya migratsiya idorasiga sörov yuboradi. Viza uçun taklifnoma latişça ielūgums, yaşaş ruxsatnomasi uçun esa izsaukums deb ataladi.",
     "aliases": [
@@ -150,12 +151,14 @@
   },
   {
     "id": "pmlp",
-    "term": "PMLP (OCMA)",
-    "definition": "Latviyaning Fuqarolik va migratsiya işlari boşqarmasi. Bu idora universitet yuborgan taklifnomani ham, yaşaş ruxsatnomasi uçun bergan arizangizni ham körib çiqadi. Inglizça hujjatlarda uni OCMA deb yozişadi.",
+    "term": "Latviya migratsiya idorasi (PMLP)",
+    "definition": "Universitet yuborgan taklifnomani va yaşaş ruxsatnomasi uçun bergan arizangizni şu idora körib çiqadi. Latişça hujjatlarda PMLP, inglizça hujjatlarda OCMA deb yoziladi.",
     "aliases": [
       "PMLP",
       "OCMA",
-      "Office of Citizenship and Migration Affairs"
+      "Office of Citizenship and Migration Affairs",
+      "PMLP (OCMA)",
+      "PMLP / OCMA"
     ]
   },
   {
@@ -169,7 +172,7 @@
   },
   {
     "id": "proof-of-funds",
-    "term": "Proof of funds",
+    "term": "proof of funds",
     "uz": "Yetarli mablağ borligini tasdiqlovçi hujjat",
     "definition": "Öqiş davomida yaşaşga yetarli pulingiz borligini körsatadigan hujjatlar. Kerakli summa va qabul qilinadigan hujjatlar davlatga hamda ariza turiga boğliq.",
     "aliases": [
@@ -182,7 +185,7 @@
   },
   {
     "id": "bank-statement",
-    "term": "Bank statement",
+    "term": "bank statement",
     "uz": "Bank köçirmasi",
     "definition": "Hisobingizga qança pul tuşgani, qança sarflangani va qança pul qolgani körsatilgan bank hujjati. Qaysi davr uçun köçirma kerakligini ariza talablaridan tekşiring. Uni «vypiska» deb ham ataşadi.",
     "aliases": [
@@ -192,7 +195,7 @@
   },
   {
     "id": "sponsor",
-    "term": "Sponsor",
+    "term": "sponsor",
     "uz": "Homiy",
     "definition": "Xarajatlaringizni qoplaşni zimmasiga oladigan şaxs yoki taşkilot. Uning moliyaviy hujjatlari qabul qilinişini va öz hisobingizdan ham köçirma kerakligini ariza talablaridan tekşiring.",
     "aliases": [
@@ -202,7 +205,7 @@
   },
   {
     "id": "criminal-record-certificate",
-    "term": "Criminal record certificate",
+    "term": "criminal record certificate",
     "uz": "Sudlanmaganlik töğrisida maʼlumotnoma",
     "definition": "Sudlanganlik holati haqida rasmiy maʼlumotnoma. Hujjat qança vaqt amal qilişi va apostil kerakligini uni qabul qiluvçi idora belgilaydi.",
     "aliases": [
@@ -213,7 +216,7 @@
   },
   {
     "id": "health-insurance",
-    "term": "Health insurance",
+    "term": "health insurance",
     "uz": "Tibbiy suğurta",
     "definition": "Çet elda davolaniş xarajatlarini qoplaydigan polis. Viza talablarida suğurta qaysi xizmatlar uçun tölaşi va kamida qança xarajatni qoplaşi kerakligi körsatiladi.",
     "aliases": [
@@ -224,13 +227,13 @@
   },
   {
     "id": "repatriation",
-    "term": "Repatriation",
+    "term": "repatriation",
     "uz": "Vatanga qaytariş (repatriatsiya)",
     "definition": "Soğliğingiz sababli sizni vataningizga qaytarib olib boriş. Viza uçun olinadigan suğurta odatda bu xarajatni ham qoplaşi kerak."
   },
   {
     "id": "tuition-fee",
-    "term": "Tuition fee",
+    "term": "tuition fee",
     "uz": "Öqiş tölovi (kontrakt)",
     "definition": "Universitetda öqiş uçun tölaydigan pulingiz. Ijara, ovqat va boşqa kundalik xarajatlar alohida hisoblanadi.",
     "aliases": [
@@ -240,7 +243,7 @@
   },
   {
     "id": "tuition-discount",
-    "term": "Tuition discount",
+    "term": "tuition discount",
     "uz": "Kontrakt çegirmasi",
     "definition": "Universitet kontrakt narxini kamaytirib berişi. Sababi va miqdori dastur şartlariga boğliq. Full tuition waiver öqiş haqidan töliq ozod qilişni anglatadi.",
     "aliases": [
@@ -253,7 +256,7 @@
   },
   {
     "id": "application-fee",
-    "term": "Application fee",
+    "term": "application fee",
     "uz": "Ariza tölovi",
     "definition": "Universitet arizangizni körib çiqişi uçun olinadigan tölov. Uni qaytarib oliş mumkinligini ariza yuborişdan oldin universitetning tölov şartlaridan tekşiring.",
     "aliases": [
@@ -262,7 +265,7 @@
   },
   {
     "id": "study-agreement",
-    "term": "Study agreement",
+    "term": "study agreement",
     "uz": "Öqiş şartnomasi",
     "definition": "Öqişga qabul qilinganingizdan keyin universitet bilan imzolaydigan şartnomangiz. Elçixona qabulni tasdiqlaş uçun uni söraşi mumkin.",
     "aliases": [
@@ -272,7 +275,7 @@
   },
   {
     "id": "matriculation",
-    "term": "Matriculation",
+    "term": "matriculation",
     "uz": "Talabalikka rasman qabul qiliniş",
     "definition": "Universitet ismingizni rasman talabalar röyxatiga kiritişi. Matriculation haqidagi xat talaba bölganingizni tasdiqlaydi.",
     "aliases": [
@@ -305,7 +308,7 @@
   },
   {
     "id": "motivation-letter",
-    "term": "Motivation letter",
+    "term": "motivation letter",
     "uz": "Motivatsion xat",
     "definition": "Nega aynan şu dasturni tanlaganingiz va nega unga mos ekaningizni tuşuntiradigan qisqa xat.",
     "aliases": [
@@ -340,7 +343,7 @@
   },
   {
     "id": "stipend",
-    "term": "Stipend",
+    "term": "stipend",
     "uz": "Stipendiya",
     "definition": "Yaşaş xarajatlaringiz uçun muntazam, odatda har oy beriladigan pul. Kontrakt çegirmasi esa öqiş narxini kamaytiradi.",
     "aliases": [
@@ -350,7 +353,7 @@
   },
   {
     "id": "dormitory",
-    "term": "Dormitory",
+    "term": "dormitory",
     "uz": "Yotoqxona",
     "definition": "Universitet yoki uning hamkorlari talabalar uçun ajratgan turar joy.",
     "aliases": [
@@ -361,7 +364,7 @@
   },
   {
     "id": "declaration-of-residence",
-    "term": "Declaration of residence",
+    "term": "declaration of residence",
     "uz": "Yaşaş joyini röyxatdan ötkaziş",
     "definition": "Yangi joyga köçgandan keyin manzilingizni davlat idoralarida röyxatdan ötkaziş. Özbekistondagi propiskaga öxşaydi.",
     "aliases": [
@@ -371,7 +374,7 @@
   },
   {
     "id": "state-fee",
-    "term": "State fee",
+    "term": "state fee",
     "uz": "Davlat boji",
     "definition": "Davlat xizmati uçun belgilangan tölov. Masalan, yaşaş ruxsatnomasi arizasini körib çiqiş uçun boj tölaysiz.",
     "aliases": [
@@ -480,19 +483,19 @@
   },
   {
     "id": "invitation-number",
-    "term": "Invitation number",
+    "term": "invitation number",
     "uz": "Taklifnoma raqami",
     "definition": "Viza uçun universitet rasmiylaştirgan taklifnomaning raqami. Uni sizga universitet yuboradi."
   },
   {
     "id": "izsaukums",
-    "term": "Izsaukums",
+    "term": "izsaukums",
     "uz": "Yaşaş ruxsatnomasi uçun taklifnoma",
     "definition": "Yaşaş ruxsatnomasiga ariza berişingiz uçun universitet rasmiylaştiradigan taklifnoma. Viza uçun taklifnoma latişça ielūgums deb ataladi."
   },
   {
     "id": "reference-number",
-    "term": "Reference number",
+    "term": "reference number",
     "uz": "Ariza raqami",
     "definition": "VFS bergan çekda yozilgan raqam. Arizangiz holatini tekşirganda şu raqamni kiritasiz."
   },
@@ -540,7 +543,7 @@
   {
     "id": "maya",
     "term": "MAYA",
-    "definition": "Universiti Malaya ariza qabul qiladigan portal. Xorijliklar bakalavriatga ariza beriş uçun International Channel bölimini tanlaydi."
+    "definition": "Universiti Malaya bakalavriat va magistraturaga arizalarni şu portal orqali qabul qiladi."
   },
   {
     "id": "mqf",
@@ -566,7 +569,7 @@
   },
   {
     "id": "intake",
-    "term": "Intake",
+    "term": "intake",
     "uz": "Qabul mavsumi",
     "definition": "Öqişni qaysi oy yoki semestrda boşlaşingizni bildiradi. Masalan, September intake deb yozilgan bölsa, darslar sentabrda boşlanadi."
   },
@@ -612,5 +615,17 @@
     "id": "pte-academic",
     "term": "PTE Academic",
     "definition": "Ingliz tilida öqiş, yoziş, tinglab tuşuniş va gapirişni tekşiradigan xalqaro imtihon."
+  },
+  {
+    "id": "international-channel",
+    "term": "International Channel",
+    "uz": "Xorijliklar uçun qabul bölimi",
+    "definition": "Universiti Malaya bakalavriatiga xorijlik talaba sifatida ariza beriş uçun MAYA portalida şu bölimni tanlaysiz."
+  },
+  {
+    "id": "wiza-krajowa-studia",
+    "term": "Wiza krajowa – studia",
+    "uz": "Öqiş uçun milliy D vizasi",
+    "definition": "Polşaga öqiş uçun viza olayotgan bölsangiz, e-Konsulat tizimida qabulga yozilişda şu bandni tanlaysiz."
   }
 ]
