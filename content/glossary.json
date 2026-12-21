@@ -66,8 +66,8 @@
   {
     "id": "transcript",
     "term": "Transcript",
-    "uz": "Diplomga ilova / baholar qaydnomasi",
-    "definition": "Öqigan barça fanlaringiz va baholaringiz yozilgan rasmiy röyxat. Özbekistonda bu odatda diplomga ilova böladi.",
+    "uz": "Baholar ilovasi",
+    "definition": "Öqigan fanlaringiz va ulardan olgan baholaringiz yozilgan rasmiy hujjat. Uni maktabingiz yoki universitetingiz beradi.",
     "aliases": [
       "transcripts",
       "transcript of records",
@@ -145,7 +145,6 @@
     "uz": "Taklifnoma",
     "definition": "Universitet sizni öqişga taklif qilayotgani haqida Latviya migratsiya idorasiga sörov yuboradi. Viza uçun taklifnoma latişça ielūgums, yaşaş ruxsatnomasi uçun esa izsaukums deb ataladi.",
     "aliases": [
-      "invitation number",
       "invitation"
     ]
   },
@@ -353,7 +352,7 @@
     "id": "dormitory",
     "term": "Dormitory",
     "uz": "Yotoqxona",
-    "definition": "Universitet yoki uning hamkorlari talabalar uçun ajratgan turar joy. Manzilni körsatiş kerak bölsa, yotoqxonadan berilgan qaysi hujjat qabul qilinişini tekşiring.",
+    "definition": "Universitet yoki uning hamkorlari talabalar uçun ajratgan turar joy.",
     "aliases": [
       "dormitories",
       "dorm",
@@ -428,7 +427,7 @@
   },
   {
     "id": "eval",
-    "term": "eVAL",
+    "term": "eVAL (Electronic Visa Approval Letter)",
     "uz": "Elektron viza tasdiq xati",
     "definition": "Malayziyaga öqişga borişdan oldin migratsiya idorasi beradigan elektron tasdiq xati. Kiriş vizasi va yetib borgaç olinadigan Student Pass alohida hujjatlar."
   },
@@ -461,5 +460,157 @@
     "term": "Personal Bond",
     "uz": "Kafolat puli",
     "definition": "Malayziyada universitet migratsiya idorasiga siz uçun kafolat beradi va buning uçun sizdan pul söraşi mumkin. Pulni qaytarib oliş şartlari migratsiya qoidalariga rioya qilganingizga boğliq."
+  },
+  {
+    "id": "cv",
+    "term": "CV (Curriculum Vitae)",
+    "uz": "Rezyume",
+    "definition": "Qayerda öqiganingiz, iş tajribangiz va könikmalaringiz haqida qisqa maʼlumot beradigan hujjat."
+  },
+  {
+    "id": "viaa",
+    "term": "VIAA",
+    "uz": "Latviyaning Taʼlimni rivojlantiriş davlat agentligi",
+    "definition": "Latviya davlat stipendiyalari tanlovini ötkazadi. Har yili qaysi davlatlar fuqarolari ariza bera olişini eʼlon qiladi."
+  },
+  {
+    "id": "lbtu",
+    "term": "LBTU",
+    "definition": "Latviyadagi universitet. Inglizça saytda uning nomi Latvia University of Life Sciences and Technologies deb yoziladi."
+  },
+  {
+    "id": "invitation-number",
+    "term": "Invitation number",
+    "uz": "Taklifnoma raqami",
+    "definition": "Viza uçun universitet rasmiylaştirgan taklifnomaning raqami. Uni sizga universitet yuboradi."
+  },
+  {
+    "id": "izsaukums",
+    "term": "Izsaukums",
+    "uz": "Yaşaş ruxsatnomasi uçun taklifnoma",
+    "definition": "Yaşaş ruxsatnomasiga ariza berişingiz uçun universitet rasmiylaştiradigan taklifnoma. Viza uçun taklifnoma latişça ielūgums deb ataladi."
+  },
+  {
+    "id": "reference-number",
+    "term": "Reference number",
+    "uz": "Ariza raqami",
+    "definition": "VFS bergan çekda yozilgan raqam. Arizangiz holatini tekşirganda şu raqamni kiritasiz."
+  },
+  {
+    "id": "e-talon",
+    "term": "e-talon",
+    "uz": "Elektron çipta kartasi",
+    "definition": "Rigada jamoat transporti çiptalarini şu kartaga yuklaysiz. Şaxsiy kartada ismingiz va suratingiz böladi."
+  },
+  {
+    "id": "riga-card",
+    "term": "Rīdzinieka karte",
+    "uz": "Riga aholisi uçun karta",
+    "definition": "Riga aholisi bu kartaga jamoat transporti çiptalarini yuklaşi mumkin."
+  },
+  {
+    "id": "esn-riga",
+    "term": "ESN Riga",
+    "definition": "Erasmus Student Network talabalar taşkilotining Rigadagi bölimi. Xorijlik talabalar uçun uçraşuvlar ötkazadi."
+  },
+  {
+    "id": "kurator-oswiaty",
+    "term": "Kurator Oświaty",
+    "uz": "Polşadagi hududiy taʼlim idorasi",
+    "definition": "Attestatingizni Polşada avval tan oldirgan bölsangiz, qarorni şu idora bergan bölişi mumkin."
+  },
+  {
+    "id": "upo",
+    "term": "UPO (Urzędowe Poświadczenie Odbioru)",
+    "uz": "Ariza qabul qilingani haqidagi tasdiq",
+    "definition": "MOS arizangizni qabul qilganini tasdiqlovçi elektron hujjat. Arizangiz böyiça qaror keyinroq çiqadi."
+  },
+  {
+    "id": "nfz",
+    "term": "NFZ (Narodowy Fundusz Zdrowia)",
+    "uz": "Polşaning Milliy soğliqni saqlaş jamğarmasi",
+    "definition": "Davlat suğurtasi orqali tibbiy xizmatlar haqini tölaydigan jamğarma."
+  },
+  {
+    "id": "paczkomat",
+    "term": "Paczkomat",
+    "uz": "Jönatmalar uçun avtomatik javon",
+    "definition": "InPost kuryeri buyurtmangizni şu yerda qoldiradi. Uni oliş uçun javon eşigini telefoningizdagi ilova orqali oçasiz."
+  },
+  {
+    "id": "maya",
+    "term": "MAYA",
+    "definition": "Universiti Malaya ariza qabul qiladigan portal. Xorijliklar bakalavriatga ariza beriş uçun International Channel bölimini tanlaydi."
+  },
+  {
+    "id": "mqf",
+    "term": "MQF (Malaysian Qualifications Framework)",
+    "uz": "Malayziya malakalar tizimi",
+    "definition": "Raqam taʼlim bosqiçini bildiradi. Masalan, 3 — sertifikat, 4 — diplom, 6 — bakalavriat."
+  },
+  {
+    "id": "coursework",
+    "term": "Coursework",
+    "definition": "Darslarda qatnaşasiz. Baholaringiz asosan topşiriqlar va imtihon natijalariga boğliq."
+  },
+  {
+    "id": "research",
+    "term": "Research",
+    "uz": "Tadqiqot dasturi",
+    "definition": "Öqişning asosiy qismini ilmiy rahbar bilan tadqiqot olib boriş va dissertatsiya yozişga ajratasiz."
+  },
+  {
+    "id": "mixed-mode",
+    "term": "Mixed Mode",
+    "definition": "Darslarda qatnaşasiz va ilmiy tadqiqot ham olib borasiz."
+  },
+  {
+    "id": "intake",
+    "term": "Intake",
+    "uz": "Qabul mavsumi",
+    "definition": "Öqişni qaysi oy yoki semestrda boşlaşingizni bildiradi. Masalan, September intake deb yozilgan bölsa, darslar sentabrda boşlanadi."
+  },
+  {
+    "id": "health-declaration",
+    "term": "Health Declaration Form",
+    "uz": "Soğliq haqidagi anketa",
+    "definition": "Ariza berayotganda soğliğingiz haqidagi savollarga özingiz javob beradigan şakl."
+  },
+  {
+    "id": "vdr",
+    "term": "VDR (Visa with Reference)",
+    "definition": "Malayziya migratsiya idorasi oldindan rozilik berganidan keyin beriladigan viza."
+  },
+  {
+    "id": "mdac",
+    "term": "MDAC (Malaysia Digital Arrival Card)",
+    "uz": "Elektron keliş kartasi",
+    "definition": "Malayziyaga yetib borişdan oldin safaringiz haqida maʼlumot kiritadigan elektron şakl."
+  },
+  {
+    "id": "mis",
+    "term": "MIS (Malaysia International Scholarship)",
+    "definition": "Malayziya hukumatining xorijliklar uçun magistratura va doktorantura stipendiyasi."
+  },
+  {
+    "id": "mtcp",
+    "term": "MTCP (Malaysian Technical Cooperation Programme)",
+    "definition": "Malayziyaning xalqaro hamkorlik dasturi. Rivojlanayotgan davlatlardan kelgan talabalarga magistraturada öqiş uçun stipendiya beradi."
+  },
+  {
+    "id": "cgpa",
+    "term": "CGPA (Cumulative Grade Point Average)",
+    "uz": "Umumiy örtaça ball",
+    "definition": "Birinçi semestrdan hozirgaça olgan baholaringiz va fan kreditlari asosida hisoblanadigan ball."
+  },
+  {
+    "id": "second-class-upper",
+    "term": "Second Class Upper",
+    "definition": "Ayrim universitetlarda bakalavriatni qanday natija bilan bitirganingizni körsatadigan toifa. Unga mos ball universitetning baholaş tizimiga boğliq."
+  },
+  {
+    "id": "pte-academic",
+    "term": "PTE Academic",
+    "definition": "Ingliz tilida öqiş, yoziş, tinglab tuşuniş va gapirişni tekşiradigan xalqaro imtihon."
   }
 ]
