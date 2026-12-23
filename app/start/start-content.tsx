@@ -13,7 +13,7 @@ type CountryStep = Partial<NextStep> & { topic: string };
 // New countries use the default heading and guide until a specific topic is available.
 const nextSteps: Record<string, NextStep & { countries: Partial<Record<string, CountryStep>> }> = {
   "universitetni-tanladim": {
-    heading: "Hujjatlaringizni tekşiring.",
+    heading: "Universitetga ariza uçun hujjatlarni tekşiring.",
     section: "documents", title: "Ariza uçun hujjatlar",
     countries: {
       latvia: { topic: "Universitetga topşiriş uçun hujjatlar" },
