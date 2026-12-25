@@ -1,4 +1,6 @@
-# Writing for Open Student
+# Writing for OpenStudent
+
+Always write the platform name as **OpenStudent**, with no space and a capital O and S.
 
 Assume the student has chosen their field of study and university. They may still need to apply. Start with checking admission requirements and deadlines, preparing documents, and submitting the application. Leave university searches and advice on choosing a major or university out of the guides.
 
@@ -10,7 +12,7 @@ When translating, read the whole passage, then explain it in your own Uzbek. Use
 
 Use these spellings in Uzbek copy, including headings, navigation, and form labels.
 
-| Previous spelling | Open Student spelling | Example |
+| Previous spelling | OpenStudent spelling | Example |
 | --- | --- | --- |
 | o' | ö | o'qish → öqiş |
 | g' | ğ | sug'urta → suğurta |

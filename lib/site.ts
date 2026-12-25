@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "Open Student",
+  name: "OpenStudent",
   tagline: "Xorijda öqişga özingiz ariza bering.",
   description:
     "Xorijda öqiş uçun qabul talablari, kerakli hujjatlar, viza va xarajatlar haqida özbekça qöllanmalar.",
@@ -36,6 +36,6 @@ export const footerNav = [
   { label: "Qayerdan boşlayman?", href: "/start" },
   { label: "Loyiha haqida", href: "/about" },
   contributeLink,
-  { label: "Maʼlumotlarni qanday tekşiramiz?", href: "/about#sources-and-methodology" },
   { label: "Boğlaniş", href: "/about#contact" },
+  { label: "Maʼlumotlarni qanday tekşiramiz?", href: "/about#sources-and-methodology" },
 ] as const;

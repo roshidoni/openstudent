@@ -1,4 +1,4 @@
-# Open Student fact check · 25 December 2026
+# OpenStudent fact check · 25 December 2026
 
 This review covers the local version of the site for an ordinary Uzbek passport holder applying from Uzbekistan, primarily for full-time study. The biggest decisions for applicants are **when to file, which documents to prepare and what to pay before travelling**. Corrections are in the Uzbek guides and checklists. The notes below give the supporting evidence, conflicting instructions and limits.
 

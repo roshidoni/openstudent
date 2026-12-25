@@ -1,4 +1,4 @@
-# Contributing to Open Student
+# Contributing to OpenStudent
 
 Thank you for helping make studying abroad more understandable. There are two
 ways to contribute: **content** (no coding needed) and **code**.
@@ -17,7 +17,7 @@ application code.
    scholarship organization. Do not cite consultancy websites as authority.
 2. **Label information types.** Use the three callout components:
    - `<Official>` — directly supported by an authoritative institution.
-   - `<Guidance>` — Open Student's plain-language explanation or advice.
+   - `<Guidance>` — OpenStudent's plain-language explanation or advice.
    - `<Experience>` — personal student experience. Never present it as an
      official requirement.
 3. **Explain unfamiliar words.** Wrap the first use of a document, visa, or

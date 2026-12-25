@@ -5,6 +5,7 @@ import Link from "next/link";
 import { flushSync } from "react-dom";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { FlagSpec } from "@/lib/content";
+import { siteConfig } from "@/lib/site";
 import { CountryFlag } from "@/components/country-flag";
 import { Wordmark } from "@/components/wordmark";
 import { cityName, DestinationPhoto, PhotoCredits } from "./destination-photo";
@@ -126,7 +127,7 @@ export function StartJourney({ title, stages, countries }: Props) {
     <section className={styles.story} data-chapter={chapter} aria-labelledby="story-title">
       <div className={styles.frame}>
         <header className={styles.rail}>
-          <Link href="/" aria-label="Open Student boş sahifasi"><Wordmark /></Link>
+          <Link href="/" aria-label={`${siteConfig.name} boş sahifasi`}><Wordmark /></Link>
           <Link className={styles.library} href="/countries" aria-label="Davlat qöllanmalari">Qöllanmalar <ArrowUpRightIcon aria-hidden="true" /></Link>
         </header>
 

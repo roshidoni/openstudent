@@ -1,4 +1,4 @@
-# Open Student content review
+# OpenStudent content review
 
 **Reviewed:** 1 December 2026  
 **Scope:** Published country guides for Latvia, Poland, and Malaysia, the scholarship directory entries, the shared editorial pages, and glossary definitions used by those guides.  

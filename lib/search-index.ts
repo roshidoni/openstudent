@@ -128,7 +128,7 @@ export function buildSearchIndex(): SearchDoc[] {
   }
 
   docs.push({
-    title: "Open Student qöllanmalariga hissa qöşiş",
+    title: `${siteConfig.name} qöllanmalariga hissa qöşiş`,
     description:
       "Qöllanmada xato topdingizmi? Bizga yozing yoki xorijda qanday öqişga kirganingizni aytib bering.",
     url: "/contribute",

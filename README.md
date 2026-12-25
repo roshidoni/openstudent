@@ -1,8 +1,8 @@
-# Open Student
+# OpenStudent
 
 > Study abroad. Understand the process. Do it yourself.
 
-Open Student is a free, student-first information platform that helps people
+OpenStudent is a free, student-first information platform that helps people
 study abroad independently through practical guides, scholarship information,
 and links to official resources.
 
@@ -23,7 +23,7 @@ personal experience.
 
 - Step-by-step country guides covering admissions, documents, visas, costs,
   scholarships, living arrangements, and frequently asked questions.
-- Clear labels that separate official requirements, Open Student guidance,
+- Clear labels that separate official requirements, OpenStudent guidance,
   and personal student experience.
 - Sources beside claims that can change, plus a visible last-reviewed date.
 - A scholarship directory grouped by country, each entry
@@ -124,7 +124,7 @@ explicit:
   Backed directly by an authoritative source. Link that source nearby.
 </Official>
 
-<Guidance>Open Student's plain-language explanation of the process.</Guidance>
+<Guidance>OpenStudent's plain-language explanation of the process.</Guidance>
 
 <Experience>
   Personal student experience, never presented as a requirement.
@@ -143,7 +143,7 @@ standards, and instructions for adding countries and scholarships.
 
 ## Project scope
 
-Open Student is intentionally an information product. Version 1 does not
+OpenStudent is intentionally an information product. Version 1 does not
 include authentication, accounts, forums, comments, dashboards, direct
 messaging, advertising, consultancy services, or recommendation systems.
 

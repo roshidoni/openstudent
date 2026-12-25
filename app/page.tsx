@@ -6,6 +6,7 @@ import { ArrowRightIcon, CaretDownIcon, GlobeHemisphereEastIcon, ListBulletsIcon
 import { CountryFlag } from "@/components/country-flag";
 import { CountryShortcuts } from "@/components/recent-country";
 import { getAllCountries, getCountrySections } from "@/lib/content";
+import { siteConfig } from "@/lib/site";
 import university from "@/public/images/home/university.jpg";
 import housing from "@/public/images/home/housing.jpg";
 import warsaw from "@/public/images/home/poland-warsaw.jpg";
@@ -79,7 +80,7 @@ export default function HomePage() {
         <div className="home-frame home-hero-layout">
           <div className="home-hero-note">
             <Link href="/about" className="home-text-link">
-              Open Student haqida
+              {siteConfig.name} haqida
             </Link>
           </div>
           <div className="home-hero-copy">
@@ -107,7 +108,7 @@ export default function HomePage() {
                 Qayerdan boşlayman?
               </Link>
               <Link href="/about" className="home-text-link home-mobile-about">
-                Open Student haqida
+                {siteConfig.name} haqida
               </Link>
             </div>
           </div>

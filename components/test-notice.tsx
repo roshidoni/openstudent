@@ -1,4 +1,5 @@
 import { Flask } from "@phosphor-icons/react/ssr";
+import { siteConfig } from "@/lib/site";
 
 export function TestNotice({ className }: { className?: string }) {
   return (
@@ -10,7 +11,7 @@ export function TestNotice({ className }: { className?: string }) {
       <Flask size={18} weight="regular" aria-hidden="true" className="mt-0.5 shrink-0" />
       <p>
         <span className="font-medium">Test content.</span> This page is made
-        up to preview how Open Student works with several countries. None of
+        up to preview how {siteConfig.name} works with several countries. None of
         it is real information.
       </p>
     </div>
