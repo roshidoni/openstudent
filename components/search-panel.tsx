@@ -1,5 +1,6 @@
 "use client";
 
+import { CalculatorIcon, ListChecksIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -39,6 +40,47 @@ const SUGGESTIONS = [
   { label: "Apostil", query: "apostil" },
   { label: "Yaşaş ruxsatnomasi", query: "ruxsatnoma" },
 ] as const;
+
+function GuideShortcuts({
+  index,
+  onNavigate,
+}: {
+  index: SearchDoc[];
+  onNavigate: (url: string) => void;
+}) {
+  const countries = new Map<string, { checklist?: string; costs?: string }>();
+  for (const doc of index) {
+    if (doc.type !== "Country guide") continue;
+    const links = countries.get(doc.group) ?? {};
+    if (doc.url.endsWith("/checklist")) links.checklist = doc.url;
+    if (doc.url.endsWith("/money")) links.costs = doc.url;
+    if (links.checklist || links.costs) countries.set(doc.group, links);
+  }
+  if (!countries.size) return null;
+
+  const linkStyle = "inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline";
+  return (
+    <ul className="mt-4 border-t border-line pt-2" aria-label="Tayyorgarlik röyxatlari va xarajatlar">
+      {[...countries].map(([country, { checklist, costs }]) => (
+        <li key={country} className="flex flex-wrap items-center gap-x-3 sm:gap-x-6">
+          <span className="mr-auto text-[15px] font-semibold">{country}</span>
+          {checklist && (
+            <Link href={checklist} prefetch={false} onNavigate={() => onNavigate(checklist)} className={linkStyle}>
+              <ListChecksIcon size={18} aria-hidden="true" className="max-[359px]:hidden" />
+              <span className="sr-only">{country} — </span>Röyxat
+            </Link>
+          )}
+          {costs && (
+            <Link href={costs} prefetch={false} onNavigate={() => onNavigate(costs)} className={linkStyle}>
+              <CalculatorIcon size={18} aria-hidden="true" className="max-[359px]:hidden" />
+              <span className="sr-only">{country} — </span>Xarajatlar
+            </Link>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function Highlighted({ text, tokens }: { text: string; tokens: string[] }) {
   return (
@@ -207,6 +249,7 @@ export function SearchPanel({
                 </li>
               ))}
             </ul>
+            <GuideShortcuts index={index} onNavigate={recordNavigation} />
           </div>
         ) : ranked.length === 0 ? (
           <div className="overflow-y-auto px-4 py-5 text-sm text-ink-2">

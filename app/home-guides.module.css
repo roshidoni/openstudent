@@ -1,0 +1,252 @@
+.guides {
+  --os-ink: #132846;
+  --os-ink-2: #3e5066;
+  --os-ink-3: #566578;
+  --os-accent: #1d50aa;
+  --os-line: #dfe4ea;
+  color: var(--os-ink);
+  width: min(100% - 2 * clamp(20px, 5.2vw, 72px), 75rem);
+  margin-inline: auto;
+  border-top: 1px solid var(--os-line);
+  padding-block: clamp(32px, 3.2vw, 48px) clamp(44px, 5vw, 72px);
+  scroll-margin-top: 16px;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.guides .heading h2 {
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -0.043em;
+  padding-top: 0.15em;
+}
+
+.heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--os-accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(18px, 2vw, 28px);
+}
+
+.card {
+  --inset: clamp(16px, 1.65vw, 24px);
+  border: 1px solid var(--os-line);
+  border-radius: 16px;
+  background: var(--os-canvas);
+}
+
+.cover {
+  display: block;
+  border-radius: 16px 16px 0 0;
+  color: var(--os-ink);
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2.26;
+  border-radius: 15px 15px 0 0;
+  overflow: hidden;
+  background: var(--os-accent-wash);
+  color: var(--os-accent);
+}
+
+.art picture,
+.art img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.art img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.title {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 18px var(--inset);
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+}
+
+.title svg,
+.sections svg:last-child {
+  margin-left: auto;
+  flex: none;
+}
+
+.title svg {
+  color: var(--os-accent);
+}
+
+.sections {
+  margin-inline: var(--inset);
+  border-top: 1px solid var(--os-line);
+  color: var(--os-ink-2);
+}
+
+.sections summary,
+.sections a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 48px;
+  padding-block: 10px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.sections summary::-webkit-details-marker {
+  display: none;
+}
+
+.sections[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+
+.sections ol {
+  margin-bottom: 12px;
+}
+
+.sections a {
+  min-height: 44px;
+  border-top: 1px solid var(--os-line);
+  color: var(--os-ink);
+}
+
+.sections a svg {
+  color: var(--os-ink-3);
+}
+
+.cover:is(:hover, :focus-visible) .title,
+.sections :is(summary, a):is(:hover, :focus-visible) {
+  color: var(--os-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art img,
+  .title svg,
+  .sections a svg {
+    transition: transform 320ms ease;
+  }
+
+  .cover:hover img {
+    transform: scale(1.035);
+  }
+
+  .cover:hover .title svg,
+  .sections a:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 760px) {
+  .heading {
+    gap: 6px;
+    margin-bottom: 1.1rem;
+  }
+
+  .guides .heading h2 {
+    font-size: clamp(1.5rem, 6.7vw, 2.25rem);
+  }
+
+  .heading a {
+    font-size: 0.9375rem;
+    gap: 6px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card {
+    --cover-width: 37%;
+    position: relative;
+    min-height: 112px;
+  }
+
+  .cover {
+    border-radius: 15px;
+  }
+
+  .art {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: var(--cover-width);
+    height: 110px;
+    aspect-ratio: auto;
+    border-radius: 15px 0 0 15px;
+  }
+
+  .art img {
+    object-position: 70% center;
+  }
+
+  .title {
+    margin-left: var(--cover-width);
+    min-height: 58px;
+    font-size: clamp(1.125rem, 5vw, 1.375rem);
+    gap: 8px;
+    padding-block: 16px;
+  }
+
+  .title svg {
+    width: 19px;
+  }
+
+  .sections {
+    margin: 0;
+    border: 0;
+  }
+
+  .sections summary {
+    margin-left: calc(var(--cover-width) + var(--inset));
+    margin-right: var(--inset);
+    min-height: 52px;
+    border-top: 1px solid var(--os-line);
+  }
+
+  .sections ol {
+    padding-inline: var(--inset);
+  }
+
+  .card:has(details[open]) .art {
+    border-bottom-left-radius: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .heading a { font-size: 0.875rem; }
+  .guides .heading h2 { font-size: max(1.5rem, 6.4vw); }
+}
+
+@media (max-width: 359px) {
+  .card {
+    --cover-width: 33%;
+    --inset: 12px;
+  }
+}

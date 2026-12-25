@@ -6,6 +6,7 @@ import {
 } from "./content";
 import { getHeadingSections } from "./headings";
 import type { SearchDoc } from "./search";
+import { siteConfig } from "./site";
 
 /** Rough conversion of MDX to plain text for search matching. */
 function mdxToPlainText(mdx: string): string {
@@ -134,7 +135,11 @@ export function buildSearchIndex(): SearchDoc[] {
     type: "Page",
     lang: "uz",
     group: "Sahifalar",
-    body: "Eskirgan maʼlumotni bildiriş. Qöllanmani yaxşilaş. Tajribangizni aytib bering. Taklif yoki xabar yuboriş. GitHub. Elektron poçta.",
+    body: [
+      "Eskirgan maʼlumotni bildiriş. Qöllanmani yaxşilaş. Tajribangizni aytib bering. Taklif yoki xabar yuboriş.",
+      siteConfig.repositoryUrl && "GitHub.",
+      siteConfig.contactEmail && "Elektron poçta.",
+    ].filter(Boolean).join(" "),
   });
 
   return docs;

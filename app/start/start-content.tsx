@@ -8,7 +8,7 @@ type NextStep = {
   title: string;
 };
 
-type CountryStep = Partial<NextStep> & { topic: string };
+type CountryStep = Partial<NextStep> & { topic?: string };
 
 // New countries use the default heading and guide until a specific topic is available.
 const nextSteps: Record<string, NextStep & { countries: Partial<Record<string, CountryStep>> }> = {
@@ -33,7 +33,7 @@ const nextSteps: Record<string, NextStep & { countries: Partial<Record<string, C
         topic: "Arizani yuborgaç", title: "Arizani yuborgandan söng",
       },
       poland: {
-        heading: "Imtihon sanasini tekşiring.",
+        heading: "Imtihon kerakligini va natijalar qaçon çiqişini tekşiring.",
         topic: "Arizani yuborgaç", title: "Imtihon va qabul natijalari",
       },
     },
@@ -43,7 +43,8 @@ const nextSteps: Record<string, NextStep & { countries: Partial<Record<string, C
     section: "visa", title: "Viza qöllanmasi",
     countries: {
       latvia: {
-        topic: "Toşkentdan qaysi tartibda topşiriladi?", title: "Toşkentdan ariza topşiriş",
+        heading: "Avval vizaga yoki yaşaş ruxsatnomasiga ariza berişingizni aniqlang.",
+        title: "Toşkentdan ariza topşiriş",
       },
       malaysia: {
         topic: "Qabul xatidan safargaça", title: "Vizaga ariza beriş",
@@ -63,7 +64,7 @@ const nextSteps: Record<string, NextStep & { countries: Partial<Record<string, C
         topic: "Kundalik hayot uçun ilovalar", title: "Latviyada transport va çiptalar",
       },
       malaysia: {
-        heading: "Kutib olişni kelişing.",
+        heading: "Aeroportdan qanday ketişingizni rejalaştiring.",
         topic: "Aeroportdan universitetga", title: "Aeroportdan kampusga boriş",
       },
       poland: {

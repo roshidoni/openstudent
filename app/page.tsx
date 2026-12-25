@@ -1,8 +1,8 @@
-import { Fragment } from "react";
+import { Newsreader } from "next/font/google";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight } from "@phosphor-icons/react/ssr";
+import { ArrowRightIcon, CaretDownIcon, GlobeHemisphereEastIcon, ListBulletsIcon } from "@phosphor-icons/react/ssr";
 import { CountryFlag } from "@/components/country-flag";
 import { CountryShortcuts } from "@/components/recent-country";
 import { getAllCountries, getCountrySections } from "@/lib/content";
@@ -10,14 +10,21 @@ import university from "@/public/images/home/university.jpg";
 import housing from "@/public/images/home/housing.jpg";
 import warsaw from "@/public/images/home/poland-warsaw.jpg";
 import malaysia from "@/public/images/home/malaysia-entrance.jpg";
-import riga from "@/public/images/home/riga.jpg";
-import krakow from "@/public/images/home/poland-krakow.jpg";
+import latviaSmall from "@/public/images/guide/latvia-small.webp";
+import latviaLarge from "@/public/images/guide/latvia.webp";
+import malaysiaSmall from "@/public/images/guide/malaysia-small.webp";
+import malaysiaLarge from "@/public/images/guide/malaysia.webp";
+import polandSmall from "@/public/images/guide/poland-small.webp";
+import polandLarge from "@/public/images/guide/poland.webp";
+import styles from "./home-guides.module.css";
 import "./home.css";
 
-const guidePhotos: Record<string, { image: StaticImageData; caption: string } | undefined> = {
-  latvia: { image: riga, caption: "Riga, Latviya" },
-  malaysia: { image: malaysia, caption: "Universiti Malaya, Cyberjaya" },
-  poland: { image: krakow, caption: "Yagellon universiteti, Krakov" },
+const newsreader = Newsreader({ subsets: ["latin", "latin-ext"], display: "swap" });
+
+const illustrations: Partial<Record<string, { small: StaticImageData; large: StaticImageData }>> = {
+  latvia: { small: latviaSmall, large: latviaLarge },
+  malaysia: { small: malaysiaSmall, large: malaysiaLarge },
+  poland: { small: polandSmall, large: polandLarge },
 };
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -107,63 +114,64 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section
-        id="countries"
-        className="home-guide"
-        aria-labelledby="home-guides"
-      >
-        <div className="home-frame home-guide-layout">
-          <h2 id="home-guides" className="home-guide-title home-reveal">
-            Qaysi davlatda öqimoqçisiz?
-          </h2>
-          <fieldset className="home-country-index">
-            <legend className="sr-only">Davlatni tanlang</legend>
-            <div className="home-country-picker">
-              {countries.map(({ slug, frontmatter, sections }, index) => {
-                const photo = guidePhotos[slug];
-                return (
-                  <Fragment key={slug}>
-                    <label className="home-country-label">
-                      <input
-                        type="radio"
-                        name="home-country"
-                        defaultChecked={index === 0}
-                        aria-controls={`guide-panel-${slug}`}
-                      />
-                      <CountryFlag flag={frontmatter.flag} name={frontmatter.name} size={23} />
-                      {frontmatter.name}
-                    </label>
-                    <article className="home-country-panel" id={`guide-panel-${slug}`} aria-labelledby={`guide-title-${slug}`}>
-                      {photo && (
-                        <figure className="home-guide-photo">
-                          <Image src={photo.image} alt="" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 43vw, 530px" />
-                          <figcaption>{photo.caption}</figcaption>
-                        </figure>
-                      )}
-                      <div className="home-guide-contents">
-                        <h3 id={`guide-title-${slug}`}>{frontmatter.name} qöllanmasi</h3>
-                        <nav aria-label={`${frontmatter.name} qöllanmasi bölimlari`}>
-                          {sections.map(({ slug: sectionSlug, frontmatter: section }) => (
-                            <Link key={sectionSlug} href={`/countries/${slug}/${sectionSlug}`}>
-                              {section.navLabel}
-                            </Link>
-                          ))}
-                        </nav>
-                        <Link className="home-guide-open" href={`/countries/${slug}`} aria-label={`${frontmatter.name} qöllanmasini öqiş`}>
-                          Qöllanmani öqiş <ArrowRight size={20} aria-hidden="true" />
-                        </Link>
-                      </div>
-                    </article>
-                  </Fragment>
-                );
-              })}
-            </div>
-          </fieldset>
-          <p className="home-country-note">
-            Boşqa davlatda öqiş haqida maʼlumot qöşmoqçimisiz?{" "}
-            <Link href="/contribute" className="home-text-link">Hissa qöşing.</Link>
-          </p>
+      <section className={styles.guides} id="countries" aria-labelledby="home-guides">
+        <div className={styles.heading}>
+          <h2 className={newsreader.className} id="home-guides">Davlat qöllanmalari</h2>
+          <Link href="/countries">
+            Barça bölimlar <ArrowRightIcon size={18} aria-hidden="true" />
+          </Link>
         </div>
+        <ul className={styles.grid}>
+          {countries.map(({ slug, frontmatter: { name, flag }, sections }) => {
+            const image = illustrations[slug];
+            return (
+              <li key={slug} id={`country-${slug}`} className={styles.card}>
+                <Link href={`/countries/${slug}`} className={styles.cover}>
+                  <span className={styles.art}>
+                    {image ? (
+                      <picture>
+                        <source
+                          type="image/webp"
+                          srcSet={`${image.small.src} ${image.small.width}w, ${image.large.src} ${image.large.width}w`}
+                          sizes="(max-width: 760px) 35vw, (max-width: 1350px) 29vw, 385px"
+                        />
+                        <Image src={image.small} alt="" unoptimized />
+                      </picture>
+                    ) : (
+                      <GlobeHemisphereEastIcon aria-hidden="true" size={80} weight="duotone" />
+                    )}
+                  </span>
+                  <span className={styles.title}>
+                    <CountryFlag flag={flag} name={name} size={26} />
+                    {name}
+                    <ArrowRightIcon aria-hidden="true" size={23} />
+                  </span>
+                </Link>
+                {sections.length > 0 && (
+                  <details className={styles.sections}>
+                    <summary>
+                      <ListBulletsIcon aria-hidden="true" size={19} />
+                      <span className="sr-only">{name} qöllanmasi, </span>
+                      {sections.length} ta bölim
+                      <CaretDownIcon aria-hidden="true" size={16} />
+                    </summary>
+                    <ol>
+                      {sections.map((section) => (
+                        <li key={section.slug}>
+                          <Link href={`/countries/${slug}/${section.slug}`} prefetch={false}>
+                            <span className="sr-only">{name} — </span>
+                            {section.frontmatter.navLabel}
+                            <ArrowRightIcon size={16} aria-hidden="true" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </section>
     </div>
   );
