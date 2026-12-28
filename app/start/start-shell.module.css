@@ -1,0 +1,14 @@
+.page {
+  --ink: #1b312e;
+  --paper: #fcfaf4;
+  --muted: #52635c;
+  --rule: #c9cfc5;
+  --margin: clamp(18px, 5vw, 82px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+}
+.page :focus-visible { outline: 3px solid #2775bb; outline-offset: 3px; }
+.page :is(h1,h2) { margin: 0; text-wrap: balance; }

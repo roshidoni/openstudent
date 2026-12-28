@@ -1,0 +1,940 @@
+Open Student — Uzbek copy recheck
+29 November 2026
+
+Each pair shows the wording in the workspace before this recheck and the wording now.
+The budget export uses EUR and 12 months to illustrate the variable fields.
+
+SITE AND FORMS
+==============
+
+Boş sahifa    /
+
+Before   Davlat idorasi, elçixona yoki universitet eʼlon qilgan talab. Havola sizni talab eʼlon qilingan
+         sahifaga olib boradi.
+→ After  Talab yonida uni eʼlon qilgan idora, elçixona yoki universitetning rasmiy sahifasiga havola bor.
+
+Before   Bizning izohimiz
+→ After  Maslahat
+
+Before   Hujjatni qanday tayyorlaş yoki qabul bölimidan nimani söraş haqida maslahat beramiz.
+→ After  Hujjatlarni qanday tayyorlaş va qabul bölimidan nimalarni söraş mumkinligini misollar bilan
+         tuşuntiramiz.
+
+Before   Talaba qayerga topşirgani va özi nimalarga duç kelganini aytib beradi. Sizning tajribangiz farq
+         qilişi mumkin.
+→ After  Talaba qayerga topşirgani, qayerda qiynalgani va unga nima yordam berganini aytib beradi.
+
+Before   Bizning izohimiz.
+→ After  Maslahat.
+
+Hissa qöşiş    /contribute
+
+Before   Qöllanmada biror joyi tuşunarsizmi yoki siz topşirganingizda tartib boşqaça bölganmi? Quyidagi
+         forma orqali bizga yozing.
+→ After  Qöllanmaning biror joyi tuşunarsizmi? Siz ariza topşirganingizda tartib boşqaça bölganmi? Quyidagi
+         forma orqali bizga yozing.
+
+Before   Qaysi sahifada nima özgarganini yozing. Imkon bölsa, yangi talab eʼlon qilingan rasmiy sahifaga
+         havola qöşing. Qöllanmaning özidan yozsangiz, sahifa nomi xabarda tayyor turadi.
+→ After  Qaysi sahifada nima özgarganini yozing. Imkon bölsa, yangi talab eʼlon qilingan rasmiy sahifaga
+         havola qöşing. Qöllanmaning özidan yozsangiz, sahifa nomi xabarga avtomatik qöşiladi.
+
+Before   Qaysi jumlani tuşuniş qiyin? Uni bizga yuboring. Xohlasangiz, özingiz qanday yozişingizni ham
+         ayting. Yangi talab yoki tölov haqida yozsangiz, rasmiy manbaga havola qöşing.
+→ After  Tuşunarsiz jumlani bizga yuboring. Xohlasangiz, örniga öz variantingizni ham taklif qiling. Yangi
+         talab yoki tölov haqida yozsangiz, rasmiy manbaga havola qöşing.
+
+Before   Qöllanmada rasmiy talablar va izohlarimiz alohida belgilangan. Siz yuborgan hikoyaga “Talaba
+         tajribasi” deb yozamiz.
+→ After  Qöllanmada rasmiy talablar va maslahatlar alohida belgilangan. Siz yuborgan hikoyaga “Talaba
+         tajribasi” deb yozamiz.
+
+Davlatlar    /countries
+
+Before   Qayerda öqimoqçisiz? Davlatni tanlasangiz, öşa yerdagi qabul tartibi, xarajatlar, viza va kerakli
+         hujjatlar haqida qöllanma oçiladi.
+→ After  Qayerda öqimoqçisiz? Qiziqqan davlatingizni tanlab, qabul talablari, xarajatlar va talaba vizasi
+         haqida öqing.
+
+Xarajatlar jadvali    /start/toolkit
+
+Before   0 dan 1 000 000 000 gaça summa kiriting. Mingliklarni boş joy bilan ajrating. Kasr qismida köpi
+         bilan ikki raqam yozing.
+→ After  0 dan 1 000 000 000 gaça summa kiriting. Mingliklarni böş joy bilan ajratiş mumkin. Kasr qismida
+         köpi bilan ikki raqam yozing.
+
+Before   Valyuta: EUR. Oy soni: 12.
+→ After  Valyuta: EUR. Oylar soni: 12.
+
+Before   Hisob-kitobdan nusxa olindi. Uni qaydlaringizga qöşib qöyişingiz mumkin.
+→ After  Natija nusxalandi.
+
+Before   Nusxa olib bölmadi. Natijani belgilang va undan nusxa oling.
+→ After  Nusxalab bölmadi. Natijani belgilab, özingiz nusxalang.
+
+Before   Neça oy uçun hisoblaymiz?
+→ After  Oylar soni
+
+Before   Oy sonini kiriting
+→ After  Oylar sonini kiriting
+
+Before   Oy sonini tuzating
+→ After  Oylar sonini tuzating
+
+Before   Hisobni nusxalaş
+→ After  Natijani nusxalaş
+
+Qöllanmalardagi belgilar    Maslahat
+
+Before   Bizning izohimiz.
+→ After  Maslahat.
+
+Before   Bizning izohimiz
+→ After  Maslahat
+
+Xabar yuboriş formasi    Xabar yuboriş
+
+Before   Xabaringiz yetib borganini tasdiqlay olmadik. Matningiz hali şu yerda. Birozdan keyin yana urinib
+         köring.
+→ After  Xabaringiz yetib borganini tekşira olmadik. Yozganlaringiz formada turibdi. Birozdan keyin qayta
+         yuborib köring.
+
+GETTING STARTED AND RESOURCES
+=============================
+
+Open Student haqida    /about
+
+Before   Talabni qaysi davlat idorasi, elçixona yoki universitet belgilagan bölsa, öşa manbaga havola
+         beramiz.
+→ After  Har bir talab yonida uni eʼlon qilgan idora, elçixona yoki universitetning rasmiy sahifasiga havola
+         beramiz.
+
+Before   Talaba öz tajribasini aytib beradi. Siz qança pul sarflaşingiz va javobni qança kutişingiz ariza
+         topşirgan yilingiz va şaroitingizga boğliq.
+→ After  Talaba öz boşidan ötganlarini aytib beradi. Siz boşqa yili yoki boşqa dasturga topşirsangiz,
+         xarajatlar va kutiş muddati farq qilişi mumkin.
+
+Rasmiy manbalar    /resources
+
+Before   - Latviya TIV saytida Embassy of Latvia to Uzbekistan bölimini oçing. Yaşaş ruxsatnomasi uçun
+         qabulga yozilmoqçi bölsangiz yoki talaba vizasiga qaysi hujjatlar kerakligini bilmoqçi bölsangiz,
+         Toşkentdagi konsullikka yozing.
+→ After  - Latviya TIV saytida Embassy of Latvia to Uzbekistan bölimini oçing. Ruxsatnoma uçun qabulga
+         yozilmoqçi bölsangiz yoki talaba vizasi hujjatlari haqida savolingiz bölsa, Toşkentdagi konsullikka
+         yozing.
+
+Qayerdan boşlaysiz?    /start
+
+Before   Sizni qiziqtirgan davlatlar qöllanmalarini öqing. Har biridan bittadan dastur tanlang. Öqiş qaysi
+         tilda bölişini va birinçi tölov miqdorini yozib oling. Keyin har bir dastur uçun kontrakt va yaşaş
+         xarajatlarini alohida hisoblang.
+→ After  Sizni qiziqtirgan davlatlar haqidagi qöllanmalarni öqing. Soliştiriş uçun har bir davlatdan
+         bittadan dastur tanlang. Öqiş qaysi tilda bölişini va birinçi tölov miqdorini yozib oling. Keyin
+         har bir dastur uçun kontrakt va yaşaş xarajatlarini alohida hisoblang.
+
+Before   Taklif xatidagi şartlarni öqing. Birinçi tölovni qaçongaça tölaş kerak? Qaysi hollarda pulingizni
+         qaytarib olişingiz mumkin? Pul yuborişdan oldin hisob-fakturani tekşiring. Keyin Latviya, Polşa
+         yoki Malayziya vizasi uçun hujjatlarni qayerga topşirişni aniqlang.
+→ After  Taklif xatidan birinçi tölov muddatini va qaysi hollarda pulingizni qaytarib olişingiz mumkinligini
+         tekşiring. Pul yuborişdan oldin hisob-fakturani tekşiring. Keyin Latviya, Polşa yoki Malayziya
+         vizasi uçun hujjatlarni qayerga topşirişni aniqlang.
+
+Ariza namunalari va xarajatlar jadvali    /start/toolkit
+
+Before   Birinçi tölovni qaçon va qança tölayman?
+→ After  Yetib borgunimça qança tölaşim kerak? Viza berilmasa, pulim qaytariladimi?
+
+Before   CV da işingizni körsatiş
+→ After  Tajribangizni CVda qanday yozasiz?
+
+Before   Misol. “School science club, 2025. I recorded weekly water measurements in a spreadsheet and
+         presented the results to 12 classmates.” Öquvçi har hafta natijalarni jadvalga yozganini va ularni
+         sinfdoşlariga körsatganini aytgan. Siz ham özingiz qilgan işdan misol keltiring. Qayerda va qaçon
+         öqiganingizni, qaysi tillarni qay darajada bilişingizni va yönalişingizga mos loyihalarda qaçon
+         qatnaşganingizni yozing.
+→ After  Misol. “School science club, 2025. I recorded weekly water measurements in a spreadsheet and
+         presented the results to 12 classmates.” Öquvçi tögarakda aynan nima qilganini yozgan. Siz ham
+         tanlagan yönalişingizga mos loyihadan bir misol keltiring. CVda qayerda va qaçon öqiganingizni,
+         qaysi tillarni qay darajada bilişingizni ham körsating.
+
+Before   Bu misolda talaba uçta savolga javob bergan. U nima qildi? Qayerda qiynaldi? Dasturdagi qaysi fan
+         unga yordam beradi? Özingiz yozganda fan nomini universitet katalogidan tekşiring.
+→ After  Öquvçi haftalik ölçov natijalari nega özgarganini tuşuntirişga qiynalgan. Xatida nega statistika
+         öqimoqçi ekanini şu misol bilan körsatgan. Siz ham öz tajribangizdan misol keltiring va tanlagan
+         faningiz nomini universitet katalogidan tekşiring.
+
+Before   - Skan nusxasini kattalaştirib köring. Hamma betlar va muhrlar aniq körinyaptimi?
+→ After  - Har bir bet töliq tuşganini tekşiring. Faylni kattalaştirganda yozuv va muhrlar aniq körinsin.
+
+Before   - Asl hujjat va tarjimasini portalda körsatilgan tartibda yuklang. Fayl turi va hajmini ham
+         tekşiring.
+→ After  - Asl hujjatning elektron nusxasini va tarjimasini portalda körsatilgan tartibda yuklang. Fayl turi
+         va hajmini ham tekşiring.
+
+Before   Jönaşdan oldin. Pasport, qabul xati, suğurta polisi va turar joy manzilini qöl yukingizga soling.
+         Hujjat nusxalarini internetsiz ham oça olişingizni tekşiring. Keç yetib borsangiz, yotoqxona
+         kalitini kimdan olişingizni oldindan sörang.
+→ After  Jönaşdan oldin. Pasport, qabul xati va suğurta polisini qöl yukingizga soling. Turar joy manzili va
+         hujjat nusxalarini telefoningizga saqlang. Ular internetsiz ham oçilsin. Keç yetib borsangiz,
+         yotoqxona kalitini kimdan olişingizni oldindan sörang.
+
+Before   Yetib borgaç. Xonaga kirganingizda uning holatini qayd qilib qöying. Universitetda röyxatdan öting,
+         dars jadvalini oling va birinçi haftadagi uçraşuvlar vaqtini yozib qöying. Latviya yoki Polşa
+         qöllanmasidan yaşaş ruxsatnomasi uçun keyin nima qiliş va qaçongaça ulguriş kerakligini tekşiring.
+→ After  Yetib borgaç. Köçib kirgan kuni xonani suratga oling. Universitetda röyxatdan öting, dars jadvalini
+         oling va birinçi haftadagi uçraşuvlar vaqtini yozib qöying. Latviya yoki Polşa qöllanmasidan yaşaş
+         ruxsatnomasini qanday rasmiylaştirişni bilib oling. Oxirgi muddatni yozib qöying.
+
+LATVIYA
+=======
+
+Latviyada öqiş: mustaqil topşiriş uçun töliq qöllanma    /countries/latvia
+
+Before   5. Qayerga ariza topşirişni aniqlang. Viza va yaşaş ruxsatnomasi bölimida Toşkentda qayerga
+         murojaat qiliş va Latviyaga yetib borgaç nima qiliş kerakligi yozilgan.
+→ After  5. Viza va ruxsatnomaga ariza bering. Viza va yaşaş ruxsatnomasi bölimidan qaysi hujjatlarni
+         Toşkentda topşiriş va Latviyaga yetib borgaç nima qiliş kerakligini bilib olasiz.
+
+Qabul    /countries/latvia/admissions
+
+  title
+Before   Qabul: Latviya universitetiga qanday topşiriladi
+→ After  Latviya universitetiga qanday ariza topşirasiz?
+
+Before   Ariza uçun pul tölaşdan oldin dastur sahifasini oçing. Diplomingiz talablarga mosmi? Qaysi ingliz
+         tili sertifikatlari qabul qilinadi? Özbekistondan arizani qaçongaça topşira olasiz?
+         Qaytarilmaydigan ariza tölovi qança?
+→ After  Ariza haqini tölaşdan oldin tanlagan dasturingiz sahifasidan quyidagilarni tekşiring.
+         - Attestatingiz yoki diplomingiz qabul talablariga mosmi?
+         - Ingliz tilini bilişingizni qanday tasdiqlaysiz?
+         - Özbekistondan ariza topşirişning oxirgi kuni qaçon?
+         - Arizani körib çiqiş qança turadi? Bu pul qaytarilmaydi.
+
+Before   IELTSga yozilişdan oldin tanlagan dasturingiz qaysi til hujjatlarini qabul qilişini tekşiring.
+         Universitetning öz testi bölsa, qabul bölimiga yozing. Bu test siz topşirayotgan dasturga ötadimi?
+         Narxi qança, qanday ötadi va uni qaçongaça topşiriş kerak?
+→ After  IELTSga yozilişdan oldin tanlagan dasturingiz qaysi til hujjatlarini qabul qilişini tekşiring.
+         Universitetning öz til testi bölsa, qabul bölimiga “Tanlagan dasturim uçun şu test natijasini qabul
+         qilasizmi?” deb yozing. Test narxini, qanday ötişini va qaçongaça topşiriş kerakligini ham bilib
+         oling.
+
+Before   Sentabrda öqişni boşlamoqçi bölsangiz, avval qabul hujjatlarini oliş, apostil qöydiriş va VFSda
+         navbat kutişga vaqt ajrating. Hujjatlar töliq yetib borgaç, PMLP ularni 30 kungaça körib çiqadi.
+         Universitetga mart–aprelda ariza topşirsangiz, keyingi işlarga köproq vaqt qoladi. Aniq muddatni
+         dastur sahifasidan tekşiring.
+→ After  Sentabrda öqişni boşlamoqçi bölsangiz, avval qabul hujjatlarini oliş, apostil qöydiriş va VFSda
+         navbat kutişga vaqt ajrating. Hujjatlar töliq yetib borgaç, PMLP ularni 30 kungaça körib çiqadi.
+         Universitetga arizani mart yoki apreldan keçiktirmay topşirişga harakat qiling. Aniq muddatni
+         dastur sahifasidan tekşiring.
+
+Before   3. Arizani körib çiqiş uçun haq tölaysiz (application fee). Bu pul qaytarilmaydi. RSUda bu 100 €,
+         RTUda 150 €, Latviya universitetida 170 €. TSI Yevropa Ittifoqidan taşqaridagi kunduzgi taʼlimga
+         topşiruvçilardan 300 € söraydi. LBTUda tölov 230 €, davlatingiz universitetning qöşimça tekşiruv
+         röyxatida bölsa, 300 €.
+→ After  3. Arizani körib çiqiş uçun haq tölaysiz (application fee). Bu pul qaytarilmaydi. RSUda bu 100 €,
+         RTUda 150 €, Latviya universitetida 170 €. TSIda kunduzgi taʼlimga topşirayotgan Yevropa
+         Ittifoqidan taşqaridagi abituriyentlar uçun bu tölov 300 €. LBTUda tölov 230 €, davlatingiz
+         universitetning qöşimça tekşiruv röyxatida bölsa, 300 €.
+
+Before   5. Ayrim dasturlarda diplomni tekşiriş boşlangaç yoki tekşiruv tugagaç, onlayn suhbat yoki kiriş
+         imtihoni ötadi.
+→ After  5. Ayrim dasturlarda sizni onlayn suhbatga yoki kiriş imtihoniga çaqirişadi. Bu diplomingiz
+         tekşirilayotgan paytda yoki tekşiruvdan keyin bölişi mumkin.
+
+Before   6. AIC va dastur rahbari hujjatlaringizni maʼqullasa, universitet sizga qabul xatini yuboradi.
+         Keyin öqiş şartnomasini imzolaysiz. Viza taklifnomasi uçun şu şartnoma kerak. Şartli va yakuniy
+         qabul xatlari alohida kelişini kutiş şart emas.
+→ After  6. Universitet arizangizni AIC xulosasi va dastur talablari asosida körib çiqadi. Öqişga qabul
+         qilinsangiz, sizga qabul xati yuboradi. Keyin öqiş şartnomasini imzolaysiz. Viza taklifnomasi uçun
+         şu şartnoma kerak. Şartli va yakuniy qabul xatlari alohida kelişini kutiş şart emas.
+
+Tayyorgarlik röyxati    /countries/latvia/checklist
+
+Before   Qilgan işlaringizni belgilab boring. Aniq muddatlarni tanlagan dasturingiz, stipendiya va elçixona
+         saytlaridan yozib oling.
+→ After  Qilgan işlaringizni belgilab boring. Muddatlarni dastur sahifasidan, stipendiya eʼlonidan va
+         elçixona saytidan tekşiring.
+
+Before   Universitet arizasidan oldin
+→ After  Universitetga ariza topşiriş
+
+Before   - Diplom yoki attestat, ilova va til hujjatini dastur röyxatiga soliştirdim. Söralgan tarjimalarni
+         tayyorladim.
+→ After  - Attestatim yoki diplomimni, baholar ilovasini va til bilişimni tasdiqlovçi hujjatni tayyorladim.
+         Dastur talab qilgan tarjimalarni ham qöşdim.
+
+Before   - Qabul portalida arizani yubordim. Ariza raqami, tasdiq xati va kerak bölsa tölov kvitansiyasi
+         özimda.
+→ After  - Universitetga ariza yubordim. Ariza raqami va tasdiq xatini saqladim. Ariza pulli bölsa,
+         kvitansiyani ham saqladim.
+
+Before   - Viza bölimidagi elçixona havolasidan öz holatimga mos röyxatni oldim. Uçraşuv sanasi, bank
+         hujjati, suğurta va turar joy tasdiği tayyor.
+→ After  - Viza bölimi orqali elçixona saytini oçib, kerakli hujjatlar röyxatini tekşirdim. Qabulga
+         yozildim. Bank hujjati, suğurta polisi va qayerda yaşaşimni tasdiqlovçi hujjatni tayyorladim.
+
+Hujjatlar    /countries/latvia/documents
+
+Before   - Ariza tölovi tölanganini tasdiqlovçi çek yoki kvitansiya.
+→ After  - Ariza haqini tölaganingizni tasdiqlovçi çek yoki kvitansiya.
+
+Before   Sudlanmaganlik haqidagi maʼlumotnomaga qayerda apostil qöydiriş uni qaysi idora berganiga boğliq.
+         Köpinça bu bilan Boş prokuratura yoki Taşqi işlar vazirligi şuğullanadi. Pul tölaşdan oldin qayerga
+         murojaat qilişni maʼlumotnoma bergan idoradan sörang.
+→ After  Sudlanmaganlik haqidagi maʼlumotnomaga köpinça Boş prokuratura yoki Taşqi işlar vazirligi apostil
+         qöyadi. Pul tölaşdan oldin maʼlumotnomani bergan idoradan unga qayerda apostil qöydirişni sörang.
+
+Before   Odatda hujjatlaringizni AICga universitetning özi yuboradi. Universitet Davlat taʼlim axborot
+         tizimidan foydalanadi va AIC xulosasini arizangizga qöşadi. AIC odatda bir oy içida javob berişga
+         harakat qiladi. Qöşimça maʼlumot kerak bölsa, tekşiruv 4 oygaça çözilişi mumkin. Hujjatlarni
+         ertaroq topşiring. Diplomni tan oldiriş 54,60 € turadi. Bu pul ariza töloviga kiradimi yoki alohida
+         tölanadimi, universitetingizdan sörang.
+→ After  Odatda hujjatlaringizni AICga universitetning özi yuboradi. Universitet Davlat taʼlim axborot
+         tizimidan foydalanadi va AIC xulosasini arizangizga qöşadi. AIC xulosani odatda bir oy içida
+         berişni möljallaydi. Qöşimça maʼlumot kerak bölsa, tekşiruv 4 oygaça çözilişi mumkin. Hujjatlarni
+         ertaroq topşiring. Diplomni tan oldiriş 54,60 € turadi. Bu pul ariza töloviga kiradimi yoki alohida
+         tölanadimi, universitetingizdan sörang.
+
+Savol-javoblar    /countries/latvia/faq
+
+Before   Arizani universitet körsatgan portalda özingiz topşirişingiz mumkin. Dastur talablarini öqing,
+         hujjatlarni tayyorlang. Tuşunarsiz joyi bölsa, qabul bölimidan sörang. Özingiz topşirganingizda ham
+         ariza, hujjatlar va viza uçun tölovlar bor. Har birining narxini alohida tekşiring.
+→ After  Arizani universitet körsatgan portalda özingiz topşirişingiz mumkin. Dastur talablarini öqing,
+         hujjatlarni tayyorlang. Tuşunarsiz joyi bölsa, qabul bölimidan sörang. Ariza haqi, hujjat tayyorlaş
+         xarajatlari va viza bojini alohida hisoblang. Bu xarajatlar özingiz topşirganingizda ham bor.
+
+Before   Ha. Latviyaning yirik universitetlarida ingliz tilida öqitiladigan bakalavriat va magistratura
+         dasturlari bor. Ayrim yönalişlarda doktoranturada ham ingliz tilida öqisa böladi. Tanlagan
+         dasturingiz qaysi tilda ötilişini tekşiring. Ingliz tilidagi dasturlar odatda IELTS böyiça 5.5–6.0
+         yoki TOEFL iBT böyiça 72–80 ball söraydi.
+→ After  Ha. Latviyaning yirik universitetlarida ingliz tilida öqitiladigan bakalavriat va magistratura
+         dasturlari bor. Ayrim yönalişlarda doktoranturada ham ingliz tilida öqisa böladi. Tanlagan
+         dasturingizda darslar qaysi tilda ötilişini tekşiring. Ingliz tilidagi dasturlar odatda IELTS
+         böyiça 5.5–6.0 yoki TOEFL iBT böyiça 72–80 ball söraydi.
+
+Latviyada yaşaş    /countries/latvia/living
+
+Before   - Study in Latvia mamlakat böyiça yotoqxona narxini oyiga 70 – 120 € deb körsatadi. Rigada
+         taʼmirlangan kampus yotoqxonalari qimmatroq. RTU ning 2026/2027-öquv yili röyxatida köplab umumiy
+         xonalar taxminan 150 – 270 € turadi.
+→ After  Study in Latvia mamlakat böyiça yotoqxona narxini oyiga 70 – 120 € deb körsatadi. Rigada
+         taʼmirlangan kampus yotoqxonalari qimmatroq.
+         RTUning 2026/2027-öquv yili narxlariga köra, xorijlik talaba ikki kişilik xonada bir örin uçun
+         oyiga 180–290 € tölaydi. Bu asosiy ijara haqi. Ayrim xizmatlar uçun alohida tölanadi.
+
+Before   - Latiş tilini örganiş: universitetlar xorijlik talabalar uçun boşlanğiç latiş tili kurslarini
+         ötkazadi. Kundalik hayotda asqatadi, oddiy iboralarni bilsangiz, mahalliy odamlar buni qadrlaydi.
+→ After  - Latiş tilini örganiş: universitetlar xorijlik talabalar uçun boşlanğiç latiş tili kurslarini
+         ötkazadi.
+
+Before   Ingliz tilida öqisangiz ham, latiş tilidagi kundalik iboralarni örganib olganingiz asqatadi.
+         Odamlar bilan tanişiş va şartnoma öqiş osonlaşadi. Bitirgandan keyin Latviyada işlamoqçi bölsangiz,
+         latiş tilini biliş ayniqsa muhim.
+→ After  Ingliz tilida öqisangiz ham, kundalik latişça iboralar manzil söraşda yoki qöşnilar bilan tanişişda
+         asqatadi. Bitirgandan keyin Latviyada işlamoqçi bölsangiz, latiş tilini biliş ayniqsa muhim.
+
+Pul va xarajatlar    /countries/latvia/money
+
+Before   3. Hisobda körsatiladigan mablağ. Ariza uçun bank köçirmasida qança pul bölişi kerakligini alohida
+         belgilang. Bu qöşimça tölov emas. Birinçi kontrakt tölovidan keyin ham hisobingizda yetarli mablağ
+         qolişini tekşiring.
+→ After  3. Bank hisobidagi pul. Ariza berayotganda hisobingizda kamida qança pul bölişi kerakligini alohida
+         yozing. Bu summani xarajatlarga yana qöşmang. Birinçi kontrakt tölovidan keyin ham hisobingizda
+         yetarli mablağ qolişini tekşiring.
+
+Before   Topgan summalaringizni byudjet jadvalida birga hisoblaşingiz mumkin. Unga faqat özingiz tekşirgan
+         narxlarni kiriting.
+→ After  Kontrakt va yaşaş xarajatlarini byudjet jadvalida hisoblang. Jadvalga özingiz tekşirgan narxlarni
+         kiriting.
+
+Before   Rigada yaşaş odatda boşqa şaharlarga qaraganda qimmatroq. Riga texnika universitetida
+         2026/2027-öquv yilida bir neça kişilik xonalarning köpi 150–270 € turadi. Bir kişilik xonalar
+         qimmatroq. Riga kampuslarida yotoqxona narxi odatda 140–300 €, ayrim joylarda bundan ham baland.
+         Rīgas satiksme transportida talabalar uçun oylik çipta 12 € turadi.
+         70–120 € — butun mamlakat böyiça yotoqxona narxi. Riga kampusida yoki ijaradagi xonada yaşamoqçi
+         bölsangiz, barça xarajatlar uçun oyiga 700–800 € möljallang. Study in Latvia ham talabalar
+         qöllanmasida şunça pulni möljal sifatida keltiradi. Boşqa şaharlarda yaşaş arzonroq.
+→ After  Rigada yaşaş odatda boşqa şaharlarga qaraganda qimmatroq. Riga kampuslarida yotoqxona narxi odatda
+         140–300 €, ayrim joylarda bundan ham baland. Rīgas satiksme transportida talabalar uçun oylik çipta
+         12 € turadi.
+         Riga texnika universitetida 2026/2027-öquv yilida xorijlik talaba ikki kişilik xonada bir örin uçun
+         oyiga 180–290 € tölaydi. Bu asosiy ijara haqi. Bir kişilik xonalar qimmatroq.
+         70–120 € — mamlakat böyiça yotoqxona uçun keltirilgan taxminiy oylik narx. Riga kampusida yoki
+         ijaradagi xonada yaşamoqçi bölsangiz, barça xarajatlar uçun oyiga 700–800 € möljallang. Study in
+         Latvia ham talabalar qöllanmasida şu summani keltiradi. Boşqa şaharlarda yaşaş arzonroq.
+
+Rasmiy havolalar    /countries/latvia/official-links
+
+Before   - Latviya TIV saytida Embassy of Latvia to Uzbekistan bölimini oçing. Yaşaş ruxsatnomasi uçun
+         qabulga yozilmoqçi bölsangiz yoki talaba vizasiga qaysi hujjatlar kerakligini bilmoqçi bölsangiz,
+         Toşkentdagi konsullikka yozing.
+→ After  - Latviya TIV saytida Embassy of Latvia to Uzbekistan bölimini oçing. Ruxsatnoma uçun qabulga
+         yozilmoqçi bölsangiz yoki talaba vizasi hujjatlari haqida savolingiz bölsa, Toşkentdagi konsullikka
+         yozing.
+
+Stipendiyalar    /countries/latvia/scholarships
+
+Before   Latviya davlati VIAA orqali öqiş, ilmiy tadqiqot va yozgi maktablar uçun stipendiya beradi.
+         2026/2027-öquv yilida Özbekiston fuqarolari ham ariza bera olgan. Özbekiston Latviya bilan taʼlim
+         va fan sohasida hamkorlik şartnomasi tuzgan davlatlar röyxatida 27-örinda edi. Ariza beradigan
+         yilingiz uçun röyxatni qayta tekşiring.
+→ After  Latviya davlati VIAA orqali öqiş, ilmiy tadqiqot va yozgi maktablar uçun stipendiya beradi.
+         2026/2027-öquv yilida Özbekiston fuqarolari ham ariza bera olgan. Latviya bilan taʼlim va fan
+         sohasida hamkorlik şartnomasi tuzgan davlatlar röyxatida Özbekiston 27-raqam bilan körsatilgan edi.
+         Ariza beradigan yilingiz uçun röyxatni qayta tekşiring.
+
+Before   Köpgina Latviya universitetlari talabalariga özlari ham moliyaviy yordam beradi. Bu yordamdan
+         davlat stipendiyasiga qaraganda köproq talaba foydalana oladi. Universitet saytida quyidagilarni
+         qidiring:
+→ After  Latviya universitetlarining öz stipendiyalari va kontrakt çegirmalari ham bor. Kimlar ariza bera
+         olişini tanlagan universitetingiz saytidan tekşiring.
+
+Viza va ruxsatnoma    /countries/latvia/visa
+
+Before   Universitet taklifnomani rasmiylaştirgaç, consulate.uzbekistan@mfa.gov.lv manziliga yozib,
+         elçixonada qabul vaqtini belgilang. PMLP ijobiy qaror bergandan keyin kiriş vizasi uçun VFS orqali
+         navbat oling. Latviyada ruxsatnoma kartasini PMLP dan olasiz. Latviya TIV ning Toşkentdan topşiriş
+         tartibi.
+→ After  Universitet taklifnomani rasmiylaştirgaç, consulate.uzbekistan@mfa.gov.lv manziliga yozib,
+         elçixonada qabul vaqtini belgilang. PMLP arizangizni maʼqullagaç, kiriş vizasi uçun VFSda qabulga
+         yoziling. Latviyada ruxsatnoma kartasini PMLP dan olasiz. Latviya TIV ning Toşkentdan topşiriş
+         tartibi.
+
+Before   8. Qayerda yaşaşingiz haqidagi universitet hujjati
+→ After  8. Latviyada qayerda yaşaşingizni tasdiqlovçi universitet hujjati
+
+Before   Tibbiy suğurta polisi va Latviyadagi manzilingizni tasdiqlovçi hujjatni ham tayyorlang. Live in
+         Latvia va Yevropa Ittifoqining talabalar sahifasiga köra, kartani olişga borganingizda suğurta
+         polisini va Latviyada sil kasalligiga tekşirilganingiz haqidagi maʼlumotnomani körsatasiz. Bu
+         tekşiruv uçun kökrak qafasi rentgeni qilinadi.
+→ After  Tibbiy suğurta polisi va Latviyadagi manzilingizni tasdiqlovçi hujjatni ham tayyorlang. Live in
+         Latvia va Yevropa Ittifoqining talabalar sahifasiga köra, kartani olişga borganingizda suğurta
+         polisini va Latviyada sil kasalligiga tekşirilganingiz haqidagi maʼlumotnomani körsatasiz. Buning
+         uçun kökrak qafasini rentgen qildirasiz.
+
+POLŞA
+=====
+
+Polşada öqiş    /countries/poland
+
+Before   NAWA attestatingiz bilan Polşada oliy taʼlimga topşira olişingizni tasdiqlaydi. Sizni öqişga qabul
+         qilişni esa universitet hal qiladi. NAWAning attestat haqidagi yöriqnomasi.
+→ After  NAWA attestatingiz bilan Polşada oliy taʼlimga topşira olişingizni tasdiqlaydi. Kimni öqişga qabul
+         qilişni universitetning özi hal qiladi. NAWAning attestat haqidagi yöriqnomasi.
+
+Qabul    /countries/poland/admissions
+
+Before   Magistratura dasturi qaysi mutaxassisliklardan ariza qabul qilişini tekşiring. Universitet diplom
+         ilovasidagi fanlar va baholarni ham körib çiqadi. Ayrim dasturlarda suhbatdan yoki imtihondan ötiş,
+         ijodiy yönalişlarda esa işlaringizdan namunalar yuboriş kerak böladi.
+→ After  Tanlagan magistratura dasturiga qaysi yönaliş bitiruvçilari topşira olişini tekşiring. Universitet
+         diplom ilovasidagi fanlar va baholarni ham körib çiqadi. Ayrim dasturlarda suhbatdan yoki
+         imtihondan ötiş, ijodiy yönalişlarda esa işlaringizdan namunalar yuboriş kerak böladi.
+
+Before   2. Universitet portalida arizani töldiring va hujjat nusxalarini yuklang. Ariza beriş pullimi,
+         tekşiring.
+→ After  2. Universitet portalida arizani töldiring va hujjat nusxalarini yuklang. Ariza topşiriş bepulmi
+         yoki pullimi, tekşiring.
+
+Tayyorgarlik röyxati    /countries/poland/checklist
+
+Before   Qilgan işlaringizni belgilab boring. Aniq muddatlarni tanlagan dasturingiz, stipendiya va elçixona
+         saytlaridan yozib oling.
+→ After  Qilgan işlaringizni belgilab boring. Muddatlarni dastur sahifasidan, stipendiya eʼlonidan va
+         elçixona saytidan tekşiring.
+
+Before   Universitet arizasidan oldin
+→ After  Universitetga ariza topşiriş
+
+Before   - Diplom yoki attestat, ilova va til hujjatini dastur röyxatiga soliştirdim. Söralgan tarjimalarni
+         tayyorladim.
+→ After  - Attestatim yoki diplomimni, baholar ilovasini va til bilişimni tasdiqlovçi hujjatni tayyorladim.
+         Dastur talab qilgan tarjimalarni ham qöşdim.
+
+Before   - Qabul portalida arizani yubordim. Ariza raqami, tasdiq xati va kerak bölsa tölov kvitansiyasi
+         özimda.
+→ After  - Universitetga ariza yubordim. Ariza raqami va tasdiq xatini saqladim. Ariza pulli bölsa,
+         kvitansiyani ham saqladim.
+
+Before   - Viza bölimidagi elçixona havolasidan öz holatimga mos röyxatni oldim. Uçraşuv sanasi, bank
+         hujjati, suğurta va turar joy tasdiği tayyor.
+→ After  - Viza bölimi orqali elçixona saytini oçib, kerakli hujjatlar röyxatini tekşirdim. Qabulga
+         yozildim. Bank hujjati, suğurta polisi va qayerda yaşaşimni tasdiqlovçi hujjatni tayyorladim.
+
+Savol-javoblar    /countries/poland/faq
+
+Before   Ha. Dastur tanlagaç, universitetning qabul portalida özingiz ariza berasiz. Qabulni nimadan boşlaş
+         kerak?
+→ After  Ha. Dastur tanlagaç, universitetning qabul portalida özingiz ariza berasiz. Universitetga ariza
+         topşiriş tartibi
+
+Before   Til sertifikatim viza uçun ham ötadimi?
+→ After  Elçixona til sertifikatimni viza uçun ham qabul qiladimi?
+
+Before   Toşkentdagi elçixona öqiş tilini kamida B2 darajasida bilişingizni tasdiqlovçi hujjat söraydi.
+         Sertifikat turini ham tekşiring. Universitet yuqoriroq ball söraşi mumkin. Qabul qilinadigan til
+         hujjatlari va elçixona talablari.
+→ After  Toşkentdagi elçixona öqiş tilini kamida B2 darajasida bilişingizni tasdiqlovçi hujjat söraydi.
+         Sertifikatingiz röyxatda borligini tekşiring. Universitet yuqoriroq ball söraşi mumkin. Qabul
+         qilinadigan til hujjatlari va elçixona talablari.
+
+Polşada yaşaş    /countries/poland/living
+
+Before   Qabul xatini olgaç, universitetdan yotoqxona uçun qaçon ariza beriş mumkinligini sörang. Xona
+         alohida ajratiladi. Study in Poland hisobiga köra, yotoqxona oyiga taxminan 500–1 200 PLN turadi.
+         Narx xonada yolğiz yoki şerik bilan yaşaşingizga ham boğliq.
+→ After  Qabul xatini olgaç, universitetdan yotoqxona uçun qaçon ariza beriş mumkinligini sörang. Qabul
+         xatining özi yotoqxonadan joyni kafolatlamaydi. Study in Poland hisobiga köra, yotoqxona oyiga
+         taxminan 500–1 200 PLN turadi. Narx xonada yolğiz yoki şerik bilan yaşaşingizga ham boğliq.
+
+Before   Ikki xonani soliştirganda har biri uçun ikki summani yozing. Köçib kiradigan kuni qança tölaş
+         kerak? Keyingi oylarda ijara, internet va kommunal xizmatlar jami qançaga tuşadi? Şunda depozitni
+         oylik ijara bilan aralaştirib yubormaysiz.
+→ After  Xonalarni soliştirganda, köçib kiradigan kuni depozit bilan birga qança tölaşingizni yozib oling.
+         Keyingi oylar uçun ijara, internet va kommunal xizmatlarni alohida hisoblang.
+
+Before   Talaba vizasiga Toşkentda topşirsangiz, tibbiy suğurta viza sörayotgan butun davringizda amal
+         qilişi va kamida 30 000 € xarajatni qoplaşi kerak. Polisni sotib olişdan oldin sanalari va qaysi
+         xarajatlarni qoplaşini elçixona talablari bilan soliştiring.
+→ After  Talaba vizasiga Toşkentda topşirsangiz, tibbiy suğurta arizada körsatgan butun viza muddati
+         davomida amal qilişi va kamida 30 000 € xarajatni qoplaşi kerak. Polisni sotib olişdan oldin
+         sanalari va qaysi xarajatlarni qoplaşini elçixona talablari bilan soliştiring.
+
+Before   - KOLEO orqali dam oliş kunlari boşqa şaharga boriş uçun poyezd jadvalini köring va mos reysga
+         çipta oling.
+→ After  - KOLEO orqali dam oliş kunlari boşqa şaharga boriş uçun poyezd jadvalini körib, özingizga qulay
+         vaqtga çipta oling.
+
+Pul va xarajatlar    /countries/poland/money
+
+Before   Özingiz tekşirgan kontrakt, ijara va safar summalarini byudjet jadvalida birga hisoblaşingiz
+         mumkin. Barça summalarni bitta valyutada kiriting.
+→ After  Kontrakt, ijara va safar xarajatlarini byudjet jadvaliga bitta valyutada kiriting.
+
+Before   Öqiş va yaşaşga pulingiz yetişini hujjat bilan tasdiqlaysiz. Hisobda körsatadigan bu pulingizni
+         xarajatlar qatoriga ikkinçi marta qöşmang.
+→ After  Öqiş va yaşaşga pulingiz yetişini hujjat bilan tasdiqlaysiz. Bank hisobida körsatadigan pulingizni
+         byudjetga yana bir xarajat sifatida qöşmang.
+
+Stipendiyalar    /countries/poland/scholarships
+
+Before   Dastur oyiga 2 500 PLN stipendiya va safar uçun 2 500 PLN ajratgan. Stipendiya olganlar davlat
+         universitetida kontrakt tölaşdan ham ozod qilingan. Banach dasturining talabgorlar uçun
+         yöriqnomasi.
+→ After  Dastur oyiga 2 500 PLN stipendiya va safar uçun 2 500 PLN ajratgan. Stipendiya olganlar dasturda
+         qatnaşgan davlat universitetlarida kontrakt tölaşdan ham ozod qilingan. Banach dasturining
+         talabgorlar uçun yöriqnomasi.
+
+Viza va ruxsatnoma    /countries/poland/visa
+
+Before   Arizani körib çiqiş boji 200 €. Bu pul qaytarilmaydi. Elçixona odatda ikki hafta içida javob
+         beradi. Qöşimça tekşiruv kerak bölsa, javob 30 kungaça çözilişi mumkin. Konsullik boji va körib
+         çiqiş muddati.
+→ After  Arizani körib çiqiş boji 200 €. Bu pul qaytarilmaydi. Elçixona odatda ikki hafta içida javob
+         beradi. Qöşimça tekşiruv kerak bölsa, javobni 30 kungaça kutişingiz mumkin. Konsullik boji va körib
+         çiqiş muddati.
+
+MALAYZIYA
+=========
+
+Malayziyada öqiş    /countries/malaysia
+
+Before   - Maktabni bitiryapsizmi? Qabul bölimidan attestatingiz bilan qaysi bosqiçga topşira olişingizni
+         bilib oling. 11 yillik attestat bilan avval tayyorlov kursida öqiş kerak bölişi mumkin.
+→ After  - Maktabni bitiryapsizmi? Qabul bölimidan attestatingiz bilan qaysi dasturlarga topşira olişingizni
+         bilib oling. 11 yillik attestat bilan avval tayyorlov kursida öqiş kerak bölişi mumkin.
+
+Before   Pul va xarajatlar sahifasida birinçi yil byudjetini tuzing. Kontraktga qöşimça ravişda ruxsatnoma
+         jarayoni, suğurta, turar joy depoziti va safar xarajatlarini ham kiriting. Stipendiya natijasi
+         çiqmagan bölsa, uni tasdiqlangan mablağ deb hisoblamang.
+→ After  Pul va xarajatlar sahifasida birinçi yil byudjetini tuzing. Kontraktdan taşqari, ruxsatnoma,
+         suğurta, turar joy depoziti va safar xarajatlarini ham kiriting. Stipendiya natijasi çiqmagan
+         bölsa, uni tasdiqlangan mablağ deb hisoblamang.
+
+Before   Student Pass — tasdiqlangan taʼlim muassasasida öqiş uçun Malayziyada qonuniy qoliş ruxsatnomasi.
+         Qabul va migratsiya jarayonining asosiy bosqiçlari Education Malaysia savol-javoblarida berilgan.
+→ After  Student Pass Malayziyada tasdiqlangan taʼlim muassasasida öqişingiz va şu davrda mamlakatda
+         yaşaşingizga ruxsat beradi. Qabul va migratsiya jarayonining asosiy bosqiçlari Education Malaysia
+         savol-javoblarida berilgan.
+
+Qabul    /countries/malaysia/admissions
+
+Before   Dastur va ariza yölini toping
+→ After  Dasturni tanlaş va ariza topşiriş
+
+Before   Universitet saytida xorijlik talabalar uçun qabul sahifasini oçing. Dastur nomi, öqiş bosqiçi,
+         kampus, öqiş tili va kontrakt narxini bitta jadvalga yozing. Arizani özingiz qaysi portal orqali
+         topşira olişingizni ham şu sahifadan bilib olasiz.
+→ After  Universitet saytida xorijlik talabalar uçun qabul sahifasini oçing. Dastur nomi, öqiş bosqiçi,
+         kampus, öqiş tili va kontrakt narxini bitta jadvalga yozing. Ariza portaliga havolani ham şu
+         sahifadan topasiz.
+
+Before   MQA röyxatiga köra, Özbekistonda 1998-yildan keyin berilgan örta maʼlumot töğrisidagi şahodatnoma
+         bilan tayyorlov, sertifikat (MQF 3) yoki diplom (MQF 4) dasturiga topşiriş mumkin. Boşlanğiç
+         professional taʼlim diplomi ham şu bosqiçlarga mos keladi. Akademik litsey diplomi (Diploma of
+         Academic Lyceum) va kasb-hunar kolleji diplomi (Diploma of Professional College) bilan esa
+         bakalavriatga (MQF 6) topşiriş mumkin. MQA röyxatida Uzbekistan qatorini topib, hujjatingizning
+         töliq nomini soliştiring. Sizni tanlagan dasturingizga qabul qilişni universitet hal qiladi.
+→ After  MQA röyxatiga köra, Özbekistonda 1998-yildan keyin berilgan örta maʼlumot töğrisidagi şahodatnoma
+         bilan tayyorlov, sertifikat (MQF 3) yoki diplom (MQF 4) dasturiga topşiriş mumkin. Boşlanğiç
+         professional taʼlim diplomi ham şu bosqiçlarga mos keladi. Akademik litsey diplomi (Diploma of
+         Academic Lyceum) va kasb-hunar kolleji diplomi (Diploma of Professional College) bilan esa
+         bakalavriatga (MQF 6) topşiriş mumkin. MQA röyxatida Uzbekistan qatorini topib, hujjatingizning
+         töliq nomini soliştiring. Kimni öqişga qabul qilişni universitetning özi hal qiladi.
+
+Before   11 yillik attestatingiz, baholar ilovasi va qöşimça taʼlim olgan bölsangiz, uni tasdiqlovçi
+         hujjatlarni qabul bölimiga yuboring. “Şu hujjatlar bilan bakalavriatga topşira olamanmi yoki avval
+         tayyorlov kursida (Foundation) öqişim kerakmi?” deb yozing. Tayyorlov kerak bölsa, undan keyin
+         qaysi bakalavriat dasturiga ötiş mumkinligini va buning uçun qanday baho kerakligini sörang.
+→ After  11 yillik attestatingizni baholar ilovasi bilan qabul bölimiga yuboring. Maktabdan keyin ham öqigan
+         bölsangiz, buni tasdiqlovçi hujjatlarni qöşing. “Şu hujjatlar bilan bakalavriatga topşira olamanmi
+         yoki avval tayyorlov kursida (Foundation) öqişim kerakmi?” deb yozing. Tayyorlov kerak bölsa, undan
+         keyin qaysi bakalavriat dasturiga ötiş mumkinligini va buning uçun qanday baho kerakligini sörang.
+
+Before   - Tanlagan dasturingiz IELTS yoki boşqa til imtihonidan kamida neça ball söraşini tekşiring.
+         Universitet sizni til imtihonidan ozod qilsa ham, EMGS migratsiya arizasi uçun qaysi hujjatlarni
+         söraşini alohida aniqlang.
+→ After  - Tanlagan dasturingizga kiriş uçun IELTS yoki boşqa til imtihonidan kamida neça ball oliş
+         kerakligini tekşiring. Universitet sizni til imtihonidan ozod qilsa ham, EMGS migratsiya arizasi
+         uçun qaysi hujjatlarni söraşini alohida aniqlang.
+
+Tayyorgarlik röyxati    /countries/malaysia/checklist
+
+Before   - Dastur, daraja, kampus va öqiş tilini tanladim. Qabul yöli va akkreditatsiyani tekşirdim.
+→ After  - Dastur, öqiş bosqiçi, kampus va öqiş tilini tanladim. Arizani qayerga topşirişni va dastur
+         akkreditatsiyadan ötganini tekşirdim.
+
+Before   - Attestatim yoki diplomim bilan tanlagan dasturimga bevosita topşira olamanmi, degan savolga
+         universitetdan yozma javob oldim. Tayyorlov kerak bölsa, keyin asosiy dasturga qanday ötişimni
+         bilib oldim.
+→ After  - Universitetga yozib, attestatim yoki diplomim tanlagan dasturimga topşiriş uçun yetarlimi, deb
+         söradim. Yozma javobini saqladim. Tayyorlov kerak bölsa, keyin asosiy dasturga qanday ötişimni
+         bilib oldim.
+
+Before   - Taklif şartlari, birinçi tölov, keçiktiriş va pul qaytariş tartibini öqidim.
+→ After  - Qabul xatidagi şartlarni öqidim. Birinçi tölov miqdorini, öqişni keçiktiriş va pulni qaytarib
+         oliş tartibini tekşirdim.
+
+Before   - eVAL tasdiğini oldim. Undagi maʼlumotlarni va hujjat qaçongaça amal qilişini tekşirdim.
+→ After  - Elektron tasdiq xatini (eVAL) oldim. Undagi maʼlumotlarni va hujjat qaçongaça amal qilişini
+         tekşirdim.
+
+Before   - EMGS belgilagan klinikada kelganimdan keyin 7 kalendar kun içida tekşiruvdan ötdim. Rasmiy tibbiy
+         tekşiruv tartibi. Migratsiya departamenti tartibi.
+→ After  - Malayziyaga kelganimdan keyin 7 kalendar kun içida EMGS belgilagan klinikada tibbiy körikdan
+         ötdim. Rasmiy tibbiy tekşiruv tartibi. Migratsiya departamenti tartibi.
+
+Hujjatlar    /countries/malaysia/documents
+
+Before   Bakalavriat uçun attestat va baholar ilovasini, magistratura uçun bakalavr diplomi va baholar
+         qaydnomasini tayyorlang. Universitet röyxatiga qarab pasport, til sertifikati, tarjimalar,
+         tavsiyanoma va ilmiy reja qöşiladi. Vaqtinçalik bitiruv maʼlumotnomasi qabul qilinadimi va asl
+         hujjat qaçon kerakligini ariza yuborişdan oldin sörang.
+→ After  Bakalavriat uçun attestat va baholar ilovasini, magistratura uçun bakalavr diplomi va baholar
+         qaydnomasini tayyorlang. Universitet pasport, til sertifikati, tarjima, tavsiyanoma yoki tadqiqot
+         rejasini ham söraşi mumkin. Röyxatni dastur sahifasidan tekşiring. Vaqtinçalik bitiruv
+         maʼlumotnomasi qabul qilinadimi va asl hujjat qaçon kerakligini ariza yuborişdan oldin sörang.
+
+Before   Tarjimaga pul tölaşdan oldin universitetga yozing. Tarjimani kim tasdiqlaşi kerak? Hujjatingizga
+         apostil yoki konsullik tasdiği kerakmi? Ism-familiyangiz hujjatlarda pasportdagidek yozilganini
+         tekşiring. Asl nusxa söralsa, örniga tasdiqlangan nusxa topşirsa böladimi, deb sörang. Aslini
+         yuboriş şart bölsa, uni qanday qaytarib olişingizni aniqlang.
+→ After  Tarjimaga pul tölaşdan oldin universitetdan ikki narsani sörang. Tarjimani kim tasdiqlaşi kerak?
+         Hujjatga apostil yoki konsullik tasdiği ham kerakmi?
+         Ism-familiyangiz barça hujjatlarda pasportdagidek yozilganini tekşiring. Universitet hujjatning
+         aslini sörasa, tasdiqlangan nusxa topşiriş mumkinligini aniqlang. Aslini yuboriş şart bölsa, uni
+         qanday qaytarib olişingizni sörang.
+
+Before   Pasportning qaysi betlarini yuborişni arizangiz bilan şuğullanayotgan bölimdan sörang. EMGS
+         portaliga yuklanadigan hujjatlar va migratsiya idorasi oxirida söraydigan hujjatlar farq qilişi
+         mumkin. Universitetga topşirgan nusxalarni qayta yuboriş kerakmi, tekşiring. Student Pass uçun
+         suğurta va universitet töldiradigan şakllar ham kerak. Migratsiya departamentining töliq röyxati.
+→ After  Pasportning qaysi betlarini yuborişni arizangiz bilan şuğullanayotgan bölimdan sörang. EMGS
+         portaliga yuklanadigan hujjatlar va ruxsatnomani rasmiylaştirişda migratsiya idorasi söraydigan
+         hujjatlar farq qilişi mumkin. Universitetga topşirgan nusxalarni qayta yuboriş kerakmi, tekşiring.
+         Student Pass uçun suğurta va universitet töldiradigan şakllar ham kerak. Migratsiya
+         departamentining töliq röyxati.
+
+Savol-javoblar    /countries/malaysia/faq
+
+Before   Bu attestatingizga va tanlagan dasturingizga boğliq. Attestat va baholar ilovasini universitetga
+         yuboring. Bakalavriatga bevosita topşira olasizmi yoki avval tayyorlov kursi kerakmi, deb yozma
+         javob sörang. MQA xorijiy hujjatlarni qanday baholaydi? Özbekiston attestati bilan qabul haqida
+         batafsil.
+→ After  Bu attestatingizga va tanlagan dasturingizga boğliq. Attestat va baholar ilovasini universitetga
+         yuboring. “Attestatim bilan bakalavriatga topşira olamanmi yoki avval tayyorlov kursida öqişim
+         kerakmi?” deb yozing. Universitetning javobini saqlab qöying. MQA xorijiy hujjatlarni qanday
+         baholaydi? Özbekiston attestati bilan qabul haqida batafsil.
+
+Before   Dastur va migratsiya arizasining talablari alohida tekşiriladi. Boşqa test yoki avvalgi öqiş tili
+         haqidagi xat qabul qilinadimi, universitetdan sörang. “IELTS kerak emas” degan reklamaning özi
+         yetarli emas. EMGS til hujjatlari va qabul talablari bilan soliştiring.
+→ After  Universitet va migratsiya idorasi til bilişingizni tasdiqlaş uçun turli hujjatlar söraşi mumkin.
+         Universitetdan boşqa test natijasini yoki avval qaysi tilda öqiganingiz haqidagi xatni qabul
+         qilişadimi, deb sörang. “IELTS kerak emas” degan reklamaning özi yetarli emas. EMGS til hujjatlari
+         va qabul talablari bilan soliştiring.
+
+Before   Avval eVAL tasdiğini, keyin kiriş vizasini olasiz. Malayziyaga yetib borgaç, Student Pass
+         rasmiylaştiriladi. Viza va ruxsatnoma oliş tartibi.
+→ After  Avval elektron tasdiq xatini (eVAL), keyin kiriş vizasini olasiz. Malayziyaga yetib borgaç, Student
+         Pass rasmiylaştiriladi. Viza va ruxsatnoma oliş tartibi.
+
+Before   Qabul xatining özi bilan öqiş uçun mamlakatga kira olmaysiz. Qaytarilmaydigan çipta olişdan oldin
+         migratsiya tasdiği va SEVni oling. Qaçon yetib borişingizni universitet bilan kelişing. Safarga
+         tayyorgarlik röyxati.
+→ After  Qabul xatining özi bilan öqiş uçun mamlakatga kira olmaysiz. Puli qaytarilmaydigan çiptani eVAL
+         xati va kiriş vizasini olgaç sotib oling. Qaçon yetib borişingizni universitet bilan kelişing.
+         Safarga tayyorgarlik röyxati.
+
+Before   Xarajatlaringizni hisoblaganda hali topmagan işingizdan keladigan maoşga tayanmang. Qayerda va
+         qaçon işlaşga ruxsat berilişi çeklangan. Rasmiy saytlarda işlaş mumkin bölgan davr turliça
+         körsatilgan. Işlaş qoidalarini öqing va iş boşlaşdan oldin universitet orqali migratsiya idorasidan
+         yozma ruxsat oling. Birinçi yil xarajatlarini qölingizda bor yoki olişingiz tasdiqlangan pulga
+         qarab hisoblang.
+→ After  Işlaş mumkin bölgan joylar va iş vaqti çeklangan. Rasmiy saytlarda işlaş mumkin bölgan davr turliça
+         körsatilgan. Işlaş qoidalarini öqing va iş boşlaşdan oldin universitet orqali migratsiya idorasidan
+         yozma ruxsat oling. Birinçi yil xarajatlarini hisoblaganda hali topmagan işingizning maoşiga
+         tayanmang.
+
+Malayziyada yaşaş    /countries/malaysia/living
+
+Before   Universitetdan sörang: qabul xati bilan yotoqxonadan joy ham beriladimi yoki alohida ariza kerakmi?
+         Xonada neça kişi yaşaydi? Xona neça oyga beriladi? Taʼtilda ham qolsa böladimi? Ijara haqiga
+         kommunal xizmatlar, internet va konditsioner kiradimi?
+→ After  Yotoqxonadan joy qabul xati bilan birga ajratiladimi yoki alohida ariza kerakmi, deb sörang. Xonada
+         neça kişi yaşaşini, uni neça oyga oliş va taʼtilda ham qoliş mumkinligini bilib oling. Kommunal
+         xizmatlar, internet va konditsioner ijara haqiga kiradimi?
+
+Before   5. Tibbiy suğurta polisingiz raqamini, u ötadigan klinika manzilini va yordam xizmatining telefon
+         raqamini saqlang. Davolaniş uçun avval özingiz pul tölaşingiz kerakmi, sörang.
+→ After  5. Tibbiy suğurta polisingiz raqamini, uni qabul qiladigan klinikaning manzilini va yordam
+         xizmatining telefon raqamini saqlang. Davolaniş uçun avval özingiz pul tölaşingiz kerakmi, sörang.
+
+Pul va xarajatlar    /countries/malaysia/money
+
+Before   Kampusingizdagi özingiz tanlagan xona narxini bilib oling. Portalda misollar AQŞ dollarida,
+         mahalliy narxlar esa odatda Malayziya ringgitida (MYR yoki RM) beriladi. Jadvalga summalarni bitta
+         valyutada kiriting. Buning uçun bankingiz körsatgan valyuta kursidan foydalaning. Pul ötkaziş
+         haqini ham qöşing.
+→ After  Portalda narxlar AQŞ dollarida, mahalliy narxlar esa odatda Malayziya ringgitida (MYR yoki RM)
+         beriladi. Jadvalga summalarni bitta valyutada kiriting. Buning uçun bankingiz körsatgan valyuta
+         kursidan foydalaning. Pul ötkaziş haqini ham qöşing.
+
+Before   Özingiz tekşirgan summalarni byudjet jadvalida birga hisoblaşingiz mumkin. MYR ni tanlab, öqiş va
+         yaşaş davringizga mos oy sonini kiriting.
+→ After  Xarajatlar jadvalida MYRni tanlang. Kontrakt narxini, oylik xarajatlaringizni va Malayziyada neça
+         oy yaşaşingizni kiriting.
+
+Before   Har oylik yaşaş · Ijara, kommunal xizmat, ovqat, transport, telefon va kir yuviş. Jami summani
+         yaşaydigan oylaringizga köpaytiring.
+→ After  Har oylik yaşaş · Ijara, kommunal xizmat, ovqat, transport, telefon va kir yuviş. Bir oylik
+         xarajatni Malayziyada yaşaydigan oylaringiz soniga köpaytiring.
+
+Before   EMGS kalkulyatorida ariza turi, muassasa, öqiş muddati, fuqarolik va suğurta variantini tanlang.
+         Natijani universitetning hisob-fakturasi bilan soliştiring. Bir xil suğurta yoki tibbiy tekşiruv
+         ikkala hisobda ham bormi, tekşiring; bir xizmatni ikki marta qöşmang.
+→ After  EMGS kalkulyatorida ariza turi, muassasa, öqiş muddati, fuqarolik va suğurta variantini tanlang.
+         Natijani universitetning hisob-fakturasi bilan soliştiring. Agar suğurta yoki tibbiy körik haqi
+         ikkala hisobda ham körsatilgan bölsa, uni byudjetga bir marta kiriting.
+
+Before   Depozit keyin qaytarilsa ham, uni boşida tölaşingiz kerak. Pulni qaçon va qanday qaytarib
+         olişingizni yozma ravişda aniqlang. Tibbiy suğurta qaysi klinikalarda ötişini, qanday xizmatlar
+         qoplanişini va istisnolarni tekşiring. Stipendiya yoki işdan keladigan daromad hali aniq bölmasa,
+         birinçi yil xarajatlarini ularsiz hisoblang.
+→ After  Depozit keyin qaytarilsa ham, uni boşida tölaşingiz kerak. Pulni qaçon va qanday qaytarib
+         olişingizni yozma ravişda aniqlang. Qaysi klinikalar tibbiy suğurta polisingizni qabul qilişini
+         tekşiring. Polis şartlaridan qaysi xarajatlarni suğurta qoplaşini, qaysilarini özingiz tölaşingizni
+         bilib oling. Stipendiya yoki işdan keladigan daromad hali aniq bölmasa, birinçi yil xarajatlarini
+         ularsiz hisoblang.
+
+Rasmiy havolalar    /countries/malaysia/official-links
+
+Before   - MQAning xorijiy hujjatlar tengligi sahifasi: attestat qaysi bosqiçga mos kelişini tekşirişdan
+         boşlang. MQA daraja tengligini baholaş bilan şuğullanadi.
+→ After  - MQAning xorijiy taʼlim hujjatlari röyxatidan attestatingiz Malayziyada qaysi taʼlim bosqiçiga mos
+         kelişini tekşiring.
+
+Before   - Universiti Malayaga ariza topşiriş — dasturingizga qaysi portal orqali topşirişni toping.
+→ After  - Universiti Malayaga ariza topşiriş — tanlagan dasturingiz uçun ariza portalini toping.
+
+Before   - Universiti Malaya hujjatlar savollari: nusxa va tarjima talablarini soliştiring.
+→ After  - Universiti Malayaning hujjatlar haqidagi savollarga javoblari: nusxa va tarjima talablarini
+         soliştiring.
+
+Before   - EMGS tölov kalkulyatori: arizangizga mos hisobni çiqaring.
+→ After  - EMGS tölov kalkulyatori: arizangiz uçun qança tölaşingizni hisoblang.
+
+Before   - Education Malaysia yaşaş xarajatlari: turar joy va kundalik xarajatlarni taxmin qiling.
+→ After  - Education Malaysia yaşaş xarajatlari: ijara va kundalik xarajatlar qançaga tuşişini çamalab
+         köring.
+
+Stipendiyalar    /countries/malaysia/scholarships
+
+Before   2026/2027 qabuli yopilgan. Portalda 2026-yil 8-oktabrdan 31-dekabrgaça natijani tekşiriş davri
+         körsatilgan; bu yangi ariza muddati emas. MISning joriy holati.
+→ After  2026/2027 qabuli yopilgan. Ariza berganlar natijani portalda 2026-yil 8-oktabrdan 31-dekabrgaça
+         körişi mumkin. MISning joriy holati.
+
+Before   Universitetga va MIS stipendiyasiga alohida ariza berasiz. Yangi tanlov yöriqnomasidan sizning
+         fuqaroligingiz, universitetingiz va dasturingiz tanlov şartlariga mos kelişini tekşiring. Qaysi
+         hujjatlar kerakligini va stipendiya nimalarni qoplaşini öqing. Oylik stipendiyaning birinçi tölovi
+         qaçon tuşişini ham sörang. Yetib borgan kuningizdagi xarajatlar uçun özingizda pul bölsin.
+→ After  Universitetga va MIS stipendiyasiga alohida ariza berasiz. Yangi tanlov oçilgaç, Özbekiston
+         fuqarolari siz tanlagan universitet va dastur uçun stipendiyaga topşira oladimi, tekşiring. Qaysi
+         hujjatlar kerakligini va stipendiya nimalarni qoplaşini öqing. Stipendiya birinçi marta qaçon
+         tuşişini va keyin qança vaqtda bir tölanişini sörang. Dastlabki kunlardagi xarajatlar uçun pul olib
+         boring.
+
+Before   Malaysian Technical Cooperation Programme (MTCP) rivojlanayotgan davlatlardan kelgan talabalarning
+         24–36 oylik magistraturada öqişini moliyalaştiradi. Yoş çegarasi 45 yoş. Bakalavriatdagi natijangiz
+         kamida CGPA 3.00 yoki Second Class Upper bölişi kerak. Tilni IELTS 6.0, TOEFL iBT 60 yoki
+         bakalavriatda ingliz tilida öqiganingiz haqidagi hujjat bilan tasdiqlaşingiz mumkin. Stipendiya
+         kontrakt, nafaqalar va borib-keliş uçun ekonom klass aviaçiptasini qoplaydi. MTCP şartlari.
+→ After  Malaysian Technical Cooperation Programme (MTCP) rivojlanayotgan davlatlardan kelgan talabalarning
+         24–36 oylik magistraturada öqişini moliyalaştiradi. Ariza beruvçi 45 yoşdan oşmagan bölişi kerak.
+         Bakalavriatdagi natijangiz kamida CGPA 3.00 yoki Second Class Upper bölişi kerak. Tilni IELTS 6.0,
+         TOEFL iBT 60 yoki bakalavriatda ingliz tilida öqiganingiz haqidagi hujjat bilan tasdiqlaşingiz
+         mumkin. Dastur kontrakt va Malayziyaga borib-keliş uçun ekonom klassdagi çipta haqini tölaydi.
+         Kundalik xarajatlar uçun har oy pul ham beriladi. MTCP şartlari va 2026-yilgi yöriqnoma.
+
+Before   Keyingi tanlov oçilganda, qaysi universitetga va qaysi semestrga topşiriş mumkinligini tekşiring.
+         Yakuniy qabul xati qaçon kerak bölişi ham yangi yöriqnomada yoziladi. MTCP bakalavriat
+         xarajatlarini qoplamaydi.
+→ After  Keyingi tanlov eʼlonidan stipendiya qaysi universitetlar va qaysi qabul mavsumi uçun berilişini
+         tekşiring. Universitetning yakuniy qabul xatini qaçongaça topşiriş kerakligini ham bilib oling.
+         MTCP bakalavriat xarajatlarini qoplamaydi.
+
+Viza va ruxsatnoma    /countries/malaysia/visa
+
+Before   2. eVAL tasdiğini kuting. U körib çiqilayotgan paytda Malayziyaga öqiş uçun kiriş mumkin emas.
+→ After  2. Elektron tasdiq xatini (eVAL) kuting. Arizangiz hali körib çiqilayotgan bölsa, Malayziyaga öqiş
+         uçun kira olmaysiz.
+
+Before   eVAL tasdiği kelgaç, SEV arizasini Malayziyaga uçişdan oldin rasmiy eVISA portalida yuboring.
+         Migratsiya departamenti tartibi. Portal bilan muammo çiqsa, Toşkentdagi elçixonadan yordam sörang.
+         EMGS surati, elçixona anketasi va yakuniy ruxsatnoma hujjatlarining talablari bir xil bölmasligi
+         mumkin. eVAL tasdiği ham, SEV ham hali yakuniy Student Pass emas.
+→ After  eVAL xatini olgaç, SEV arizasini Malayziyaga uçişdan oldin rasmiy eVISA portalida yuboring.
+         Migratsiya departamenti tartibi. Portal bilan muammo çiqsa, Toşkentdagi elçixonadan yordam sörang.
+         EMGS surati, elçixona anketasi va yakuniy ruxsatnoma hujjatlarining talablari bir xil bölmasligi
+         mumkin. Öqiş davrida Malayziyada qoliş uçun yetib borgaç Student Pass olasiz.
+
+Before   Sarawakdagi oliy taʼlim arizasida universitet vakolat xati, kuzatuv xati va safardan oldingi tibbiy
+         hisobot kabi qöşimça hujjatlar körsatilgan. Migratsiya departamentining Sarawak röyxati.
+→ After  Sarawakda öqiş uçun Student Pass olsangiz, universitetdan vakolat xati va arizaga ilova xati ham
+         kerak. Tibbiy körik xulosasini safardan oldin öz mamlakatingizda olasiz. Migratsiya
+         departamentining Sarawak röyxati.
+
+Before   Ruxsatnoma tugaşini taqvimga kiriting va xalqaro bölimning içki muddatidan oldin murojaat qiling.
+         Pasport, suğurta, baholar va davomat maʼlumotini tayyorlang. Dastur yoki universitetni
+         almaştirişdan oldin yangi ariza kerakligini aniqlang; eski ruxsatnoma avtomatik köçadi deb
+         öylamang.
+→ After  Ruxsatnomangiz qaçon tugaşini taqvimga yozing. Uni yangilaş uçun xalqaro bölim belgilagan
+         muddatgaça murojaat qiling. Pasport, suğurta, baholar va davomat maʼlumotini tayyorlang. Dastur
+         yoki universitetni almaştirmoqçi bölsangiz, hozirgi ruxsatnomangiz bilan öqişni davom ettira
+         olasizmi yoki yangi ariza beriş kerakmi, deb sörang.
+
+Before   Migratsiya departamentiga köra, oliy taʼlim talabalari oldindan ruxsat olib, belgilangan joylarda
+         haftasiga 20 soatgaça işlaşi mumkin. Education Malaysia esa bunga faqat 7 kundan uzoq taʼtil yoki
+         semestr tanaffusida ruxsat berilişini yozadi.
+→ After  Migratsiya departamentiga köra, oliy taʼlim talabalari oldindan ruxsat olib, belgilangan joylarda
+         haftasiga 20 soatgaça işlaşi mumkin. Education Malaysia esa bunga faqat 7 kundan uzoq taʼtil yoki
+         semestr tanaffusida ruxsat berilişini yozadi. Migratsiya departamentiga köra, til markazida
+         öqiydiganlarga bu tartibda işlaşga ruxsat berilmaydi.
+
+Before   Semestr davomida işlaşga ruxsat bor deb öylamang. Iş boşlaşdan oldin universitet orqali migratsiya
+         idorasidan yozma ruxsat oling. Unda qayerda, qaysi davrda va neça soat işlaşingiz mumkinligi aniq
+         körsatilsin. Til markazida öqisangiz, sizga qaysi qoidalar amal qilişini alohida sörang. Byudjetni
+         hali topmagan işingizdan keladigan maoşga tayanmay hisoblang.
+→ After  Semestr davomida işlaşga ruxsat bor deb öylamang. Iş boşlaşdan oldin universitet orqali migratsiya
+         idorasidan yozma ruxsat oling. Unda qayerda, qaysi davrda va neça soat işlaşingiz mumkinligi aniq
+         körsatilsin. Byudjetni hali topmagan işingizdan keladigan maoşga tayanmay hisoblang.
+
+SCHOLARSHIPS
+============
+
+Polşada magistratura uçun Banach stipendiyasi    /scholarships/banach-nawa
+
+Before   Kim topşira olgan? · Röyxatdagi davlatlar, jumladan Özbekiston fuqarolari. Bakalavr diplomi
+         röyxatdagi davlatlardan birida 2024-yil 1-yanvarda yoki undan keyin olingan bölişi kerak edi.
+         Magistr darajasi borlar qatnaşa olmagan.
+→ After  Kim topşira olgan? · Tanlovda röyxatdagi mamlakatlarning fuqarolari qatnaşa olgan. Özbekiston ham
+         röyxatda bölgan. Bakalavr diplomi röyxatdagi davlatlardan birida 2024-yil 1-yanvarda yoki undan
+         keyin olingan bölişi kerak edi. Magistr darajasi borlar qatnaşa olmagan.
+
+Before   Stipendiya nimani qoplagan? · Oyiga 2 500 PLN va safar uçun 2 500 PLN berilgan. Stipendiya olganlar
+         dasturga kirgan davlat universitetlarida kontrakt tölamagan.
+→ After  Stipendiya nimani qoplagan? · Oyiga 2 500 PLN va safar uçun 2 500 PLN berilgan. Stipendiya olganlar
+         dasturda qatnaşgan davlat universitetlarida kontrakt tölaşdan ozod qilingan.
+
+Before   Talaba nimalarni özi tölagan? · Ijara va kundalik xarajatlarning stipendiyadan ortgan qismini,
+         şuningdek, grantga kirmagan tölovlarni.
+→ After  Qaysi xarajatlar talabaning zimmasida qolgan? · Stipendiya ijara va kundalik xarajatlarga yetmasa,
+         farqini talaba qoplagan. Grant qoplamaydigan tölovlarni ham talaba tölagan.
+
+Before   Universitet va stipendiya arizasini alohida yuboring. Til talabi, diplom sanasi va fuqarolik
+         şartlarini öz tanlov yilingiz uçun tekşiring. Polşa qöllanmasidagi stipendiyalar.
+→ After  Universitetga va stipendiya tanloviga alohida ariza bering. Yangi eʼlondan qaysi til sertifikati
+         qabul qilinişini, diplomni qaçon olgan böliş kerakligini va qaysi davlat fuqarolari qatnaşa olişini
+         tekşiring. Polşa qöllanmasidagi stipendiyalar.
+
+Latviya universitetlarida yaxşi baholar uçun stipendiya va çegirmalar    /scholarships/university-merit
+
+Before   - Arizadagi yoki kiriş imtihonidagi yuqori natijalar uçun kontrakt çegirmasi.
+→ After  - Avvalgi öqişdagi yaxşi baholar yoki kiriş imtihonidagi yuqori natija uçun kontrakt çegirmasi.
+
+Before   2. Tölovlar / stipendiyalar / xalqaro qabul bölimini köring.
+→ After  2. Tölovlar, stipendiyalar yoki xorijlik talabalar qabuli haqidagi bölimni öqing.
+
+GLOSSARY
+========
+
+Atamalar luğati    Glossary
+
+  Diploma recognition
+Before   Diplomingiz haqiqiymi va siz borayotgan davlatda qaysi maʼlumot darajasiga teng? Diplomni tan
+         olişda şular tekşiriladi. Odatda hujjatlarni tekşiruvga universitet yuboradi.
+→ After  Diplomingizning haqiqiyligini va u siz öqimoqçi bölgan mamlakatda qaysi taʼlim darajasiga mos
+         kelişini tekşiriş. Masalan, Latviyada hujjatlarni odatda universitet yuboradi.
+
+  ECTS credits
+Before   Fan yoki dastur qança öqiş va mustaqil iş talab qilişini körsatadigan Yevropa ölçov birligi. Bir
+         töliq öquv yili odatda 60 ECTSga teng.
+→ After  Yevropa universitetlarida kreditlar bir fanga qança vaqt ajratiş kerakligini körsatadi. Darslar
+         ham, mustaqil öqiş ham hisobga olinadi. Bir töliq öquv yili odatda 60 kreditga teng.
+
+  Residence permit
+Before   Mamlakatda belgilangan muddat yaşaş huquqini beradigan hujjat. Odatda karta şaklida beriladi.
+         Talabalar uni har öquv yilida yangilab boradi.
+→ After  Mamlakatda belgilangan muddat yaşaş huquqini beradigan hujjat. Odatda karta şaklida beriladi. Uni
+         qaçon yangilaş kerakligi qaysi davlatda öqiyotganingizga va ruxsatnomangiz muddatiga boğliq.
+
+  Bank statement
+Before   Bank hisobingizga pul qaçon tuşgani, qança sarflanganini va qoldiqni körsatadigan hujjat. Köpinça
+         oxirgi uç oy uçun söraladi. Uni «vypiska» deb ham ataşadi.
+→ After  Hisobingizga qança pul tuşgani, qança sarflangani va qança pul qolgani körsatilgan bank hujjati.
+         Köpinça oxirgi uç oy uçun söraladi. Uni «vypiska» deb ham ataşadi.
+
+  Health insurance
+Before   Çet elda davolaniş xarajatlarini qoplaydigan polis. Viza talablarida polis qaysi xizmatlarni va
+         kamida qança pulni qoplaşi kerakligi yoziladi.
+→ After  Çet elda davolaniş xarajatlarini qoplaydigan polis. Viza talablarida suğurta qaysi xizmatlar uçun
+         tölaşi va kamida qança xarajatni qoplaşi kerakligi körsatiladi.
+
+  TOEFL iBT
+Before   AQŞda işlab çiqilgan, internet orqali topşiriladigan ingliz tili testi. Universitetlar uni IELTS
+         örniga qabul qiladi.
+→ After  AQŞda işlab çiqilgan, internet orqali topşiriladigan ingliz tili testi. Ayrim universitetlar uning
+         natijasini IELTS örniga qabul qiladi.
+
+  e-Konsulat
+Before   Polşa konsulligining rasmiy sayti. Viza anketasini şu yerda töldirasiz va qabulga yozilasiz.
+→ After  Viza anketasini töldiriş va Polşa konsulligida qabulga yoziliş uçun onlayn tizim.
+
+  Single Entry Visa (SEV)
+Before   Malayziyaga bir marta kiriş huquqini beradigan viza. Sizga şu viza kerak bölsa, eVAL tasdiği
+         kelgaç, safardan oldin olasiz.
+→ After  Malayziyaga bir marta kiriş huquqini beradigan viza. Bu viza kerak bölsa, eVAL xatini olganingizdan
+         keyin, safarga çiqişdan oldin ariza berasiz.
+

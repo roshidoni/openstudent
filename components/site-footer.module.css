@@ -1,0 +1,133 @@
+.footer {
+  --line: #dfe4ea;
+  --ink: #132846;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 12px 32px;
+  width: min(100% - 2 * clamp(20px, 5.2vw, 72px), 75rem);
+  margin-inline: auto;
+  padding-block: 32px 36px;
+  border-top: 1px solid var(--line);
+  background: var(--os-canvas);
+  color: #435367;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.brand, .footer nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: clamp(24px, 2.5vw, 36px);
+}
+
+.brand {
+  column-gap: 16px;
+  color: #566578;
+  font-size: 0.875rem;
+  letter-spacing: normal;
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding-block: 6px;
+  text-underline-offset: 4px;
+}
+
+.footer a:hover {
+  color: #1d50aa;
+  text-decoration: underline;
+}
+
+.footer a:active {
+  opacity: 0.75;
+}
+
+.name {
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.sections, .project {
+  justify-content: flex-end;
+}
+
+.sections {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.footer .countries {
+  column-gap: clamp(20px, 2vw, 28px);
+  font-weight: 500;
+}
+
+@media (pointer: coarse) {
+  .footer a {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 1030px) {
+  .footer {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+    padding-block: 24px 28px;
+  }
+
+  .sections, .project {
+    justify-content: flex-start;
+  }
+
+  .project {
+    border-top: 1px solid var(--line);
+    margin-top: 8px;
+    padding-top: 16px;
+  }
+}
+
+@media (max-width: 680px) {
+  .footer {
+    font-size: 0.9375rem;
+  }
+
+  .brand {
+    justify-content: space-between;
+  }
+
+  .name {
+    font-size: 1.375rem;
+  }
+
+  .footer .sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: start;
+    column-gap: 16px;
+    font-size: clamp(0.875rem, 4.1vw, 1rem);
+  }
+
+  .project a:last-child {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 370px) {
+  .footer {
+    font-size: 0.875rem;
+  }
+
+  .footer .sections {
+    grid-template-columns: 0.9fr 1.1fr;
+    column-gap: 12px;
+  }
+}

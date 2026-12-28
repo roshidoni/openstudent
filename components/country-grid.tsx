@@ -1,0 +1,45 @@
+import Link from "next/link";
+import { CountryFlag } from "./country-flag";
+import { LastReviewed } from "./freshness";
+import {
+  getScholarshipsForCountry,
+  type ContentEntry,
+  type CountryFrontmatter,
+} from "@/lib/content";
+import { cardLink } from "@/lib/styles";
+
+export function CountryGrid({
+  countries,
+}: {
+  countries: ContentEntry<CountryFrontmatter>[];
+}) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {countries.map((country) => {
+        const { name, flag, lastReviewed, test } = country.frontmatter;
+        const scholarships = getScholarshipsForCountry(country.slug).length;
+        return (
+          <li key={country.slug}>
+            <Link
+              href={`/countries/${country.slug}`}
+              className={`${cardLink} flex h-full flex-col p-6 ${test ? "border-dashed" : ""}`}
+            >
+              <span className="flex items-center gap-3">
+                <CountryFlag flag={flag} name={name} size={28} />
+                <span className="text-2xl font-medium tracking-tight text-ink group-hover:text-accent">
+                  {name}
+                </span>
+              </span>
+              <span className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-5 text-sm text-ink-3">
+                {scholarships > 0 ? (
+                  <span>{scholarships} ta stipendiya qöllanmasi</span>
+                ) : null}
+                <LastReviewed date={lastReviewed} />
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
