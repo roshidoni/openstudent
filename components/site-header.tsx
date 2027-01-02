@@ -6,12 +6,12 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SearchDialog } from "@/components/search-dialog";
 import { Wordmark } from "@/components/wordmark";
-import type { NavItem } from "@/lib/site";
+import type { headerNav, NavItem } from "@/lib/site";
 import { btnSecondarySmall, wrap } from "@/lib/styles";
 
 const iconProps = { size: 18, weight: "regular" as const };
 
-export function SiteHeader({ navItems }: { navItems: NavItem[] }) {
+export function SiteHeader({ navItems }: { navItems: typeof headerNav }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -76,6 +76,29 @@ export function SiteHeader({ navItems }: { navItems: NavItem[] }) {
     };
   }, [menuOpen, closeMenu]);
 
+  function renderMobileLink(item: NavItem) {
+    const active =
+      pathname === item.href || pathname.startsWith(`${item.href}/`);
+    return (
+      <li key={item.href}>
+        <Link
+          href={item.href}
+          prefetch={menuOpen ? null : false}
+          onClick={closeMenu}
+          aria-current={active ? "page" : undefined}
+          tabIndex={menuOpen ? undefined : -1}
+          className={`flex items-center justify-end px-3 py-2 font-medium ${
+            active
+              ? "bg-accent-wash text-accent"
+              : "text-ink-2 hover:bg-hover hover:text-accent"
+          }`}
+        >
+          {item.label}
+        </Link>
+      </li>
+    );
+  }
+
   return (
     <header
       ref={headerRef}
@@ -91,7 +114,7 @@ export function SiteHeader({ navItems }: { navItems: NavItem[] }) {
           aria-label="Asosiy menyu"
           className="hidden items-center gap-1 lg:flex"
         >
-          {navItems.map((item) => {
+          {navItems.desktop.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -141,29 +164,11 @@ export function SiteHeader({ navItems }: { navItems: NavItem[] }) {
             inert={!menuOpen}
             className="border-t border-line bg-canvas px-6 py-3"
           >
-            <ul className="space-y-1">
-              {navItems.map((item) => {
-                const active =
-                  pathname === item.href ||
-                  pathname.startsWith(`${item.href}/`);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={closeMenu}
-                      aria-current={active ? "page" : undefined}
-                      tabIndex={menuOpen ? undefined : -1}
-                      className={`block rounded-lg px-3 py-2 text-sm font-medium ${
-                        active
-                          ? "bg-accent-wash text-accent"
-                          : "text-ink-2 hover:bg-hover hover:text-accent"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
+            <ul className="os-mobile-primary space-y-1">
+              {navItems.mobilePrimary.map(renderMobileLink)}
+            </ul>
+            <ul className="os-mobile-secondary">
+              {navItems.mobileSecondary.map(renderMobileLink)}
             </ul>
           </nav>
         </div>

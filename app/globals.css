@@ -317,6 +317,9 @@ html:has(dialog:modal) {
 }
 
 .os-mobile-nav-panel {
+  display: grid;
+  /* Leave more space below to account for the header above the panel. */
+  grid-template-rows: 3fr auto 4fr;
   height: 100%;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -389,17 +392,51 @@ html:has(dialog:modal) {
   min-width: 44px;
 }
 .site-header #mobile-nav {
+  grid-row: 2;
   border: 0;
-  padding: 12px var(--header-gutter) 24px;
+  padding: 4px var(--header-gutter) max(4px, env(safe-area-inset-bottom));
+  text-align: right;
 }
-.site-header #mobile-nav a {
-  min-height: 44px;
+#mobile-nav a {
+  line-height: 1.35;
 }
-@media (width < 64rem) {
-  .site-header #mobile-nav a {
-    font-size: 28px;
-    min-height: 56px;
-    color: #111;
+#mobile-nav .os-mobile-primary a {
+  font-size: 28px;
+  min-height: 56px;
+  color: #111;
+}
+.os-mobile-secondary::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin: 16px 12px 12px auto;
+  background: var(--os-line-strong);
+}
+#mobile-nav .os-mobile-secondary a {
+  font-size: 20px;
+  min-height: 48px;
+}
+@media (max-height: 480px) {
+  #mobile-nav a {
+    padding-block: 6px;
+  }
+  #mobile-nav .os-mobile-primary a {
+    font-size: 22px;
+    min-height: 44px;
+  }
+  .os-mobile-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-top: 4px;
+  }
+  .os-mobile-secondary::before {
+    display: none;
+  }
+  #mobile-nav .os-mobile-secondary a {
+    font-size: 18px;
+    min-height: 44px;
   }
 }
 @media (max-width: 700px) {

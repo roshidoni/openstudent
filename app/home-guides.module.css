@@ -1,252 +1,206 @@
 .guides {
-  --os-ink: #132846;
-  --os-ink-2: #3e5066;
-  --os-ink-3: #566578;
-  --os-accent: #1d50aa;
-  --os-line: #dfe4ea;
-  color: var(--os-ink);
+  --home-heading: clamp(1.75rem, 3.5vw, 2.75rem);
   width: min(100% - 2 * clamp(20px, 5.2vw, 72px), 75rem);
   margin-inline: auto;
   border-top: 1px solid var(--os-line);
-  padding-block: clamp(32px, 3.2vw, 48px) clamp(44px, 5vw, 72px);
+  padding-block: clamp(28px, 3.8vw, 52px) clamp(48px, 7vw, 96px);
   scroll-margin-top: 16px;
-}
-
-.heading {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
-}
-
-.guides .heading h2 {
-  font-size: clamp(2rem, 3vw, 2.6rem);
-  font-weight: 560;
-  line-height: 1.1;
-  letter-spacing: -0.043em;
-  padding-top: 0.15em;
-}
-
-.heading a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font-weight: 600;
-  color: var(--os-accent);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(18px, 2vw, 28px);
+  /* Three books per row, with room to reflow at larger text sizes. */
+  grid-template-columns: repeat(auto-fill, minmax(clamp(27%, 5rem, 100%), 1fr));
+  row-gap: clamp(32px, 4vw, 48px);
+  column-gap: clamp(18px, 3.35vw, 48px);
+  margin-top: clamp(24px, 3.2vw, 44px);
 }
 
-.card {
-  --inset: clamp(16px, 1.65vw, 24px);
-  border: 1px solid var(--os-line);
-  border-radius: 16px;
-  background: var(--os-canvas);
+.grid li {
+  container-type: inline-size;
+}
+
+.book {
+  --pages: clamp(5px, 3cqi, 10px);
+  --radius: clamp(4px, 2cqi, 7px);
+  position: relative;
+  display: block;
+  height: 100%;
+  padding-bottom: var(--pages);
+  border-radius: 3cqi var(--radius) var(--radius) 3cqi;
+  background-color: var(--cover-color, var(--os-accent));
+  color: #fffcf1;
+}
+
+.grid .book:hover {
+  text-decoration: none;
+}
+
+/* The page edges and ribbon stay in place when the cover lifts. */
+.book::before,
+.book::after {
+  content: "";
+  position: absolute;
+}
+
+.book::before {
+  inset: 2px 2px 2px 1.5cqi;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, #63533c65, transparent 12%),
+    repeating-linear-gradient(#fffdf1, #d6d3c7 1px, #fffdf1 2px);
+}
+
+.book::after {
+  top: calc(100% - var(--pages));
+  left: 15%;
+  width: clamp(12px, 7.6cqi, 26px);
+  aspect-ratio: 0.9;
+  background:
+    linear-gradient(#56380f66, transparent 60%),
+    linear-gradient(90deg, #de9e37, #f8c962 20%, #ffda84 80%, #e6a438);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 73%, 0 100%);
 }
 
 .cover {
-  display: block;
-  border-radius: 16px 16px 0 0;
-  color: var(--os-ink);
-}
-
-.art {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 2.26;
-  border-radius: 15px 15px 0 0;
-  overflow: hidden;
-  background: var(--os-accent-wash);
-  color: var(--os-accent);
-}
-
-.art picture,
-.art img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-}
-
-.art img {
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-
-.title {
+  position: relative;
+  z-index: 1;
   display: flex;
-  gap: 12px;
-  align-items: center;
-  padding: 18px var(--inset);
-  font-size: clamp(1.375rem, 2vw, 1.625rem);
-  line-height: 1.2;
-  letter-spacing: -0.035em;
-  font-weight: 650;
+  flex-direction: column;
+  height: 100%;
+  padding-left: 5.5%;
+  overflow: hidden;
+  border-radius: inherit;
+  background-color: inherit;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 28%);
+  transform-origin: left center;
 }
 
-.title svg,
-.sections svg:last-child {
-  margin-left: auto;
-  flex: none;
+/* Rounded spine and recessed hinge, scaled to the width of the book. */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    #0004, #fff4 0.9%, #fff1 2%, transparent 3.8%,
+    #0004 5.2%, #fff2 5.9%, transparent 6.7%
+  );
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 8%);
+  border-radius: inherit;
+}
+
+.cover .title {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqi;
+  padding: 8cqi 6cqi;
+  font-size: clamp(1.375rem, 13.5cqi, 3.125rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid rgb(255 255 255 / 33%);
+  margin-bottom: 1.5cqi;
+}
+
+.title span {
+  padding-top: 0.14em;
 }
 
 .title svg {
-  color: var(--os-accent);
+  flex: none;
+  width: clamp(20px, 11.5cqi, 42px);
+  height: auto;
+  padding: 2cqi;
+  border: 1px solid rgb(255 255 255 / 58%);
+  border-radius: 50%;
 }
 
-.sections {
-  margin-inline: var(--inset);
-  border-top: 1px solid var(--os-line);
-  color: var(--os-ink-2);
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.55;
+  border-top: 1px solid rgb(255 255 255 / 60%);
+  background: rgb(255 255 255 / 12%);
 }
 
-.sections summary,
-.sections a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  min-height: 48px;
-  padding-block: 10px;
-  font-size: 0.9375rem;
-  font-weight: 500;
+.art picture {
+  position: absolute;
+  inset: 0;
 }
 
-.sections summary::-webkit-details-marker {
-  display: none;
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 63% center;
 }
 
-.sections[open] summary svg:last-child {
-  transform: rotate(180deg);
+.book:is(:hover, :focus) .title svg {
+  color: var(--cover-color, var(--os-accent));
+  background: #fffcf1;
 }
 
-.sections ol {
-  margin-bottom: 12px;
-}
-
-.sections a {
-  min-height: 44px;
-  border-top: 1px solid var(--os-line);
-  color: var(--os-ink);
-}
-
-.sections a svg {
-  color: var(--os-ink-3);
-}
-
-.cover:is(:hover, :focus-visible) .title,
-.sections :is(summary, a):is(:hover, :focus-visible) {
-  color: var(--os-accent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .art img,
-  .title svg,
-  .sections a svg {
-    transition: transform 320ms ease;
-  }
-
-  .cover:hover img {
-    transform: scale(1.035);
-  }
-
-  .cover:hover .title svg,
-  .sections a:hover svg {
-    transform: translateX(3px);
-  }
-}
-
-@media (max-width: 760px) {
-  .heading {
-    gap: 6px;
-    margin-bottom: 1.1rem;
-  }
-
-  .guides .heading h2 {
-    font-size: clamp(1.5rem, 6.7vw, 2.25rem);
-  }
-
-  .heading a {
-    font-size: 0.9375rem;
-    gap: 6px;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .card {
-    --cover-width: 37%;
-    position: relative;
-    min-height: 112px;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .book {
+    perspective: 500cqi;
+    perspective-origin: right center;
   }
 
   .cover {
-    border-radius: 15px;
+    transition: transform 380ms var(--home-ease);
   }
 
-  .art {
-    position: absolute;
-    inset: 0 auto auto 0;
-    width: var(--cover-width);
-    height: 110px;
-    aspect-ratio: auto;
-    border-radius: 15px 0 0 15px;
+  /* Keep the cover lifted if the pointer moves away during navigation. */
+  .book:is(:hover, :focus:not(:focus-visible)) .cover {
+    transform: rotateY(-15deg);
   }
 
-  .art img {
-    object-position: 70% center;
-  }
-
-  .title {
-    margin-left: var(--cover-width);
-    min-height: 58px;
-    font-size: clamp(1.125rem, 5vw, 1.375rem);
-    gap: 8px;
-    padding-block: 16px;
+  .grid .book:active {
+    opacity: 1;
   }
 
   .title svg {
-    width: 19px;
+    transition: color 180ms ease, background-color 180ms ease, transform 100ms ease-out;
   }
 
-  .sections {
-    margin: 0;
-    border: 0;
-  }
-
-  .sections summary {
-    margin-left: calc(var(--cover-width) + var(--inset));
-    margin-right: var(--inset);
-    min-height: 52px;
-    border-top: 1px solid var(--os-line);
-  }
-
-  .sections ol {
-    padding-inline: var(--inset);
-  }
-
-  .card:has(details[open]) .art {
-    border-bottom-left-radius: 0;
+  .book:active .title svg {
+    transform: scale(0.9);
   }
 }
 
-@media (max-width: 400px) {
-  .heading a { font-size: 0.875rem; }
-  .guides .heading h2 { font-size: max(1.5rem, 6.4vw); }
-}
+@media (max-width: 600px) {
+  .grid {
+    column-gap: max(10px, 2.8vw);
+  }
 
-@media (max-width: 359px) {
-  .card {
-    --cover-width: 33%;
-    --inset: 12px;
+  .cover .title {
+    flex-direction: column;
+    justify-content: center;
+    font-size: clamp(1rem, 17.5cqi, 1.75rem);
+    padding: 10cqi 3cqi 13cqi;
+    border-bottom: 0;
+    margin-bottom: 0;
+    text-align: center;
+  }
+
+  .title span {
+    text-decoration: underline 1px rgb(255 252 241 / 75%);
+    text-underline-offset: 0.3em;
+  }
+
+  .title svg {
+    display: none;
+  }
+
+  .art {
+    aspect-ratio: 0.88;
+  }
+
+  .art img {
+    object-position: var(--portrait-position) center;
   }
 }

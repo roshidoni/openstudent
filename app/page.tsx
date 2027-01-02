@@ -1,32 +1,40 @@
 import { Newsreader } from "next/font/google";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRightIcon, CaretDownIcon, GlobeHemisphereEastIcon, ListBulletsIcon } from "@phosphor-icons/react/ssr";
-import { CountryFlag } from "@/components/country-flag";
+import type { CSSProperties } from "react";
+import { ArrowRightIcon, GlobeHemisphereEastIcon } from "@phosphor-icons/react/ssr";
 import { CountryShortcuts } from "@/components/recent-country";
 import { getAllCountries, getCountrySections } from "@/lib/content";
-import { siteConfig } from "@/lib/site";
+import { aboutLink, startLink } from "@/lib/site";
 import university from "@/public/images/home/university.jpg";
 import housing from "@/public/images/home/housing.jpg";
 import warsaw from "@/public/images/home/poland-warsaw.jpg";
 import malaysia from "@/public/images/home/malaysia-entrance.jpg";
-import latviaSmall from "@/public/images/guide/latvia-small.webp";
-import latviaLarge from "@/public/images/guide/latvia.webp";
-import malaysiaSmall from "@/public/images/guide/malaysia-small.webp";
-import malaysiaLarge from "@/public/images/guide/malaysia.webp";
-import polandSmall from "@/public/images/guide/poland-small.webp";
-import polandLarge from "@/public/images/guide/poland.webp";
 import styles from "./home-guides.module.css";
 import "./home.css";
 
-const newsreader = Newsreader({ subsets: ["latin", "latin-ext"], display: "swap" });
+const newsreader = Newsreader({ weight: "500", subsets: ["latin", "latin-ext"], display: "swap" });
 
-const illustrations: Partial<Record<string, { small: StaticImageData; large: StaticImageData }>> = {
-  latvia: { small: latviaSmall, large: latviaLarge },
-  malaysia: { small: malaysiaSmall, large: malaysiaLarge },
-  poland: { small: polandSmall, large: polandLarge },
+type GuideIllustration = {
+  portraitPosition: string;
+  color: string;
 };
+
+const illustrations: Partial<Record<string, GuideIllustration>> = {
+  latvia: { portraitPosition: "17%", color: "#193d70" },
+  malaysia: { portraitPosition: "86%", color: "#0c594f" },
+  poland: { portraitPosition: "88%", color: "#9b3929" },
+};
+
+// Use the pre-encoded artwork directly to avoid resizing fine linework at request time.
+function coverSrcSet(slug: string, format: "avif" | "webp") {
+  const path = `/images/guide/${slug}`;
+  return `${path}-small.${format} 400w, ${path}.${format} 800w`;
+}
+
+// Account for the width cropped by object-fit: cover, especially on portrait books.
+const coverSizes = "(max-width: 600px) 60vw, (max-width: 1340px) 35vw, 460px";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -54,10 +62,7 @@ const photographs = [
 ];
 
 export default function HomePage() {
-  const countries = getAllCountries().map((country) => ({
-    ...country,
-    sections: getCountrySections(country.slug),
-  }));
+  const countries = getAllCountries();
 
   return (
     <div className="os-home">
@@ -79,8 +84,8 @@ export default function HomePage() {
         </div>
         <div className="home-frame home-hero-layout">
           <div className="home-hero-note">
-            <Link href="/about" className="home-text-link">
-              {siteConfig.name} haqida
+            <Link href={aboutLink.href} className="home-text-link">
+              {aboutLink.label}
             </Link>
           </div>
           <div className="home-hero-copy">
@@ -97,18 +102,15 @@ export default function HomePage() {
             </p>
             <div className="home-hero-actions">
               <CountryShortcuts
-                countries={countries.map(({ slug, frontmatter: { name, flag }, sections }) => ({
+                countries={countries.map(({ slug, frontmatter: { name, flag } }) => ({
                   slug,
                   name,
                   flag,
-                  sections: sections.map((section) => section.slug),
+                  sections: getCountrySections(slug).map((section) => section.slug),
                 }))}
               />
-              <Link href="/start" className="home-text-link">
-                Qayerdan boşlayman?
-              </Link>
-              <Link href="/about" className="home-text-link home-mobile-about">
-                {siteConfig.name} haqida
+              <Link href={startLink.href} className="home-text-link">
+                {startLink.label}
               </Link>
             </div>
           </div>
@@ -116,59 +118,47 @@ export default function HomePage() {
       </section>
 
       <section className={styles.guides} id="countries" aria-labelledby="home-guides">
-        <div className={styles.heading}>
-          <h2 className={newsreader.className} id="home-guides">Davlat qöllanmalari</h2>
-          <Link href="/countries">
-            Barça bölimlar <ArrowRightIcon size={18} aria-hidden="true" />
-          </Link>
-        </div>
-        <ul className={styles.grid}>
-          {countries.map(({ slug, frontmatter: { name, flag }, sections }) => {
+        <h2 id="home-guides">Davlat qöllanmalari</h2>
+        <ul className={`${styles.grid} ${newsreader.className}`}>
+          {countries.map(({ slug, frontmatter: { name } }) => {
             const image = illustrations[slug];
             return (
-              <li key={slug} id={`country-${slug}`} className={styles.card}>
-                <Link href={`/countries/${slug}`} className={styles.cover}>
-                  <span className={styles.art}>
-                    {image ? (
-                      <picture>
-                        <source
-                          type="image/webp"
-                          srcSet={`${image.small.src} ${image.small.width}w, ${image.large.src} ${image.large.width}w`}
-                          sizes="(max-width: 760px) 35vw, (max-width: 1350px) 29vw, 385px"
-                        />
-                        <Image src={image.small} alt="" unoptimized />
-                      </picture>
-                    ) : (
-                      <GlobeHemisphereEastIcon aria-hidden="true" size={80} weight="duotone" />
-                    )}
-                  </span>
-                  <span className={styles.title}>
-                    <CountryFlag flag={flag} name={name} size={26} />
-                    {name}
-                    <ArrowRightIcon aria-hidden="true" size={23} />
-                  </span>
+              <li key={slug} id={`country-${slug}`}>
+                <Link
+                  href={`/countries/${slug}`}
+                  className={styles.book}
+                  style={{
+                    "--cover-color": image?.color,
+                    "--portrait-position": image?.portraitPosition,
+                  } as CSSProperties}
+                  aria-label={`${name} qöllanmasi`}
+                >
+                  <div className={styles.cover}>
+                    <h3 className={styles.title}>
+                      <span>{name}</span>
+                      <ArrowRightIcon aria-hidden="true" size={24} />
+                    </h3>
+                    <div className={styles.art}>
+                      {image ? (
+                        <picture>
+                          <source type="image/avif" srcSet={coverSrcSet(slug, "avif")} sizes={coverSizes} />
+                          <img
+                            src={`/images/guide/${slug}-small.webp`}
+                            srcSet={coverSrcSet(slug, "webp")}
+                            sizes={coverSizes}
+                            width={400}
+                            height={200}
+                            loading="lazy"
+                            decoding="async"
+                            alt=""
+                          />
+                        </picture>
+                      ) : (
+                        <GlobeHemisphereEastIcon aria-hidden="true" size={80} weight="duotone" />
+                      )}
+                    </div>
+                  </div>
                 </Link>
-                {sections.length > 0 && (
-                  <details className={styles.sections}>
-                    <summary>
-                      <ListBulletsIcon aria-hidden="true" size={19} />
-                      <span className="sr-only">{name} qöllanmasi, </span>
-                      {sections.length} ta bölim
-                      <CaretDownIcon aria-hidden="true" size={16} />
-                    </summary>
-                    <ol>
-                      {sections.map((section) => (
-                        <li key={section.slug}>
-                          <Link href={`/countries/${slug}/${section.slug}`} prefetch={false}>
-                            <span className="sr-only">{name} — </span>
-                            {section.frontmatter.navLabel}
-                            <ArrowRightIcon size={16} aria-hidden="true" />
-                          </Link>
-                        </li>
-                      ))}
-                    </ol>
-                  </details>
-                )}
               </li>
             );
           })}

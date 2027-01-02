@@ -29,11 +29,17 @@ export const primaryNav: NavItem[] = [
 ];
 
 const contributeLink = { label: "Hissa qöşiş", href: "/contribute" };
+export const startLink = { label: "Qayerdan boşlayman?", href: "/start" };
+export const aboutLink = { label: `${siteConfig.name} haqida`, href: "/about" };
 
-export const headerNav = [...primaryNav, contributeLink];
+export const headerNav = {
+  desktop: [...primaryNav, contributeLink],
+  mobilePrimary: primaryNav,
+  mobileSecondary: [contributeLink, startLink, aboutLink],
+};
 
 export const footerNav = {
-  sections: [...primaryNav, { label: "Qayerdan boşlayman?", href: "/start" }],
+  sections: [...primaryNav, startLink],
   project: [
     { label: "Loyiha haqida", href: "/about" },
     contributeLink,

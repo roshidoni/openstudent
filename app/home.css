@@ -116,9 +116,6 @@
 .home-hero-note {
   padding-top: 6px;
 }
-.home-mobile-about {
-  display: none;
-}
 .os-home h1 {
   font-size: var(--home-display);
   line-height: 1.02;
@@ -216,7 +213,15 @@
   .home-masthead-photo figcaption {
     font-size: 13px;
   }
-
+}
+@media (width < 64rem) {
+  .home-hero-layout {
+    display: block;
+  }
+  .home-hero-note,
+  .home-hero-actions .home-text-link {
+    display: none;
+  }
 }
 @media (max-width: 700px) {
   .os-home {
@@ -237,27 +242,12 @@
   .home-masthead-photo img {
     object-position: center 55%;
   }
-  .home-hero-layout {
-    display: block;
-    padding-block: 32px 48px;
-  }
-  .home-hero-note {
-    display: none;
-  }
-  .home-mobile-about {
-    display: inline-block;
-  }
   .home-hero-description {
     margin-top: 24px;
     max-width: 39ch;
   }
   .home-hero-actions {
-    gap: 8px 2%;
     margin-top: 24px;
-  }
-  .home-hero-actions .home-text-link {
-    padding-block: 12px;
-    font-size: clamp(14px, 3.75vw, 17px);
   }
 }
 
@@ -278,7 +268,6 @@
     background: rgb(0 0 0 / 72%);
   }
   .home-hero-layout {
-    gap: 16px;
     padding-block: 16px 32px;
   }
   .home-hero-description {
@@ -286,7 +275,6 @@
     margin-top: 12px;
   }
   .home-hero-actions {
-    gap: 6px 16px;
     margin-top: 12px;
   }
 }
