@@ -109,10 +109,7 @@
   }
 
   .footer .sections {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    justify-items: start;
-    column-gap: 16px;
+    column-gap: clamp(12px, 3.5vw, 24px);
     font-size: clamp(0.875rem, 4.1vw, 1rem);
   }
 
@@ -124,10 +121,5 @@
 @media (max-width: 370px) {
   .footer {
     font-size: 0.875rem;
-  }
-
-  .footer .sections {
-    grid-template-columns: 0.9fr 1.1fr;
-    column-gap: 12px;
   }
 }

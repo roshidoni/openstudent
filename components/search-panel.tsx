@@ -30,7 +30,6 @@ function resultUrl({ doc, topic }: RankedSearchDoc) {
 const typeLabels: Record<SearchDoc["type"], string> = {
   "Country guide": "Davlat qöllanmasi",
   Scholarship: "Stipendiya",
-  Resource: "Manba",
   Page: "Sahifa",
 };
 

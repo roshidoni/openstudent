@@ -1,5 +1,4 @@
-export type SearchDocType =
-  "Country guide" | "Scholarship" | "Resource" | "Page";
+export type SearchDocType = "Country guide" | "Scholarship" | "Page";
 
 export type SearchDoc = {
   title: string;
@@ -10,7 +9,7 @@ export type SearchDoc = {
   titleLang?: "en" | "uz";
   /** Plain-text body used for matching, truncated to keep the index small. */
   body: string;
-  /** Result grouping label: country name, or Scholarships / Resources / Pages. */
+  /** Result grouping label, such as a country name or site section. */
   group: string;
   /** Chapter labels, section headings, and alternate names a reader may search for. */
   keywords?: string;
@@ -31,7 +30,6 @@ export type SearchGroup = {
 const TYPE_WEIGHT: Record<SearchDocType, number> = {
   "Country guide": 5,
   Scholarship: 3,
-  Resource: 2,
   Page: 1,
 };
 

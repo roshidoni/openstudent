@@ -25,7 +25,6 @@ export type NavItem = {
 export const primaryNav: NavItem[] = [
   { label: "Davlatlar", href: "/countries" },
   { label: "Stipendiyalar", href: "/scholarships" },
-  { label: "Rasmiy manbalar", href: "/resources" },
 ];
 
 const contributeLink = { label: "Hissa qöşiş", href: "/contribute" };

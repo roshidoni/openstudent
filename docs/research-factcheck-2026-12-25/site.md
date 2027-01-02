@@ -40,7 +40,7 @@ The Latvia offer step deliberately opens the whole introduction. The old topic t
 
 ## Official resources
 
-[The resource page](../../content/pages/resources.mdx) was checked for the purpose, institution and applicability of each destination.
+This review covered the former standalone resource page. The links are now in the country guides and scholarship pages.
 
 | Country | Verified remit and limitations |
 | --- | --- |

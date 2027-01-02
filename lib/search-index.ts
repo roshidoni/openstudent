@@ -101,19 +101,6 @@ export function buildSearchIndex(): SearchDoc[] {
     });
   }
 
-  const resources = getPage("resources");
-  if (resources) {
-    docs.push({
-      title: resources.frontmatter.title,
-      description: resources.frontmatter.description,
-      url: "/resources",
-      type: "Resource",
-      lang: "uz",
-      group: "Manbalar",
-      ...searchableContent(resources.content),
-    });
-  }
-
   const about = getPage("about");
   if (about) {
     docs.push({

@@ -250,7 +250,7 @@ export function findGlossaryTerm(key: string): GlossaryTerm | undefined {
   return getGlossaryLookup().get(key.trim().toLowerCase());
 }
 
-// --- Standalone pages (resources, about) ---
+// --- Standalone pages ---
 
 export function getPage(slug: string): ContentEntry<BaseFrontmatter> | null {
   const filePath = path.join(CONTENT_DIR, "pages", `${slug}.mdx`);

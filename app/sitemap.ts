@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/countries",
     "/scholarships",
-    "/resources",
     "/start",
     "/about",
     "/contribute",
